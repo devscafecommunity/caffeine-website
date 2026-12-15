@@ -119,7 +119,7 @@ Strokes, species edits, bake, re-derive and reseed are engine records, like scul
 
 ## 14. Known limits and what is next
 
-- <strong>Not done from the roadmap:</strong> GPU compute culling and indirect draws, per-species LOD meshes and the octahedral impostors baked by <code>caf-pack</code>, shadows from vegetation, and the tools <em>Select and Move</em> (a move is an override in the data but has no tool). The 1M target is met in memory and generation, not in the draw path: culling is on the CPU by chunk.
+- <strong>Not done from the roadmap:</strong> the octahedral impostors baked by <code>caf-pack</code> and the tools <em>Select and Move</em> (a move is an override in the data but has no tool). GPU compute culling, indirect draws, levels of detail and shadows from vegetation came later: see <a href="terrain-vegetation-gpu.md"><code>terrain-vegetation-gpu.md</code></a>.
 - Species come from meshes of the project. The recipe field is kept for Phase 4, which bakes a <code>.generator.nature</code> into the variants and re-bakes them when it changes, so that editing a species reaches every plant.
 - Other sources (an imported scatter plan, a graph, a script) are not wired; <code>scatterTerrain</code>'s entities are unchanged.
 - Vegetation is not in planar reflections or in Photon's GI yet, and per-instance tint is not drawn.

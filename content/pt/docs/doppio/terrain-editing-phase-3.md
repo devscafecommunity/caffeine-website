@@ -119,7 +119,7 @@ Traços, edições de espécie, bake, re-derive e reseed são registros do motor
 
 ## 14. Limites conhecidos e o que vem
 
-- <strong>Não feito do roadmap:</strong> descarte por compute na GPU e desenhos indiretos, malhas de LOD por espécie e os impostores octaédricos gerados pelo <code>caf-pack</code>, sombras da vegetação e as ferramentas <em>Select and Move</em> (mover é um override nos dados mas não tem ferramenta). A meta de 1M é atendida em memória e geração, não no caminho de desenho: o descarte é na CPU, por chunk.
+- <strong>Não feito do roadmap:</strong> os impostores octaédricos gerados pelo <code>caf-pack</code> e as ferramentas <em>Select and Move</em> (mover é um override nos dados mas não tem ferramenta). O descarte por compute na GPU, os desenhos indiretos, os níveis de detalhe e as sombras da vegetação vieram depois: veja <a href="terrain-vegetation-gpu.md"><code>terrain-vegetation-gpu.md</code></a>.
 - As espécies vêm de malhas do projeto. O campo de receita é guardado para a Fase 4, que gera uma <code>.generator.nature</code> nas variantes e as regenera quando ela muda, para que editar uma espécie alcance todas as plantas.
 - Outras fontes (um plano de scatter importado, um grafo, um script) não estão ligadas; as entidades de <code>scatterTerrain</code> continuam como eram.
 - A vegetação ainda não está nos reflexos planares nem no GI do Photon, e a tinta por instância não é desenhada.
