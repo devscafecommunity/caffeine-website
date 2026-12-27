@@ -24,7 +24,7 @@ The forest benchmark as a project: 256 m of hills, a footpath, a clearing, eleve
 | Step | Tool |
 |---|---|
 | Hills | Terrain Generator, <em>Rolling Hills</em> |
-| Leaf litter and footpath materials | Material Generator |
+| Litter, footpath, grass and rock materials | Material Generator, then <em>Use selected material or picture</em> in Terrain Paint |
 | Clearing mask and ground rules | Terrain Paint |
 | Footpath | Terrain Path |
 | Eleven species | Nature Generator and Terrain Vegetation |

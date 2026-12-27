@@ -579,3 +579,14 @@ line per parameter, `expose <name> <node>.<param> [min max]` (for example `expos
 a range the parameter's own range applies, and a graph with nothing exposed is unchanged, so old recipes and their
 bake caches stay valid. A `unique on` class is baked once
 per instance, for hero objects.
+
+## Make your own foliage and ground
+
+Nothing in the library is closed: every picture is a graph you can open, change and export.
+
+| What | Where |
+|---|---|
+| Bark | Material Generator, nodes <em>Bark Plates</em> and <em>Papery Bark</em>. Library barks used by a tree are in <code>Materials/Nature</code> with their graph beside them; bake and save, and the trees wear the change. |
+| Leaves, fronds, grass | Texture Generator, nodes <em>Leaf</em>, <em>Fern Frond</em> and <em>Grass Blade</em>. <em>Export</em> writes the picture and, beside it, <code>_n.png</code> (relief) and <code>_orm.png</code> (roughness, and in its alpha the light that gets through). |
+| Your leaf on a plant | Nature Generator, node <em>Your Texture</em>: it finds the two maps by their names. |
+| Terrain layers | Terrain Paint: select a material in Assets and press <em>Use selected material or picture</em>. The height in the alpha of its normal map decides which layer shows where two meet. |

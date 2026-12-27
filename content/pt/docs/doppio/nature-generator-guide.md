@@ -579,3 +579,14 @@ declara-o com uma linha por parâmetro, `expose <name> <node>.<param> [min max]`
 `expose rough 2.amount 0.1 1.25`); sem intervalo aplica-se o do próprio parâmetro, e um grafo sem nada exposto fica
 igual, por isso as receitas antigas e as suas caches de bake continuam válidas. Uma classe com
 `unique on` é gerada uma vez por instância, para objetos hero.
+
+## Cria a tua própria folhagem e o teu chão
+
+Nada na biblioteca está fechado: cada imagem é um grafo que podes abrir, mudar e exportar.
+
+| O quê | Onde |
+|---|---|
+| Casca | Material Generator, nós <em>Bark Plates</em> e <em>Papery Bark</em>. As cascas da biblioteca usadas por uma árvore estão em <code>Materials/Nature</code> com o grafo ao lado; faz bake e guarda, e as árvores passam a usar a alteração. |
+| Folhas, fetos, erva | Texture Generator, nós <em>Leaf</em>, <em>Fern Frond</em> e <em>Grass Blade</em>. <em>Export</em> escreve a imagem e, ao lado, <code>_n.png</code> (relevo) e <code>_orm.png</code> (rugosidade e, no alfa, a luz que atravessa). |
+| A tua folha numa planta | Nature Generator, nó <em>Your Texture</em>: encontra os dois mapas pelo nome. |
+| Camadas do terreno | Terrain Paint: seleciona um material em Assets e carrega em <em>Use selected material or picture</em>. A altura no alfa do normal map decide que camada se vê onde duas se encontram. |

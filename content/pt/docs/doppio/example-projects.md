@@ -24,7 +24,7 @@ O benchmark da floresta como projeto: 256 m de colinas, um trilho, uma clareira,
 | Passo | Ferramenta |
 |---|---|
 | Colinas | Terrain Generator, <em>Rolling Hills</em> |
-| Materiais da folhada e do trilho | Material Generator |
+| Materiais da folhada, do trilho, da relva e da rocha | Material Generator e depois <em>Use selected material or picture</em> no Terrain Paint |
 | Máscara da clareira e regras do chão | Terrain Paint |
 | Trilho | Terrain Path |
 | Onze espécies | Nature Generator e Terrain Vegetation |
