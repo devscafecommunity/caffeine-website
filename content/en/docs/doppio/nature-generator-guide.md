@@ -132,7 +132,7 @@ so a small segment budget thins the whole crown evenly instead of finishing one 
 **Leaves** put the cards where leaves are on a real tree: in **clusters** at the twig nodes (*Leaves per cluster*), turned
 toward the light with a little roll, smaller toward the twig tip, tinted per twig and darker deep inside the crown.
 Young leaves sit at the tips; the dry cell of the atlas is rare. The **twig atlases** of the *Leaf / Petal Texture* node
-carry a whole sprig per card: *Broadleaf Sprigs* and *Autumn Sprigs* (7-10 leaves on a stalk, made from the leaf atlas),
+carry a whole sprig per card: *Broadleaf Sprigs* and *Autumn Sprigs* (shoots with real leaves, baked from the *Broadleaf Twig* and *Autumn Twig* presets),
 *Conifer Sprays* (fir shoots) and *Pine Needles* (long needle bundles). With a twig atlas each card is one sprig, so the
 crown is dense for few triangles. Low poly makes solid **blob clumps** for broadleaf crowns and **tiered cones** for conifers.
 
@@ -589,4 +589,7 @@ Nothing in the library is closed: every picture is a graph you can open, change 
 | Bark | Material Generator, nodes <em>Bark Plates</em> and <em>Papery Bark</em>. Library barks used by a tree are in <code>Materials/Nature</code> with their graph beside them; bake and save, and the trees wear the change. |
 | Leaves, fronds, grass | Texture Generator, nodes <em>Leaf</em>, <em>Fern Frond</em> and <em>Grass Blade</em>. <em>Export</em> writes the picture and, beside it, <code>_n.png</code> (relief) and <code>_orm.png</code> (roughness, and in its alpha the light that gets through). |
 | Your leaf on a plant | Nature Generator, node <em>Your Texture</em>: it finds the two maps by their names. |
+| Twigs for a crown | Nature Generator: build a twig (<em>Shoot</em>, <em>Leaf Sites</em> with <em>Seen from: The front</em>, <em>Leaf</em>, <em>Place Leaves</em>) or start from the presets <em>Broadleaf Twig</em>, <em>Autumn Twig</em>, <em>Fir Spray</em> and <em>Pine Tuft</em>. <em>Bake Card</em> looks at the model from the front in eight variations and writes a cut-out material with colour, relief, roughness and thickness. Put it in a tree with <em>Your Material</em>. |
+| Real grass and fallen leaves | Nature Generator: the <em>Meadow Patch</em> and <em>Fallen Leaves</em> presets. <em>Grass Blades</em> has <em>Dry blades</em>; <em>Ground Points</em> lays anything on the ground, with its own tilt and lift. Under them, the ground materials <em>Dead Grass</em> (node <em>Grass Thatch</em>) and <em>Forest Floor</em> (node <em>Leaf Litter</em>). |
+| Colour of a species | Terrain Vegetation: <em>Tint</em> and <em>Colour jitter</em>, which makes every plant a little different. |
 | Terrain layers | Terrain Paint: select a material in Assets and press <em>Use selected material or picture</em>. The height in the alpha of its normal map decides which layer shows where two meet. |

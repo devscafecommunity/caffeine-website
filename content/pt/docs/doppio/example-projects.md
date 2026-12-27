@@ -19,7 +19,7 @@ Um exemplo terminado pode ser reaberto no separador. <em>Build a fresh copy</em>
 
 ## 2. Forest
 
-O benchmark da floresta como projeto: 256 m de colinas, um trilho, uma clareira, onze espécies, um sol, um céu e quatro câmaras.
+O benchmark da floresta como projeto: 256 m de colinas, um trilho, uma clareira, treze espécies, um sol, um céu e quatro câmaras.
 
 | Passo | Ferramenta |
 |---|---|

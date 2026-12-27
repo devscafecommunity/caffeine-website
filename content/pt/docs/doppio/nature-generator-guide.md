@@ -132,7 +132,7 @@ por isso um orçamento pequeno de segmentos rarefaz a copa toda por igual em vez
 O **Leaves** põe os cards onde as folhas estão numa árvore real: em **tufos** nos nós dos raminhos (*Leaves per cluster*), virados
 para a luz com um pouco de rotação, mais pequenos para a ponta do raminho, com tom por raminho e mais escuros no fundo da copa.
 As folhas novas ficam nas pontas; a célula seca do atlas é rara. Os **atlas de raminhos** do nó *Leaf / Petal Texture*
-levam um raminho inteiro por card: *Broadleaf Sprigs* e *Autumn Sprigs* (7-10 folhas num pé, feitas a partir do atlas de folhas),
+levam um raminho inteiro por card: *Broadleaf Sprigs* e *Autumn Sprigs* (rebentos com folhas a sério, com bake dos presets *Broadleaf Twig* e *Autumn Twig*),
 *Conifer Sprays* (rebentos de abeto) e *Pine Needles* (feixes de agulhas longas). Com um atlas de raminhos cada card é um raminho, por isso a
 copa fica densa com poucos triângulos. O low poly faz **tufos sólidos** nas copas de folhosas e **cones em níveis** nas coníferas.
 
@@ -589,4 +589,7 @@ Nada na biblioteca está fechado: cada imagem é um grafo que podes abrir, mudar
 | Casca | Material Generator, nós <em>Bark Plates</em> e <em>Papery Bark</em>. As cascas da biblioteca usadas por uma árvore estão em <code>Materials/Nature</code> com o grafo ao lado; faz bake e guarda, e as árvores passam a usar a alteração. |
 | Folhas, fetos, erva | Texture Generator, nós <em>Leaf</em>, <em>Fern Frond</em> e <em>Grass Blade</em>. <em>Export</em> escreve a imagem e, ao lado, <code>_n.png</code> (relevo) e <code>_orm.png</code> (rugosidade e, no alfa, a luz que atravessa). |
 | A tua folha numa planta | Nature Generator, nó <em>Your Texture</em>: encontra os dois mapas pelo nome. |
+| Raminhos para uma copa | Nature Generator: constrói um raminho (<em>Shoot</em>, <em>Leaf Sites</em> com <em>Seen from: The front</em>, <em>Leaf</em>, <em>Place Leaves</em>) ou parte dos presets <em>Broadleaf Twig</em>, <em>Autumn Twig</em>, <em>Fir Spray</em> e <em>Pine Tuft</em>. <em>Bake Card</em> vê o modelo de frente em oito variações e escreve um material recortado com cor, relevo, rugosidade e espessura. Põe-no numa árvore com <em>Your Material</em>. |
+| Relva a sério e folhas caídas | Nature Generator: presets <em>Meadow Patch</em> e <em>Fallen Leaves</em>. <em>Grass Blades</em> tem <em>Dry blades</em>; <em>Ground Points</em> pousa qualquer coisa no chão, com inclinação e altura próprias. Por baixo, os materiais de chão <em>Dead Grass</em> (nó <em>Grass Thatch</em>) e <em>Forest Floor</em> (nó <em>Leaf Litter</em>). |
+| Cor de uma espécie | Terrain Vegetation: <em>Tint</em> e <em>Colour jitter</em>, que torna cada planta um pouco diferente. |
 | Camadas do terreno | Terrain Paint: seleciona um material em Assets e carrega em <em>Use selected material or picture</em>. A altura no alfa do normal map decide que camada se vê onde duas se encontram. |

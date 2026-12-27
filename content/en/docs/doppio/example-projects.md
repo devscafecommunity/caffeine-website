@@ -19,7 +19,7 @@ A finished example can be opened again from the tab. <em>Build a fresh copy</em>
 
 ## 2. Forest
 
-The forest benchmark as a project: 256 m of hills, a footpath, a clearing, eleven species, a sun, a sky and four cameras.
+The forest benchmark as a project: 256 m of hills, a footpath, a clearing, thirteen species, a sun, a sky and four cameras.
 
 | Step | Tool |
 |---|---|
