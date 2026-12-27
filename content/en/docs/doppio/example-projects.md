@@ -1,0 +1,48 @@
+# Example projects
+
+<div class="doc-meta">
+  <span class="doc-badge doc-badge--stable">Stable</span>
+  <span class="doc-badge">Doppio</span>
+  <span>Last updated: <time datetime="2026-12-27">2026-12-27</time></span>
+  <span>Source: <a href="https://github.com/devscafecommunity/caffeine/blob/main/doppio/crates/ui/src/windows/main/examples.rs"><code>windows/main/examples.rs</code></a></span>
+</div>
+
+<p class="doc-lede">The Example Projects tab of the Project Manager builds complete projects with the editor's own tools. An example tests Doppio while it is being built and the engine once it is open.</p>
+
+## 1. Building one
+
+1. Open <kbd>Ctrl</kbd>+<kbd>O</kbd> and choose <em>Example Projects</em>.
+2. Press <em>Build & Open</em>. The project goes to the location of the <em>Create New</em> tab.
+3. Watch the scene grow. A card names the step; <em>Stop</em> leaves what was built so far.
+
+A finished example can be opened again from the tab. <em>Build a fresh copy</em> makes another folder and never writes over the first.
+
+## 2. Forest
+
+The forest benchmark as a project: 256 m of hills, a footpath, a clearing, eleven species, a sun, a sky and four cameras.
+
+| Step | Tool |
+|---|---|
+| Hills | Terrain Generator, <em>Rolling Hills</em> |
+| Leaf litter and footpath materials | Material Generator |
+| Clearing mask and ground rules | Terrain Paint |
+| Footpath | Terrain Path |
+| Eleven species | Nature Generator and Terrain Vegetation |
+| Sun, sky and cameras | Create Entity, Inspector, <em>Align Selection with View</em> |
+
+To look through a camera, select it and choose <em>Scene > View from Selection</em>.
+
+## 3. How an example is written
+
+- A step is a list of the messages the panels send, and a check of the result. It cannot call the engine to make a change.
+- The first step that logs an error or fails its check stops the build and says why.
+- When a step cannot be written, the tool is missing something: fix the tool.
+- Raise <code>version</code> in <code>uikit/example_projects.rs</code> when the steps change.
+
+## 4. Verification
+
+```bash
+scripts/build-examples.sh [OUT_DIR]
+```
+
+It builds every example, opens it again from disk, checks that the files are there and that the cameras are above the ground, and saves a picture from each camera. It needs a GPU and <code>libcaffeine-capi</code>.

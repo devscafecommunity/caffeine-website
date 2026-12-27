@@ -16,6 +16,7 @@ make rocks, trees, water, terrain, textures and materials. The engine repository
 |---|---|
 | [`rust-ui.md`](rust-ui.md) | Architecture of the Iced editor: panes, panels, components, ids, messages, the agent bridge |
 | [`headless-testing.md`](headless-testing.md) | The `doppio-headless` driver: actions, targets, flows, screenshots |
+| [`example-projects.md`](example-projects.md) | Example projects built with the editor's own tools: the tab, the Forest, how to write one |
 | [`gizmos-and-markers.md`](gizmos-and-markers.md) | Transform gizmos and the scene markers for lights, cameras and colliders |
 | [`runtime-modifiers.md`](runtime-modifiers.md) | Tint, wetness, snow and age on materials at run time |
 
