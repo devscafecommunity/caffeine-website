@@ -109,6 +109,7 @@ you can **click to select** the entity (the mesh raycast cannot hit them). Hover
 | **Directional light** | a sun and a bundle of parallel rays along the real shining direction, plus a cross where the centre ray meets the ground. An unrotated sun uses the engine's default direction (0.35, -0.82, 0.45), exactly like the renderer. |
 | **Point light** | a bulb; when selected, the radius as a wire sphere and a soft shell |
 | **Spot light** | a bulb and the cone (angle and range); the range is capped at 6 m for unselected lights so long cones do not flood the view |
+| **Area light** | its rectangle at the entity's scale, with short rays on the side it shines to |
 | **Camera 3D** | a camera body with a lens, the frustum (field of view, aspect ratio, near and far) and the "up" triangle. Its size is **fixed in the world** (2.6 m deep): it does not grow or shrink as you fly around it, only its proportions follow the lens. |
 | **Collider 3D** | (selected only) the box, sphere or capsule with its offset and the entity's scale; triggers are orange and labelled |
 | **Empty entity** | a three-axis locator (red X, green Y, blue Z) |

@@ -109,6 +109,7 @@ em que pode **clicar para selecionar** a entidade (o raycast de malhas não os c
 | **Directional light** | um sol e um feixe de raios paralelos ao longo da direção real da luz, mais uma cruz onde o raio central encontra o chão. Um sol sem rotação usa a direção por omissão do motor (0.35, -0.82, 0.45), exatamente como o renderer. |
 | **Point light** | uma lâmpada; quando selecionada, o raio como uma esfera em wireframe e uma concha suave |
 | **Spot light** | uma lâmpada e o cone (ângulo e alcance); o alcance é limitado a 6 m nas luzes não selecionadas para que cones longos não inundem a vista |
+| **Area light** | o retângulo à escala da entidade, com raios curtos para o lado que ilumina |
 | **Camera 3D** | um corpo de câmara com uma lente, o frustum (campo de visão, proporção, near e far) e o triângulo de "cima". O seu tamanho é **fixo no mundo** (2.6 m de profundidade): não cresce nem encolhe quando voa à sua volta, apenas as proporções acompanham a lente. |
 | **Collider 3D** | (só quando selecionado) a caixa, esfera ou cápsula com o seu offset e a escala da entidade; os triggers são cor de laranja e etiquetados |
 | **Empty entity** | um localizador de três eixos (X vermelho, Y verde, Z azul) |

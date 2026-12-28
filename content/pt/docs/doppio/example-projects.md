@@ -34,13 +34,14 @@ Para ver por uma câmara, seleciona-a e escolhe <em>Scene > View from Selection<
 
 ## 3. Light Room
 
-Duas salas fechadas, uma branca e uma com uma parede vermelha e outra verde. Não há sol, céu nem entidade de luz: uma placa que
-brilha no teto e o **Photon** fazem toda a iluminação, por isso uma mudança na luz refletida vê-se primeiro aqui.
+Duas salas fechadas, uma branca e uma com uma parede vermelha e outra verde. Não há sol nem céu: uma area light no teto
+ilumina o que vê e o **Photon** o resto, por isso uma mudança na luz refletida vê-se primeiro aqui.
 
 | Passo | Ferramenta |
 |---|---|
 | Quatro materiais, um deles com <em>Emission</em> | Material |
 | Paredes, caixas e placas | Create Entity (<em>Cube</em>), Inspector |
+| A luz de cada placa | Create Entity (<em>Area Light</em>), Inspector |
 | Luz refletida, com o céu a 0 | Photon |
 | Sombras | Performance |
 | Uma câmara por sala | <em>Align Selection with View</em> |

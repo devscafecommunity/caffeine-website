@@ -66,6 +66,11 @@ The triangle voxeliser writes the scene's geometry into the volume, including wh
 * **Surfaces that glow** are lights: a material with an **Emission** colour and strength (times the mean colour of its
   emission map) lights what is around it, with no light entity. The strength is kept between 0.25 and 256; a fainter glow
   is seen but lights nothing. A lamp smaller than a voxel (0.25 m) counts as one voxel, so it lights more than its size.
+* **Area lights** are the better lamp: **Create Entity > Area Light** is a rectangle (**Width**, **Height**, times the entity's scale)
+  that shines along its -Z, evenly and with shadows that soften with distance. Photon only carries what bounces, so walls
+  stay free of blotches. Its **Intensity** is in the unit of an emission strength: give a lamp's material and the light in it the
+  same number. A glowing mesh round an area light counts as its lamp and does not light a second time. Four area lights are
+  drawn at once, and two spot or area lights cast shadows.
 
 ### Dirty regions
 

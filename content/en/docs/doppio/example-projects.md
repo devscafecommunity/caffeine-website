@@ -34,13 +34,14 @@ To look through a camera, select it and choose <em>Scene > View from Selection</
 
 ## 3. Light Room
 
-Two closed rooms, one white and one with a red and a green wall. There is no sun, no sky and no light entity: a glowing panel in
-the ceiling and **Photon** do all the lighting, so a change in the bounced light shows here first.
+Two closed rooms, one white and one with a red and a green wall. There is no sun and no sky: an area light in the ceiling lights
+what it sees and **Photon** the rest, so a change in the bounced light shows here first.
 
 | Step | Tool |
 |---|---|
 | Four materials, one of them with <em>Emission</em> | Material |
 | Walls, boxes and panels | Create Entity (<em>Cube</em>), Inspector |
+| The light in each panel | Create Entity (<em>Area Light</em>), Inspector |
 | Bounced light, with the sky at 0 | Photon |
 | Shadows | Performance |
 | One camera per room | <em>Align Selection with View</em> |
