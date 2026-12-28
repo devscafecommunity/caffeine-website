@@ -48,6 +48,8 @@ a convergir).
 
 - Fonte: um `SkyboxComponent` activo ou `GpuSceneRenderOptions::environmentPath`.
 - Especular: sempre que o skybox está ligado (metais). Difuso: só com IBL difuso activo.
+- Difusa vinda de baixo: uma fotografia do céu também é azul abaixo do horizonte. **Ground Bounce** no Skybox (0 a 1,
+  desligado por defeito) troca essa parte pela luz devolvida por um chão com a cor **Ground Color**, iluminado pelo céu e por parte do sol.
 
 Onde o passe de probe/planar não tem geometria, o shader recorre ao céu.
 

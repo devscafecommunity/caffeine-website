@@ -48,6 +48,8 @@ converging).
 
 - Source: an active `SkyboxComponent` or `GpuSceneRenderOptions::environmentPath`.
 - Specular: whenever the skybox is on (metals). Diffuse: only with diffuse IBL enabled.
+- Diffuse from below: a sky picture is blue under the horizon too. **Ground Bounce** on the Skybox (0 to 1, off by default)
+  replaces that part by light sent up by a ground of **Ground Color**, lit by the sky and part of the sun.
 
 Where a probe/planar pass has no geometry, the shader falls back to the sky.
 
