@@ -183,6 +183,10 @@ A painted terrain layer has a **Roughness (ORM)** field in Terrain Paint: the gr
 channel of that map, so mud can shine and dust stay matt. **Use selected material or picture** fills in colour, relief and
 roughness at once. A layer without the map stays matt, as before.
 
+**Bark Flakes** (Realistic) builds bark from plates of dead bark lying over older ones, each with its own broken edge.
+**Plate width** and **Plate length** set how much of the furrow shows; keep the plates longer than wide, because nearly square
+ones read as a stone wall on a trunk. The library's Oak Bark and Pine Bark are made with it.
+
 The generator's **Output preview** has a channel switcher so you can look at
 every baked map, not only the colour:
 
