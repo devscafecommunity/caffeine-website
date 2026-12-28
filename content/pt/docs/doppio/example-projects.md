@@ -32,17 +32,30 @@ O benchmark da floresta como projeto: 256 m de colinas, um trilho, uma clareira,
 
 Para ver por uma câmara, seleciona-a e escolhe <em>Scene > View from Selection</em>.
 
-## 3. Como se escreve um exemplo
+## 3. Light Room
+
+Duas salas fechadas, uma branca e uma com uma parede vermelha e outra verde. Não há sol, céu nem entidade de luz: uma placa que
+brilha no teto e o **Photon** fazem toda a iluminação, por isso uma mudança na luz refletida vê-se primeiro aqui.
+
+| Passo | Ferramenta |
+|---|---|
+| Quatro materiais, um deles com <em>Emission</em> | Material |
+| Paredes, caixas e placas | Create Entity (<em>Cube</em>), Inspector |
+| Luz refletida, com o céu a 0 | Photon |
+| Sombras | Performance |
+| Uma câmara por sala | <em>Align Selection with View</em> |
+
+## 4. Como se escreve um exemplo
 
 - Um passo é uma lista das mensagens que os painéis enviam e uma verificação do resultado. Não pode chamar o motor para fazer alterações.
 - O primeiro passo que registe um erro ou falhe a verificação para a construção e diz porquê.
 - Quando um passo não se consegue escrever, falta algo à ferramenta: corrige-se a ferramenta.
 - Sobe <code>version</code> em <code>uikit/example_projects.rs</code> quando os passos mudarem.
 
-## 4. Verificação
+## 5. Verificação
 
 ```bash
 scripts/build-examples.sh [OUT_DIR]
 ```
 
-Constrói todos os exemplos, volta a abri-los do disco, verifica que os ficheiros existem e que as câmaras estão acima do chão, e guarda uma imagem de cada câmara. Precisa de GPU e de <code>libcaffeine-capi</code>.
+Constrói todos os exemplos, volta a abri-los do disco, verifica que os ficheiros existem e que as câmaras estão acima do chão, e guarda uma imagem de cada câmara. Precisa de GPU e de <code>libcaffeine-capi</code>. <code>DOPPIO_EXAMPLES_ONLY=light_room</code> constrói só esse.

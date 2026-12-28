@@ -63,6 +63,9 @@ The triangle voxeliser writes the scene's geometry into the volume, including wh
 * **Skinned meshes** in the pose of the frame; they are revoxelised where they move.
 * **Cut-out meshes** only when the switch is on: foliage cards then shade like solid blocks.
 * Water and volumetric lights never.
+* **Surfaces that glow** are lights: a material with an **Emission** colour and strength (times the mean colour of its
+  emission map) lights what is around it, with no light entity. The strength is kept between 0.25 and 256; a fainter glow
+  is seen but lights nothing. A lamp smaller than a voxel (0.25 m) counts as one voxel, so it lights more than its size.
 
 ### Dirty regions
 

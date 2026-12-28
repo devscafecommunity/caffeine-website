@@ -167,7 +167,7 @@ Photon first: it is closest to done, benefits every scene now, and Micromeshes w
 ### Phase P-B — Quality and stability
 
 - [ ] Normal-aware spatial-temporal denoise of the SH resolve; clamp fireflies; ghosting metrics in tests.
-- [ ] Emissive surfaces as lights (materials already have emissive maps).
+- [x] Emissive surfaces as lights: the triangle voxeliser keeps their strength in the voxel's coverage. Seen in the **Light Room** example.
 - [ ] Sky as a proper source: feed the prefiltered environment (split-sum) to Photon far field and to
       specular IBL, one source of truth.
 - [ ] Glossy reflections from the probe field when screen-space tracing misses (replaces the per-object

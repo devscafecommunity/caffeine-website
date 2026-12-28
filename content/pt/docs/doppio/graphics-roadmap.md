@@ -167,7 +167,7 @@ Photon primeiro: é o mais perto de estar concluído, beneficia todas as cenas j
 ### Fase P-B — Qualidade e estabilidade
 
 - [ ] Denoise espaço-temporal sensível às normais do resolve SH; limitar fireflies; métricas de ghosting nos testes.
-- [ ] Superfícies emissivas como luzes (os materiais já têm emissive maps).
+- [x] Superfícies emissivas como luzes: o voxelizador de triângulos guarda a força na cobertura do voxel. Vê-se no exemplo **Light Room**.
 - [ ] O céu como fonte própria: alimentar o ambiente pré-filtrado (split-sum) ao campo distante do Photon e ao
       IBL especular, uma só fonte de verdade.
 - [ ] Reflexos glossy a partir do campo de probes quando o tracing em espaço de ecrã falha (substitui os

@@ -63,6 +63,9 @@ O voxelizador de triângulos escreve a geometria da cena no volume, incluindo o 
 * **Malhas com esqueleto** na pose do frame; são revoxelizadas onde se movem.
 * **Malhas recortadas** só quando o interruptor está ligado: os cartões de folhagem passam a sombrear como blocos sólidos.
 * A água e as luzes volumétricas nunca.
+* **As superfícies que brilham** são luzes: um material com cor e força de **Emission** (vezes a cor média do seu mapa de
+  emissão) ilumina o que está à volta, sem entidade de luz. A força fica entre 0,25 e 256; um brilho mais fraco
+  vê-se mas não ilumina. Um candeeiro menor do que um voxel (0,25 m) conta como um voxel e ilumina mais do que devia.
 
 ### Regiões sujas
 
