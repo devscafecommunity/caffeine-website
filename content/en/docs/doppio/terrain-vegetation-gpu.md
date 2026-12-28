@@ -28,6 +28,7 @@
 - The CPU still chooses chunks (a 32 m chunk is tested as a box against the frustum and the farthest species' distance) and builds at most 6 a frame, nearest first. It lists the pages of the visible chunks, lays out one segment of the compacted list per species variant and level, and uploads three small buffers: the page list, the group table and the draw arguments (instance counts zero).
 - A compute pass (before any render pass) runs one workgroup per page. A plant survives if its bounding sphere is within its species' draw distance and inside the planes; it picks the coarsest level whose error, seen from its distance, is under a pixel and a half; it takes a slot with an atomic add and copies its matrix there.
 - The draws read the compacted list as the instance stream and the counts from the arguments. A segment has room for all of its variant's plants (any level may take them all), so the list costs 64 bytes a plant for every level of a variant.
+- The plants are drawn twice from the same lists: first their depth alone, with a small shader that cuts the leaves out of their cards (<code>plant_depth.frag</code>), then their light, only where they are in sight. Leaves lie many deep in a crown, and lighting the hidden ones was most of the cost of a forest.
 - Each shadow cascade repeats the pass with its own buffers (a view slot per cascade), so the colour pass and the cascades never share a list.
 
 ## 3. Levels of detail
