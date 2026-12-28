@@ -29,20 +29,49 @@ O benchmark da floresta como projeto: 256 m de colinas, um trilho, uma clareira,
 | Trilho | Terrain Path |
 | Onze espécies | Nature Generator e Terrain Vegetation |
 | Sol, céu e câmaras | Create Entity, Inspector, <em>Align Selection with View</em> |
+| Sombras, e o aspeto da imagem | Performance, Color Grading |
 
 Para ver por uma câmara, seleciona-a e escolhe <em>Scene > View from Selection</em>.
 
-## 3. Como se escreve um exemplo
+## 3. Light Room
+
+Duas salas fechadas, uma branca e uma com uma parede vermelha e outra verde. Não há sol nem céu: uma area light no teto
+ilumina o que vê e o **Photon** o resto, por isso uma mudança na luz refletida vê-se primeiro aqui.
+
+| Passo | Ferramenta |
+|---|---|
+| Quatro materiais, um deles com <em>Emission</em> | Material |
+| Paredes, caixas e placas | Create Entity (<em>Cube</em>), Inspector |
+| A luz de cada placa | Create Entity (<em>Area Light</em>), Inspector |
+| Luz refletida, com o céu a 0 | Photon |
+| Sombras | Performance |
+| Uma câmara por sala | <em>Align Selection with View</em> |
+
+## 4. Sun Hall
+
+Uma sala fechada com janelas estreitas e aberturas no telhado, sol baixo, névoa no ar e um candeeiro no lado escuro: o sítio para avaliar raios
+de luz, névoa e sombras, e para ver se a luz do céu entra onde não deve.
+
+| Passo | Ferramenta |
+|---|---|
+| Dois materiais, paredes e telhado | Material, Create Entity (<em>Cube</em>), Inspector |
+| O sol e o candeeiro | Create Entity (<em>Directional Light</em>, <em>Spot Light</em>), Inspector |
+| Névoa escura com <em>Light rays</em> | Environment |
+| Ladrilhos polidos e uma bola de metal | Material, Create Entity (<em>Sphere</em>), Inspector |
+| Luz refletida e reflexos | Photon |
+| Sombras | Performance |
+
+## 5. Como se escreve um exemplo
 
 - Um passo é uma lista das mensagens que os painéis enviam e uma verificação do resultado. Não pode chamar o motor para fazer alterações.
 - O primeiro passo que registe um erro ou falhe a verificação para a construção e diz porquê.
 - Quando um passo não se consegue escrever, falta algo à ferramenta: corrige-se a ferramenta.
 - Sobe <code>version</code> em <code>uikit/example_projects.rs</code> quando os passos mudarem.
 
-## 4. Verificação
+## 6. Verificação
 
 ```bash
 scripts/build-examples.sh [OUT_DIR]
 ```
 
-Constrói todos os exemplos, volta a abri-los do disco, verifica que os ficheiros existem e que as câmaras estão acima do chão, e guarda uma imagem de cada câmara. Precisa de GPU e de <code>libcaffeine-capi</code>.
+Constrói todos os exemplos, volta a abri-los do disco, verifica que os ficheiros existem e que as câmaras estão acima do chão, e guarda uma imagem de cada câmara. Precisa de GPU e de <code>libcaffeine-capi</code>. <code>DOPPIO_EXAMPLES_ONLY=light_room</code> constrói só esse.
