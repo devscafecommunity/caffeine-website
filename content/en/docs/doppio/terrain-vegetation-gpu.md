@@ -32,7 +32,8 @@
 
 ## 3. Levels of detail
 
-- A mesh with at least 24 triangles gets up to two coarser levels, cut at 1.5%, 5% and 12% of its bounding radius; a cut is kept only if it removes at least a quarter of the triangles of the last kept one. A mesh that does not simplify has one level.
+- A mesh with at least 24 triangles gets up to three coarser levels, cut at 1.5%, 5% and 12% of its bounding radius; a cut is kept only if it removes at least a quarter of the triangles of the last kept one. A mesh that does not simplify has one level.
+- Leaves, twigs and grass are loose pieces with no edge to collapse. A sub-mesh of 40 pieces or more, each of at most 32 triangles, is thinned: the levels keep 60%, 30% and 12% of the pieces and enlarge them (at most three times) so the crown covers as much. Long pieces only get wider. The levels start at 6%, 16% and 40% of the median piece size, instead of the shares of the radius above.
 - Each sub-mesh is welded and cut on its own, so a tree's bark and leaves keep their draws and their materials, and a UV seam or hard edge stays a seam or an edge. Levels share the species' materials.
 - The level is chosen on the GPU per plant from the cut's error scaled by the plant's size and divided by its distance. The cache is keyed by mesh and geometry revision and also checks a signature of the geometry, because a mesh's address can be reused.
 - The first sight of a mesh builds its levels on the render thread (about a second for 80 000 triangles; vegetation meshes are usually far smaller).
