@@ -31,7 +31,7 @@ Cameras without `PostProcessComponent` usam `PostProcessStack::defaults()` (TAA 
 | **Anti-aliasing** | Pre-processing | FXAA / TAA, sharpness |
 | **Ambient occlusion** | Pre-processing | intensity, radius, bias |
 | **Auto exposure** | Color | min/max, adaptation speed, compensation |
-| **Color grading** | Color | exposure, contrast, saturation, temperature, tint |
+| **Color grading** | Color | exposure, contrast, saturation, temperature, tint; shadows/midtones/highlights; `.cube` LUT |
 | **Bloom** | Image | intensity, threshold, scatter |
 | **Depth of field** | Image | focus distance, aperture, focal length, max blur |
 | **Motion blur** | Image | intensity, max velocity |
