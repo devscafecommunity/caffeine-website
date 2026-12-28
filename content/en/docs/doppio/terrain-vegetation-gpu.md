@@ -30,6 +30,7 @@
 - The draws read the compacted list as the instance stream and the counts from the arguments. A segment has room for all of its variant's plants (any level may take them all), so the list costs 64 bytes a plant for every level of a variant.
 - The plants are drawn twice from the same lists: first their depth alone, with a small shader that cuts the leaves out of their cards (<code>plant_depth.frag</code>), then their light, only where they are in sight. Leaves lie many deep in a crown, and lighting the hidden ones was most of the cost of a forest.
 - Each shadow cascade repeats the pass with its own buffers (a view slot per cascade), so the colour pass and the cascades never share a list.
+- The sun's nearest cascade is drawn every frame; the other three take turns while only the camera moves, each as long as it still holds what the camera sees. Any other change (an object, a light, a plant, a material) draws all four at once, so in a scene where something always moves they are all drawn every frame. Wind reaches distant shadows up to three frames late.
 
 ## 3. Levels of detail
 

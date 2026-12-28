@@ -30,6 +30,7 @@
 - Os desenhos leem a lista compactada como fluxo de instâncias e as contagens dos argumentos. Um segmento tem lugar para todas as plantas da sua variante (qualquer nível pode ficar com todas), por isso a lista custa 64 bytes por planta por cada nível de uma variante.
 - As plantas são desenhadas duas vezes a partir das mesmas listas: primeiro só a profundidade, com um shader pequeno que recorta as folhas dos cartões (<code>plant_depth.frag</code>), depois a luz, apenas onde estão à vista. Numa copa há muitas folhas umas atrás das outras, e iluminar as escondidas era a maior parte do custo de uma floresta.
 - Cada cascata de sombra repete o passo com buffers próprios (um slot de vista por cascata), de modo que o passo de cor e as cascatas nunca partilham uma lista.
+- A cascata do sol mais próxima é desenhada em todas as imagens; as outras três desenham-se à vez enquanto só a câmara se move, cada uma enquanto ainda contiver o que a câmara vê. Qualquer outra mudança (um objeto, uma luz, uma planta, um material) desenha logo as quatro, por isso numa cena onde há sempre algo a mexer são todas desenhadas em cada imagem. O vento chega às sombras distantes até três imagens mais tarde.
 
 ## 3. Níveis de detalhe
 
