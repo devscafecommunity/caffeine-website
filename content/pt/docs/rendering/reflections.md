@@ -50,6 +50,9 @@ a convergir).
 - Especular: sempre que o skybox está ligado (metais). Difuso: só com IBL difuso activo.
 - Difusa vinda de baixo: uma fotografia do céu também é azul abaixo do horizonte. **Ground Bounce** no Skybox (0 a 1,
   desligado por defeito) troca essa parte pela luz devolvida por um chão com a cor **Ground Color**, iluminado pelo céu e por parte do sol.
+- Céu debaixo das árvores: **Canopy Shade** no Skybox (0 a 1, desligado por defeito) escurece a luz do céu debaixo das árvores
+  plantadas com Terrain Vegetation, e **Canopy Color** é a que ainda passa. Acompanha as árvores que se plantam ou tiram.
+  Só contam folhas (materiais recortados ou translúcidos, plantas acima de 2,5 m) e só a vegetação do terreno, não árvores postas como entidades.
 
 Onde o passe de probe/planar não tem geometria, o shader recorre ao céu.
 

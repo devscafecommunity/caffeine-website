@@ -50,6 +50,9 @@ converging).
 - Specular: whenever the skybox is on (metals). Diffuse: only with diffuse IBL enabled.
 - Diffuse from below: a sky picture is blue under the horizon too. **Ground Bounce** on the Skybox (0 to 1, off by default)
   replaces that part by light sent up by a ground of **Ground Color**, lit by the sky and part of the sun.
+- Sky under trees: **Canopy Shade** on the Skybox (0 to 1, off by default) dims the sky's light below the trees planted with
+  Terrain Vegetation, and **Canopy Color** is what still gets through. It follows the trees as they are planted or removed.
+  Only leaves count (cut-out or translucent materials, plants over 2.5 m), and only the terrain's vegetation, not trees placed as entities.
 
 Where a probe/planar pass has no geometry, the shader falls back to the sky.
 
