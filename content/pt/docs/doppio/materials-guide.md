@@ -190,6 +190,7 @@ O que é fino deve ficar fino: folhas pedem cerca de 0,012, terra pisada 0,015; 
 **Bark Flakes** (Realistic) faz a casca com placas de casca morta pousadas sobre outras mais velhas, cada uma com o seu bordo
 partido. **Plate width** e **Plate length** dizem quanto da fenda se vê; as placas devem ser mais compridas do que largas,
 porque quase quadradas parecem um muro de pedra no tronco. As Oak Bark e Pine Bark da biblioteca são feitas com ele.
+**Long furrows** alinha as falhas ao longo do tronco e **Uneven widths** põe cristas largas ao lado de estreitas, para os sulcos não parecerem penteados.
 
 O **Output preview** do gerador tem um seletor de canais para poder ver
 todos os mapas com bake, não apenas a cor:

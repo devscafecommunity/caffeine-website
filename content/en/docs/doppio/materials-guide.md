@@ -190,6 +190,7 @@ and is 0 (flat) by default. Keep thin things thin: leaves want about 0.012, trod
 **Bark Flakes** (Realistic) builds bark from plates of dead bark lying over older ones, each with its own broken edge.
 **Plate width** and **Plate length** set how much of the furrow shows; keep the plates longer than wide, because nearly square
 ones read as a stone wall on a trunk. The library's Oak Bark and Pine Bark are made with it.
+**Long furrows** lines the gaps up along the trunk and **Uneven widths** puts wide ridges beside narrow ones, so the furrows do not look combed.
 
 The generator's **Output preview** has a channel switcher so you can look at
 every baked map, not only the colour:
