@@ -39,7 +39,7 @@
 - Each sub-mesh is welded and cut on its own, so a tree's bark and leaves keep their draws and their materials, and a UV seam or hard edge stays a seam or an edge. Levels share the species' materials.
 - The level is chosen on the GPU per plant from the cut's error scaled by the plant's size and divided by its distance. The cache is keyed by mesh and geometry revision and also checks a signature of the geometry, because a mesh's address can be reused.
 - <strong>Plant detail at a distance</strong> (Performance tab, card Terrain vegetation; <code>Vegetation: Detail</code> of Forward Render Features) scales that distance: 2 keeps every level twice as far, 0.5 half as far. It belongs to the scene, so the game uses it too.
-- The first sight of a mesh builds its levels on the render thread (about a second for 80 000 triangles; vegetation meshes are usually far smaller).
+- The levels of a mesh seen for the first time are built on a thread, one mesh at a time; until then its plants are drawn whole. A texture asked for at another quality is decoded on a thread too, and the one in memory stands in. <code>caffeine_session_loading</code> (C ABI 38) says whether something is still on its way, and the editor keeps drawing until it is not.
 
 ## 4. Verification
 
@@ -61,5 +61,4 @@ All of it on an NVIDIA GeForce RTX 2060 SUPER (8 GB, Vulkan 1.4).
 - <strong>Impostors are not done.</strong> The coarsest level is a cut of the mesh (about 128 triangles at the bottom of a hierarchy), so a million distant plants still cost 160 million triangles. The planned fix is an octahedral impostor baked from the mesh (albedo, normal, alpha), drawn as one quad per plant through its own pipeline.
 - There is no occlusion culling against the previous frame's depth (the Micromesh path has the pyramid for it), and the cull has no GPU timing yet; the frame times above are wall times.
 - Spot and point lights do not get vegetation shadows, and the planar reflections still do not draw vegetation.
-- Levels are built on first sight on the render thread; baking them in the <code>.caf</code> (as the Micromesh section is meant to be) would remove that stall.
 - A frame uploads at most about 21 small buffers for one terrain and one sun; the device waits for the GPU when a frame passes 32 uploads, which several terrains or suns could reach.

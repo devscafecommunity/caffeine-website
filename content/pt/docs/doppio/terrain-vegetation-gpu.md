@@ -39,7 +39,7 @@
 - Cada sub-malha é soldada e cortada à parte, assim a casca e as folhas de uma árvore mantêm os seus desenhos e materiais, e uma costura de UV ou uma aresta dura continuam costura ou aresta. Os níveis partilham os materiais da espécie.
 - O nível é escolhido na GPU por planta a partir do erro do corte escalado pelo tamanho da planta e dividido pela sua distância. A cache é indexada por malha e revisão de geometria e verifica também uma assinatura da geometria, porque o endereço de uma malha pode ser reutilizado.
 - <strong>Plant detail at a distance</strong> (separador Performance, cartão Terrain vegetation; <code>Vegetation: Detail</code> do Forward Render Features) multiplica essa distância: 2 mantém cada nível até ao dobro, 0,5 até metade. Pertence à cena, por isso o jogo também o usa.
-- A primeira vez que uma malha é vista gera os seus níveis na thread de render (cerca de um segundo para 80 000 triângulos; as malhas de vegetação costumam ser muito menores).
+- Os níveis de uma malha vista pela primeira vez são feitos numa thread, uma malha de cada vez; até lá as suas plantas são desenhadas completas. Uma textura pedida noutra qualidade também é descodificada numa thread, e entretanto usa-se a que está em memória. <code>caffeine_session_loading</code> (C ABI 38) diz se ainda há algo a caminho, e o editor continua a desenhar até não haver.
 
 ## 4. Verificação
 
@@ -61,5 +61,4 @@ Tudo numa NVIDIA GeForce RTX 2060 SUPER (8 GB, Vulkan 1.4).
 - <strong>Os impostores não estão feitos.</strong> O nível mais grosseiro é um corte da malha (cerca de 128 triângulos no fundo de uma hierarquia), por isso um milhão de plantas distantes ainda custam 160 milhões de triângulos. A correção prevista é um impostor octaédrico gerado da malha (albedo, normal, alfa), desenhado como um quad por planta com o seu próprio pipeline.
 - Não há descarte por oclusão contra a profundidade do frame anterior (o caminho Micromesh tem a pirâmide para isso), e o descarte ainda não tem tempo de GPU; os tempos de frame acima são tempos de parede.
 - As luzes de ponto e de foco não recebem sombras da vegetação, e os reflexos planares continuam sem desenhar vegetação.
-- Os níveis são gerados na primeira vez que a malha é vista, na thread de render; gerá-los no <code>.caf</code> (como se pretende com a secção Micromesh) removeria essa paragem.
 - Um frame envia no máximo cerca de 21 buffers pequenos para um terreno e um sol; o dispositivo espera pela GPU quando um frame passa de 32 envios, o que vários terrenos ou sóis poderiam atingir.
