@@ -36,6 +36,7 @@
 - Folhas, raminhos e erva são peças soltas, sem arestas para juntar. Uma sub-malha com 40 peças ou mais, cada uma com 32 triângulos no máximo, é desbastada: os níveis guardam 60%, 30% e 12% das peças e aumentam-nas (três vezes no máximo) para a copa cobrir o mesmo. As peças compridas só alargam. Os níveis começam a 6%, 16% e 40% do tamanho mediano das peças, em vez das percentagens do raio acima.
 - Cada sub-malha é soldada e cortada à parte, assim a casca e as folhas de uma árvore mantêm os seus desenhos e materiais, e uma costura de UV ou uma aresta dura continuam costura ou aresta. Os níveis partilham os materiais da espécie.
 - O nível é escolhido na GPU por planta a partir do erro do corte escalado pelo tamanho da planta e dividido pela sua distância. A cache é indexada por malha e revisão de geometria e verifica também uma assinatura da geometria, porque o endereço de uma malha pode ser reutilizado.
+- <strong>Plant detail at a distance</strong> (separador Performance, cartão Terrain vegetation; <code>Vegetation: Detail</code> do Forward Render Features) multiplica essa distância: 2 mantém cada nível até ao dobro, 0,5 até metade. Pertence à cena, por isso o jogo também o usa.
 - A primeira vez que uma malha é vista gera os seus níveis na thread de render (cerca de um segundo para 80 000 triângulos; as malhas de vegetação costumam ser muito menores).
 
 ## 4. Verificação
