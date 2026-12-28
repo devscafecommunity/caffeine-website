@@ -179,6 +179,10 @@ Opções: `auto_height` (ativa por omissão: quando **Height** não está ligado
 é derivado da luminância da cor base, para que os heights nunca sejam um plano plano),
 `normalize_height` (estica para o intervalo completo 0..1) e `height_contrast`. **Relief depth** diz quão fundo é o relevo, em fração da largura da imagem: o normal map sai daí e tem a mesma inclinação em qualquer resolução.
 
+Uma camada pintada do terreno tem o campo **Roughness (ORM)** no Terrain Paint: o chão tira a rugosidade do canal verde
+desse mapa, e assim a lama pode brilhar e o pó ficar baço. **Use selected material or picture** preenche cor, relevo e
+rugosidade de uma vez. Uma camada sem o mapa fica baça, como antes.
+
 O **Output preview** do gerador tem um seletor de canais para poder ver
 todos os mapas com bake, não apenas a cor:
 
