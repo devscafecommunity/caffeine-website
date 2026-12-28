@@ -85,9 +85,22 @@ Because it uses the depth buffer it covers every object, terrain and water alike
 | **Max opacity** | `Fog Max Opacity` | The most it can hide |
 | **Sky blend** | `Fog Sky Blend` | 0 uses the fog colour, 1 uses the sky's own colour at the horizon in the direction looked at |
 | **Sun glow**, **Glow tight** | `Fog Sun Scatter`, `Fog Sun Exponent` | The glow of the fog towards the sun |
+| **Light rays** | `Fog Light` | How much light of the sun, the spot and the area lights the fog catches, cut by their shadows; 0 is off. It replaces the sun glow |
+| **Ray distance** | `Fog Light Distance` | Metres from the camera over which shadows cut the light |
+| **Towards light** | `Fog Light Forward` | 0 is the same from every side; higher is stronger when looking towards the light |
 | **Fog colour** | `Fog Color` | sRGB |
 
 With a sky blend above 0 the fog samples the same sky texture the sky pass draws, so a ground haze matches the horizon behind it.
+
+**Light rays** need shadows on (Performance tab). A half resolution pass walks 32 steps through the fog and asks the shadow maps at each
+one, so a window, a roof with gaps or a lamp draws its beam in the air, also with the light out of the picture. Point lights are not in it,
+and two lamps have shadows at once. A dark fog colour with a low sky blend shows the beams best. **Sun shafts** (section 3) are
+another effect: a glow on the screen around a sun that is in view.
+
+<figure class="doc-figure">
+  <img src="../images/doppio/environment/light-rays.jpg" alt="The Sun Hall example: beams through windows and roof, and the cone of a lamp" loading="lazy">
+  <figcaption>The Sun Hall example: the sun through the windows and the roof, and a lamp at the far end</figcaption>
+</figure>
 
 ## 5. Rain
 

@@ -85,9 +85,22 @@ Como usa o buffer de profundidade, cobre todos os objetos, terreno e água, e o 
 | **Max opacity** | `Fog Max Opacity` | O máximo que pode esconder |
 | **Sky blend** | `Fog Sky Blend` | 0 usa a cor da névoa, 1 usa a cor do próprio céu no horizonte na direção para onde se olha |
 | **Sun glow**, **Glow tight** | `Fog Sun Scatter`, `Fog Sun Exponent` | O brilho da névoa na direção do sol |
+| **Light rays** | `Fog Light` | Quanta luz do sol, dos focos e das area lights a névoa apanha, cortada pelas sombras; 0 desliga. Substitui o brilho do sol |
+| **Ray distance** | `Fog Light Distance` | Metros a partir da câmara em que as sombras cortam a luz |
+| **Towards light** | `Fog Light Forward` | 0 é igual de todos os lados; mais alto é mais forte a olhar para a luz |
 | **Fog colour** | `Fog Color` | sRGB |
 
 Com uma mistura de céu acima de 0 a névoa amostra a mesma textura de céu que o passo do céu desenha, por isso uma neblina no chão combina com o horizonte por trás dela.
+
+**Light rays** precisam das sombras ligadas (separador Performance). Um passo a meia resolução dá 32 passos pela névoa e consulta os mapas de sombra em
+cada um, por isso uma janela, um telhado com aberturas ou um candeeiro desenha o seu feixe no ar, mesmo com a luz fora da imagem. As luzes pontuais não
+entram, e só dois candeeiros têm sombras ao mesmo tempo. Uma cor de névoa escura com pouco sky blend mostra melhor os feixes. **Sun shafts** (secção 3) são
+outro efeito: um brilho no ecrã à volta de um sol que está à vista.
+
+<figure class="doc-figure">
+  <img src="../images/doppio/environment/light-rays.jpg" alt="O exemplo Sun Hall: feixes pelas janelas e pelo telhado, e o cone de um candeeiro" loading="lazy">
+  <figcaption>O exemplo Sun Hall: o sol pelas janelas e pelo telhado, e um candeeiro ao fundo</figcaption>
+</figure>
 
 ## 5. Chuva
 

@@ -46,14 +46,27 @@ ilumina o que vê e o **Photon** o resto, por isso uma mudança na luz refletida
 | Sombras | Performance |
 | Uma câmara por sala | <em>Align Selection with View</em> |
 
-## 4. Como se escreve um exemplo
+## 4. Sun Hall
+
+Uma sala fechada com janelas estreitas e aberturas no telhado, sol baixo, névoa no ar e um candeeiro no lado escuro: o sítio para avaliar raios
+de luz, névoa e sombras, e para ver se a luz do céu entra onde não deve.
+
+| Passo | Ferramenta |
+|---|---|
+| Dois materiais, paredes e telhado | Material, Create Entity (<em>Cube</em>), Inspector |
+| O sol e o candeeiro | Create Entity (<em>Directional Light</em>, <em>Spot Light</em>), Inspector |
+| Névoa escura com <em>Light rays</em> | Environment |
+| Luz refletida | Photon |
+| Sombras | Performance |
+
+## 5. Como se escreve um exemplo
 
 - Um passo é uma lista das mensagens que os painéis enviam e uma verificação do resultado. Não pode chamar o motor para fazer alterações.
 - O primeiro passo que registe um erro ou falhe a verificação para a construção e diz porquê.
 - Quando um passo não se consegue escrever, falta algo à ferramenta: corrige-se a ferramenta.
 - Sobe <code>version</code> em <code>uikit/example_projects.rs</code> quando os passos mudarem.
 
-## 5. Verificação
+## 6. Verificação
 
 ```bash
 scripts/build-examples.sh [OUT_DIR]

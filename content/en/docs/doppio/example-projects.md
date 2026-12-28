@@ -46,14 +46,27 @@ what it sees and **Photon** the rest, so a change in the bounced light shows her
 | Shadows | Performance |
 | One camera per room | <em>Align Selection with View</em> |
 
-## 4. How an example is written
+## 4. Sun Hall
+
+A closed hall with narrow windows and gaps in the roof, a low sun, haze in the air and one lamp in the dark end: the place to judge light
+rays, fog and shadows, and to see whether sky light leaks indoors.
+
+| Step | Tool |
+|---|---|
+| Two materials, walls and roof | Material, Create Entity (<em>Cube</em>), Inspector |
+| The sun and the lamp | Create Entity (<em>Directional Light</em>, <em>Spot Light</em>), Inspector |
+| Dark fog with <em>Light rays</em> | Environment |
+| Bounced light | Photon |
+| Shadows | Performance |
+
+## 5. How an example is written
 
 - A step is a list of the messages the panels send, and a check of the result. It cannot call the engine to make a change.
 - The first step that logs an error or fails its check stops the build and says why.
 - When a step cannot be written, the tool is missing something: fix the tool.
 - Raise <code>version</code> in <code>uikit/example_projects.rs</code> when the steps change.
 
-## 5. Verification
+## 6. Verification
 
 ```bash
 scripts/build-examples.sh [OUT_DIR]
