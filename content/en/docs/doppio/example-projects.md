@@ -29,6 +29,7 @@ The forest benchmark as a project: 256 m of hills, a footpath, a clearing, thirt
 | Footpath | Terrain Path |
 | Eleven species | Nature Generator and Terrain Vegetation |
 | Sun, sky and cameras | Create Entity, Inspector, <em>Align Selection with View</em> |
+| Shadows, and the look of the picture | Performance, Color Grading |
 
 To look through a camera, select it and choose <em>Scene > View from Selection</em>.
 

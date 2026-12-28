@@ -29,6 +29,7 @@ O benchmark da floresta como projeto: 256 m de colinas, um trilho, uma clareira,
 | Trilho | Terrain Path |
 | Onze espécies | Nature Generator e Terrain Vegetation |
 | Sol, céu e câmaras | Create Entity, Inspector, <em>Align Selection with View</em> |
+| Sombras, e o aspeto da imagem | Performance, Color Grading |
 
 Para ver por uma câmara, seleciona-a e escolhe <em>Scene > View from Selection</em>.
 
