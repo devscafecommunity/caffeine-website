@@ -177,7 +177,7 @@ Entradas, por ordem (os grafos mais antigos continuam a funcionar: as novas port
 
 Opções: `auto_height` (ativa por omissão: quando **Height** não está ligado, o height
 é derivado da luminância da cor base, para que os heights nunca sejam um plano plano),
-`normalize_height` (estica para o intervalo completo 0..1) e `height_contrast`.
+`normalize_height` (estica para o intervalo completo 0..1) e `height_contrast`. **Relief depth** diz quão fundo é o relevo, em fração da largura da imagem: o normal map sai daí e tem a mesma inclinação em qualquer resolução.
 
 O **Output preview** do gerador tem um seletor de canais para poder ver
 todos os mapas com bake, não apenas a cor:

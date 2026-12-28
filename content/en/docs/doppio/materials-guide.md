@@ -177,7 +177,7 @@ Inputs, in order (older graphs keep working: new ports are appended):
 
 Options: `auto_height` (default on: when **Height** is not connected, the height
 is derived from the base colour's luminance so heights are never a flat plane),
-`normalize_height` (stretches to the full 0..1 range) and `height_contrast`.
+`normalize_height` (stretches to the full 0..1 range) and `height_contrast`. **Relief depth** says how deep the relief is as a share of the picture's width: the normal map follows from it and is equally steep at every resolution.
 
 The generator's **Output preview** has a channel switcher so you can look at
 every baked map, not only the colour:
