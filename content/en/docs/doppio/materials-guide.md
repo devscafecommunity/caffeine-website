@@ -187,6 +187,11 @@ roughness at once. A layer without the map stays matt, as before.
 lies behind them, and shade each other. It reads the height in the alpha of the relief map, fades out between 9 and 18 m,
 and is 0 (flat) by default. Keep thin things thin: leaves want about 0.012, trodden soil 0.015; at 0.04 leaves become lumps.
 
+A picture of litter seen at a low angle is a smear, whatever its resolution. Cover it near the camera with real leaves: in
+Terrain Vegetation add a species from the **Fallen Leaves** recipe with a high **Per hectare**, **Drawn to (m)** about 18,
+**Room (m)** 0 (or grass takes their place), and **Lean to ground** 1, so that they lie along a slope instead of standing half in it.
+The Forest example does this as **Leaf Carpet**.
+
 **Bark Flakes** (Realistic) builds bark from plates of dead bark lying over older ones, each with its own broken edge.
 **Plate width** and **Plate length** set how much of the furrow shows; keep the plates longer than wide, because nearly square
 ones read as a stone wall on a trunk. The library's Oak Bark and Pine Bark are made with it.

@@ -187,6 +187,11 @@ rugosidade de uma vez. Uma camada sem o mapa fica baça, como antes.
 por trás e fazem sombra umas às outras. Lê a altura no alfa do mapa de relevo, desaparece entre 9 e 18 m e vem a 0 (plano).
 O que é fino deve ficar fino: folhas pedem cerca de 0,012, terra pisada 0,015; a 0,04 as folhas viram torrões.
 
+Uma imagem de folhada vista de lado vira um borrão, seja qual for a resolução. Perto da câmara, cobre-a com folhas a sério: em
+Terrain Vegetation, junta uma espécie com a receita **Fallen Leaves**, **Per hectare** alto, **Drawn to (m)** perto de 18,
+**Room (m)** a 0 (senão a relva tira-lhes o lugar) e **Lean to ground** a 1, para assentarem na encosta em vez de ficarem meio enterradas.
+O exemplo Forest faz isto com a espécie **Leaf Carpet**.
+
 **Bark Flakes** (Realistic) faz a casca com placas de casca morta pousadas sobre outras mais velhas, cada uma com o seu bordo
 partido. **Plate width** e **Plate length** dizem quanto da fenda se vê; as placas devem ser mais compridas do que largas,
 porque quase quadradas parecem um muro de pedra no tronco. As Oak Bark e Pine Bark da biblioteca são feitas com ele.
