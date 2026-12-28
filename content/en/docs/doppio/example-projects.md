@@ -56,7 +56,8 @@ rays, fog and shadows, and to see whether sky light leaks indoors.
 | Two materials, walls and roof | Material, Create Entity (<em>Cube</em>), Inspector |
 | The sun and the lamp | Create Entity (<em>Directional Light</em>, <em>Spot Light</em>), Inspector |
 | Dark fog with <em>Light rays</em> | Environment |
-| Bounced light | Photon |
+| Polished tiles and a metal ball | Material, Create Entity (<em>Sphere</em>), Inspector |
+| Bounced light and reflections | Photon |
 | Shadows | Performance |
 
 ## 5. How an example is written

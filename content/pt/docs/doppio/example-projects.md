@@ -56,7 +56,8 @@ de luz, névoa e sombras, e para ver se a luz do céu entra onde não deve.
 | Dois materiais, paredes e telhado | Material, Create Entity (<em>Cube</em>), Inspector |
 | O sol e o candeeiro | Create Entity (<em>Directional Light</em>, <em>Spot Light</em>), Inspector |
 | Névoa escura com <em>Light rays</em> | Environment |
-| Luz refletida | Photon |
+| Ladrilhos polidos e uma bola de metal | Material, Create Entity (<em>Sphere</em>), Inspector |
+| Luz refletida e reflexos | Photon |
 | Sombras | Performance |
 
 ## 5. Como se escreve um exemplo

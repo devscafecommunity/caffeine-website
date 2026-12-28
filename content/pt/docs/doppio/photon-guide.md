@@ -66,6 +66,12 @@ O voxelizador de triângulos escreve a geometria da cena no volume, incluindo o 
 * **As superfícies que brilham** são luzes: um material com cor e força de **Emission** (vezes a cor média do seu mapa de
   emissão) ilumina o que está à volta, sem entidade de luz. A força fica entre 0,25 e 256; um brilho mais fraco
   vê-se mas não ilumina. Um candeeiro menor do que um voxel (0,25 m) conta como um voxel e ilumina mais do que devia.
+* **Reflections** (desligado por defeito, caminho Compute): as superfícies refletem a imagem iluminada, com a luz refletida incluída, e onde um raio sai do
+  ecrã segue pelos voxels; só um raio que sai da cena vê o céu. Substitui a sonda de reflexão e o céu em chãos, paredes e outras
+  superfícies grandes. Objetos com menos de quatro metros ficam com a sonda, que é mais nítida. Os voxels têm 25 cm no melhor caso, por isso
+  o que está fora do ecrã aparece em formas suaves. Água, terreno, superfícies transparentes e vernizes ficam com o reflexo que tinham.
+* **O sol por aberturas estreitas.** Com as sombras ligadas, os voxels consultam o sol nos seus mapas de sombra, por isso a luz por uma janela ou fresta
+  mais estreita do que um voxel também ressalta. Onde nenhum mapa chega (atrás da câmara, ao longe) percorrem-se os voxels, como antes.
 * **As Area Lights** são o melhor candeeiro: **Create Entity > Area Light** é um retângulo (**Width**, **Height**, vezes a escala da
   entidade) que ilumina para o seu -Z, por igual e com sombras que amaciam com a distância. O Photon só leva o que ressalta, e as
   paredes ficam sem manchas. A **Intensity** usa a unidade da força de emissão: dá o mesmo número ao material do candeeiro e à

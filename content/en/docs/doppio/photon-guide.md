@@ -66,6 +66,12 @@ The triangle voxeliser writes the scene's geometry into the volume, including wh
 * **Surfaces that glow** are lights: a material with an **Emission** colour and strength (times the mean colour of its
   emission map) lights what is around it, with no light entity. The strength is kept between 0.25 and 256; a fainter glow
   is seen but lights nothing. A lamp smaller than a voxel (0.25 m) counts as one voxel, so it lights more than its size.
+* **Reflections** (off by default, Compute path): surfaces mirror the lit picture, bounced light included, and where a ray leaves the
+  screen it goes on through the voxels; only a ray that leaves the scene sees the sky. It replaces the reflection probe and the sky on
+  floors, walls and other large surfaces. Objects under four metres keep their probe, which is sharper. Voxels are 25 cm at best, so
+  what is off the screen shows as soft shapes. Water, terrain, transparent surfaces and clear coats keep the reflection they had.
+* **The sun through narrow openings.** With shadows on, the voxels look the sun up in its shadow maps, so light through a window or a gap
+  narrower than a voxel still bounces. Where no shadow map reaches (behind the camera, far away) the voxels are marched as before.
 * **Area lights** are the better lamp: **Create Entity > Area Light** is a rectangle (**Width**, **Height**, times the entity's scale)
   that shines along its -Z, evenly and with shadows that soften with distance. Photon only carries what bounces, so walls
   stay free of blotches. Its **Intensity** is in the unit of an emission strength: give a lamp's material and the light in it the
