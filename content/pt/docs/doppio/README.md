@@ -16,6 +16,7 @@ fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do 
 |---|---|
 | [`rust-ui.md`](rust-ui.md) | Arquitetura do editor Iced: painéis, componentes, ids, mensagens, a ponte para agentes |
 | [`headless-testing.md`](headless-testing.md) | O driver `doppio-headless`: ações, alvos, fluxos, capturas de ecrã |
+| [`example-projects.md`](example-projects.md) | Projetos de exemplo construídos com as ferramentas do editor: o separador, a Forest, como escrever um |
 | [`gizmos-and-markers.md`](gizmos-and-markers.md) | Gizmos de transformação e marcadores de cena para luzes, câmaras e colisores |
 | [`runtime-modifiers.md`](runtime-modifiers.md) | Tinta, humidade, neve e idade nos materiais em tempo de execução |
 

@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Doppio</span>
-  <span>Last updated: <time datetime="2026-11-21">2026-11-21</time></span>
+  <span>Last updated: <time datetime="2026-12-16">2026-12-16</time></span>
 </div>
 
 <p class="doc-lede">Build rocks, trees and low vegetation from a node graph, choose a quality level and place the result in the scene.</p>
@@ -105,10 +105,36 @@ Tested rule: Stylized < Balanced < Detailed in triangle count for rocks, trees a
 </figure>
 
 
-Presets are graphs too (23 of them; open one and every node is there to edit). The hi-fi ones show what
+Presets are graphs too (24 of them; open one and every node is there to edit). The hi-fi ones show what
 the graph is for: **Mossy Rock** (moss cards scattered over the rock), **Ancient Oak** (roots, thick
 branches and a dense crown) and **Fern Patch** (a scatter of fern clumps). Low-poly presets: Low-poly Rock,
-Low-poly Tree and Low-poly Pine.
+Low-poly Tree and Low-poly Pine. **Spruce** joins Pine as a second conifer (a narrow, drooping fir).
+
+### How a tree grows
+
+<figure class="doc-figure">
+  <img src="../images/doppio/nature/nature-tree-portraits.png" alt="Engine renders of the tree and shrub presets: oak, pine, spruce, birch, autumn maple, shrub, dead tree, low-poly pine, low-poly tree and ancient oak" loading="lazy">
+  <figcaption>The tree and shrub presets placed in a project and drawn by the engine, one per picture, with a sun and a ground
+  plane. Made by the <code>nature_engine_portraits_for_review</code> test (see section 9).</figcaption>
+</figure>
+
+**Grow Branches** grows the skeleton level by level, the way the tree-modelling papers (Weber and Penn) describe it,
+so a small segment budget thins the whole crown evenly instead of finishing one limb and starving the rest:
+
+| What | How |
+|---|---|
+| **Crown shape** | *Auto* (round for broadleaf, a cone for conifers), *Round*, *Cone*, *Dome*, *Column*, *Vase* or *Flame*. The shape sets the length of each main limb by its height on the trunk, so the outline of the crown is the shape you pick. |
+| **Even spread** | Limbs turn round the trunk by the golden angle and are spaced evenly up it (with a little jitter), so there are no clumps and no bare sides. Conifers grow **whorls** of 3-5 branches. |
+| **Smooth limbs** | Every branch is a curve: it bends away from its parent, wobbles with *Gnarl*, sags under *Droop* and turns up at the tip (*Tips reach up*). A step never turns more than about 20°, so there are no kinks. Broadleaf trees keep a **leader** to the top of the crown. |
+| **Taper** | Radii follow the pipe model (a child is thinner than its parent by its share of the flow), so trunks end in thin twigs. *Trunk flare* widens the base where it meets the ground; every limb ends in a rounded cap. |
+| **Styles** | *Broadleaf*, *Conifer*, *Dead* (bare, with broken stubs) and *Shrub* (several stems from the ground, no trunk). |
+
+**Leaves** put the cards where leaves are on a real tree: in **clusters** at the twig nodes (*Leaves per cluster*), turned
+toward the light with a little roll, smaller toward the twig tip, tinted per twig and darker deep inside the crown.
+Young leaves sit at the tips; the dry cell of the atlas is rare. The **twig atlases** of the *Leaf / Petal Texture* node
+carry a whole sprig per card: *Broadleaf Sprigs* and *Autumn Sprigs* (shoots with real leaves, baked from the *Broadleaf Twig* and *Autumn Twig* presets),
+*Conifer Sprays* (fir shoots) and *Pine Needles* (long needle bundles). With a twig atlas each card is one sprig, so the
+crown is dense for few triangles. Low poly makes solid **blob clumps** for broadleaf crowns and **tiered cones** for conifers.
 
 ## 4. Materials are nodes, and they are real assets
 
@@ -118,7 +144,7 @@ Part, and the preset graphs show them (a bark node feeding the trunk, a leaf tex
 | Node | Gives |
 |---|---|
 | **Library Material** | a preset from the PBR library (rock, bark, ground), baked once into `Nature/Materials/` |
-| **Leaf / Petal Texture** | a procedural cut-out card (leaf, petal) or an **atlas** (*Broadleaf Mix*, *Autumn Mix*: eight leaf shapes and tints in one image) baked to RGBA |
+| **Leaf / Petal Texture** | a procedural cut-out card (leaf, petal) or an **atlas** (*Broadleaf Mix*, *Autumn Mix*: eight leaf shapes and tints in one image) or a **twig atlas** (*Broadleaf Sprigs*, *Autumn Sprigs*, *Conifer Sprays*, *Pine Needles*: a whole sprig per cell) baked to RGBA |
 | **Solid Colour** | a plain colour and roughness, ideal for low poly |
 | **Your Material (.mat)** | any `.mat` of the project, used **as it is**, never copied or rebaked |
 | **Your Texture (PNG)** | a PNG with alpha; a **Cutout** material is made around it (`Nature/Materials/project_<name>.mat`) |
@@ -399,8 +425,8 @@ function (`uikit::recipe_ref::nature_variants`). See [`generator-recipes.md`](ge
 
 * **Real 3D leaf meshes** for the nearest leaves. (The translucent back face and the card normal map are done,
   see 4c.)
-* **Compound leaves and needle clusters** as atlas cells (the atlas is broadleaf only; conifers still use the
-  single card). Per-leaf tint now comes from the painted vertex colour as well as the atlas cells.
+* **Compound leaves** as atlas cells (sprigs and needle sprays are done, see section 3; a pinnate frond for ferns
+  is not). Per-leaf tint now comes from the painted vertex colour as well as the atlas cells.
 * **Bark from the mesh bake.** The generated bark (4c) tiles in UV space; the same bake used by the Rock Surface
   (curvature, AO, height) could drive knots, peeling, moss on the shady side, roots flaring into the ground,
   broken branches and stumps (the reference is a mossy rotten stump).
@@ -417,7 +443,7 @@ oak crown with varied, curved leaves.
 * Material slots exist now (see *Merge parts*); what is left for hi-fi vegetation is the root flare and the ground-contact blend.
 * The slot list is one text field of at most ~250 bytes: about seven slots with project-relative paths. Placement keeps the slots that fit whole
   and reports the rest.
-* The Low-poly Pine preset is still a stack of blobs rather than tiered cones; a cone-tier node is wanted.
+* Grass and fern presets still use the earlier blades and fronds; the new growth only covers trees and shrubs.
 * Painted colour exists only on leaf cards and blades (trunks and rocks are white), there is no LOD chain or
   billboard impostor for distant trees.
 * The preview is a quick shape render without textures or shadows; **Place in scene** shows the real thing.
@@ -517,6 +543,13 @@ combine them, then an honest list of what is still short of a close-up photograp
 ./scripts/capture-nature-docs.sh      # headless screenshots of the tab and the placed scene (needs libcaffeine-capi)
 ```
 
+The tree portraits come from a test that places each preset in a fresh engine and renders it offscreen
+(`DOPPIO_NATURE_PORTRAIT_ONLY=Oak,Pine` limits the list):
+
+```bash
+cd doppio && DOPPIO_NATURE_PORTRAITS=/tmp/portraits cargo test -p doppio-ui --lib nature_engine_portraits_for_review
+```
+
 ## Golden rule: every material is an asset
 
 The Library Material, Leaf / Petal Texture and Solid Colour nodes (and every preset) are only
@@ -546,3 +579,20 @@ line per parameter, `expose <name> <node>.<param> [min max]` (for example `expos
 a range the parameter's own range applies, and a graph with nothing exposed is unchanged, so old recipes and their
 bake caches stay valid. A `unique on` class is baked once
 per instance, for hero objects.
+
+## Make your own foliage and ground
+
+Nothing in the library is closed: every picture is a graph you can open, change and export.
+
+| What | Where |
+|---|---|
+| Bark | Material Generator, nodes <em>Bark Plates</em> and <em>Papery Bark</em>. Library barks used by a tree are in <code>Materials/Nature</code> with their graph beside them; bake and save, and the trees wear the change. |
+| Leaves, fronds, grass | Texture Generator, nodes <em>Leaf</em>, <em>Fern Frond</em> and <em>Grass Blade</em>. <em>Export</em> writes the picture and, beside it, <code>_n.png</code> (relief) and <code>_orm.png</code> (roughness, and in its alpha the light that gets through). |
+| Your leaf on a plant | Nature Generator, node <em>Your Texture</em>: it finds the two maps by their names. |
+| Twigs for a crown | Nature Generator: build a twig (<em>Shoot</em>, <em>Leaf Sites</em> with <em>Seen from: The front</em>, <em>Leaf</em>, <em>Place Leaves</em>) or start from the presets <em>Broadleaf Twig</em>, <em>Autumn Twig</em>, <em>Fir Spray</em> and <em>Pine Tuft</em>. <em>Bake Card</em> looks at the model from the front in eight variations and writes a cut-out material with colour, relief, roughness and thickness. Put it in a tree with <em>Your Material</em>. |
+| Real grass and fallen leaves | Nature Generator: the <em>Meadow Patch</em> and <em>Fallen Leaves</em> presets. <em>Grass Blades</em> has <em>Dry blades</em>; <em>Ground Points</em> lays anything on the ground, with its own tilt and lift. Under them, the ground materials <em>Dead Grass</em> (node <em>Grass Thatch</em>) and <em>Forest Floor</em> (node <em>Leaf Litter</em>). |
+| Shape of a crown | Nature Generator, node <em>Grow (Space Colonization)</em>: <em>Leaf masses</em> builds the crown from separate rounded masses with air between them, <em>Uneven outline</em> makes its sides differ. <em>Trunk runs into the crown</em> keeps the trunk upright up there instead of bending to the first mass. For conifers, <em>Grow Branches</em> has <em>Loose whorls</em> and <em>Leaves</em> has <em>Sprays hang</em>. |
+| Broken rock | Nature Generator, node <em>Fracture</em>: joints in three directions at unequal distances; <em>Closed joints</em> leaves fewer of them open and <em>Steps between blocks</em> shifts the slabs. The stone itself is the <em>Weathered Rock</em> node of the Material Generator. |
+| Twigs darker than the trunk | Nature Generator, node <em>Branch Tubes</em>: <em>Dark young twigs</em>, and below which radius (<em>Twigs are thinner than</em>). The <em>Birch</em> preset uses it. |
+| Colour of a species | Terrain Vegetation: <em>Tint</em> and <em>Colour jitter</em>, which makes every plant a little different. |
+| Terrain layers | Terrain Paint: select a material in Assets and press <em>Use selected material or picture</em>. The height in the alpha of its normal map decides which layer shows where two meet. |

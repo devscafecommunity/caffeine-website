@@ -13,7 +13,7 @@ o sistema constrói o mundo, e cada planta adapta-se ao sítio onde está porque
 hash das suas coordenadas. É um <strong>complemento do Terrain Generator</strong>, não um substituto: o terreno
 continua a ser um grafo, a composição decide o que vive nele.</p>
 
-> **Estado: construído.** A construção no núcleo (`src/caffeine/world`), a C ABI (v28), o bake `.cinst` e o seu
+> **Estado: construído.** A construção no núcleo (`src/caffeine/world`), a C ABI (v32), o bake `.cinst` e o seu
 > caminho de desenho, a cache de bakes e o separador World no Doppio existem; a secção 8 lista o que está feito e as
 > poucas coisas ainda em aberto. Substitui as partes "arquitetura alvo" e "separador World" de
 > [`photoreal-world-roadmap.md`](photoreal-world-roadmap.md), que fica como a validação da ideia e das fases de
@@ -202,7 +202,7 @@ da instância. Por omissão usa o pool.
 Uma função determinística, `World::build(request) -> WorldPart`
 ([`WorldBuild.hpp`](https://github.com/devscafecommunity/caffeine/blob/main/src/caffeine/world/WorldBuild.hpp)), no
 núcleo, para que o Doppio, o runtime e o driver headless corram o mesmo código. A C ABI envolve-a sem sessão
-(`caffeine_world_build`, v28):
+(`caffeine_world_build`, v32):
 
 ```text
 1. resolve     every ref -> recipe (kind and version checked); fail with a list, build nothing
@@ -348,7 +348,7 @@ Cada passo é útil sozinho e testável em headless. `[x]` significa que já é 
 - [x] Salt de classe a partir do `id` da classe (`classSalt`, FNV-1a + SplitMix64, gémeo em Rust `recipe_ref::content_hash`);
       resolução de refs através de um callback resolvedor com verificação de tipo e versão; lista de erros tudo-ou-nada.
 - [x] Camada de edição: `override remove|move|pin`, indexada por `(class, cell)`; `Scatter::Instance` transporta a sua célula.
-- [x] C ABI v28: `caffeine_world_build` e os seus getters, `caffeine_world_check`, POD, testes em C++ e em Rust.
+- [x] C ABI v32: `caffeine_world_build` e os seus getters, `caffeine_world_check`, POD, testes em C++ e em Rust.
 - [x] Testes (`tests/test_world.cpp`): as metades somam o todo; reordenar ou adicionar classes não move as
       outras; 7 threads igual a 1; overrides; hash golden das instâncias.
 

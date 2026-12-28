@@ -177,7 +177,25 @@ Inputs, in order (older graphs keep working: new ports are appended):
 
 Options: `auto_height` (default on: when **Height** is not connected, the height
 is derived from the base colour's luminance so heights are never a flat plane),
-`normalize_height` (stretches to the full 0..1 range) and `height_contrast`.
+`normalize_height` (stretches to the full 0..1 range) and `height_contrast`. **Relief depth** says how deep the relief is as a share of the picture's width: the normal map follows from it and is equally steep at every resolution.
+
+A painted terrain layer has a **Roughness (ORM)** field in Terrain Paint: the ground takes its roughness from the green
+channel of that map, so mud can shine and dust stay matt. **Use selected material or picture** fills in colour, relief and
+roughness at once. A layer without the map stays matt, as before.
+
+**Relief depth (m)** on the same layer gives the ground volume near the camera: stones and leaves stand up and hide what
+lies behind them, and shade each other. It reads the height in the alpha of the relief map, fades out between 9 and 18 m,
+and is 0 (flat) by default. Keep thin things thin: leaves want about 0.012, trodden soil 0.015; at 0.04 leaves become lumps.
+
+A picture of litter seen at a low angle is a smear, whatever its resolution. Cover it near the camera with real leaves: in
+Terrain Vegetation add a species from the **Fallen Leaves** recipe with a high **Per hectare**, **Drawn to (m)** about 18,
+**Room (m)** 0 (or grass takes their place), and **Lean to ground** 1, so that they lie along a slope instead of standing half in it.
+The Forest example does this as **Leaf Carpet**.
+
+**Bark Flakes** (Realistic) builds bark from plates of dead bark lying over older ones, each with its own broken edge.
+**Plate width** and **Plate length** set how much of the furrow shows; keep the plates longer than wide, because nearly square
+ones read as a stone wall on a trunk. The library's Oak Bark and Pine Bark are made with it.
+**Long furrows** lines the gaps up along the trunk and **Uneven widths** puts wide ridges beside narrow ones, so the furrows do not look combed.
 
 The generator's **Output preview** has a channel switcher so you can look at
 every baked map, not only the colour:

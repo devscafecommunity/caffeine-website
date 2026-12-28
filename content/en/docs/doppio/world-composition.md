@@ -13,7 +13,7 @@ composition; the system builds the world, and every plant adapts to the place wh
 randomness comes from a hash of its coordinates. It is a <strong>complement to the Terrain Generator</strong>,
 not a replacement: the terrain stays a graph, the composition decides what lives on it.</p>
 
-> **Status: built.** The core build (`src/caffeine/world`), the C ABI (v28), the `.cinst` bake and its draw path,
+> **Status: built.** The core build (`src/caffeine/world`), the C ABI (v32), the `.cinst` bake and its draw path,
 > the bake cache and the World tab in Doppio exist; section 8 lists what is done and the few things still open.
 > It replaces the "target architecture" and "World tab" parts of
 > [`photoreal-world-roadmap.md`](photoreal-world-roadmap.md), which stays as the validation of the idea and the
@@ -198,7 +198,7 @@ trees near the player's start): it is baked per instance, seeded by the instance
 One deterministic function, `World::build(request) -> WorldPart`
 ([`WorldBuild.hpp`](https://github.com/devscafecommunity/caffeine/blob/main/src/caffeine/world/WorldBuild.hpp)), in the
 core so Doppio, the runtime and the headless driver run the same code. The C ABI wraps it without a session
-(`caffeine_world_build`, v28):
+(`caffeine_world_build`, v32):
 
 ```text
 1. resolve     every ref -> recipe (kind and version checked); fail with a list, build nothing
@@ -340,7 +340,7 @@ Each step is useful alone and testable headless. `[x]` means already true on the
 - [x] Class salt from the class `id` (`classSalt`, FNV-1a + SplitMix64, Rust twin `recipe_ref::content_hash`);
       ref resolution through a resolver callback with kind and version check; all-or-nothing error list.
 - [x] Edit layer: `override remove|move|pin`, keyed by `(class, cell)`; `Scatter::Instance` carries its cell.
-- [x] C ABI v28: `caffeine_world_build` and its getters, `caffeine_world_check`, POD, tests in C++ and Rust.
+- [x] C ABI v32: `caffeine_world_build` and its getters, `caffeine_world_check`, POD, tests in C++ and Rust.
 - [x] Tests (`tests/test_world.cpp`): halves add up to the whole; reordering or adding classes does not move
       the others; 7 threads equal 1; overrides; golden instance hash.
 

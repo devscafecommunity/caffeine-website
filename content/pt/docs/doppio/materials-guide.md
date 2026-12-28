@@ -177,7 +177,25 @@ Entradas, por ordem (os grafos mais antigos continuam a funcionar: as novas port
 
 Opções: `auto_height` (ativa por omissão: quando **Height** não está ligado, o height
 é derivado da luminância da cor base, para que os heights nunca sejam um plano plano),
-`normalize_height` (estica para o intervalo completo 0..1) e `height_contrast`.
+`normalize_height` (estica para o intervalo completo 0..1) e `height_contrast`. **Relief depth** diz quão fundo é o relevo, em fração da largura da imagem: o normal map sai daí e tem a mesma inclinação em qualquer resolução.
+
+Uma camada pintada do terreno tem o campo **Roughness (ORM)** no Terrain Paint: o chão tira a rugosidade do canal verde
+desse mapa, e assim a lama pode brilhar e o pó ficar baço. **Use selected material or picture** preenche cor, relevo e
+rugosidade de uma vez. Uma camada sem o mapa fica baça, como antes.
+
+**Relief depth (m)**, na mesma camada, dá volume ao chão perto da câmara: pedras e folhas erguem-se, tapam o que está
+por trás e fazem sombra umas às outras. Lê a altura no alfa do mapa de relevo, desaparece entre 9 e 18 m e vem a 0 (plano).
+O que é fino deve ficar fino: folhas pedem cerca de 0,012, terra pisada 0,015; a 0,04 as folhas viram torrões.
+
+Uma imagem de folhada vista de lado vira um borrão, seja qual for a resolução. Perto da câmara, cobre-a com folhas a sério: em
+Terrain Vegetation, junta uma espécie com a receita **Fallen Leaves**, **Per hectare** alto, **Drawn to (m)** perto de 18,
+**Room (m)** a 0 (senão a relva tira-lhes o lugar) e **Lean to ground** a 1, para assentarem na encosta em vez de ficarem meio enterradas.
+O exemplo Forest faz isto com a espécie **Leaf Carpet**.
+
+**Bark Flakes** (Realistic) faz a casca com placas de casca morta pousadas sobre outras mais velhas, cada uma com o seu bordo
+partido. **Plate width** e **Plate length** dizem quanto da fenda se vê; as placas devem ser mais compridas do que largas,
+porque quase quadradas parecem um muro de pedra no tronco. As Oak Bark e Pine Bark da biblioteca são feitas com ele.
+**Long furrows** alinha as falhas ao longo do tronco e **Uneven widths** põe cristas largas ao lado de estreitas, para os sulcos não parecerem penteados.
 
 O **Output preview** do gerador tem um seletor de canais para poder ver
 todos os mapas com bake, não apenas a cor:

@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Estável</span>
   <span class="doc-badge">Doppio</span>
-  <span>Última atualização: <time datetime="2026-11-21">2026-11-21</time></span>
+  <span>Última atualização: <time datetime="2026-12-16">2026-12-16</time></span>
 </div>
 
 <p class="doc-lede">Construa rochas, árvores e vegetação rasteira a partir de um grafo de nós, escolha um nível de qualidade e coloque o resultado na cena.</p>
@@ -105,10 +105,36 @@ Regra testada: Stylized < Balanced < Detailed em contagem de triângulos para ro
 </figure>
 
 
-Os presets também são grafos (23 deles; abra um e todos os nós estão lá para editar). Os hi-fi mostram para que
+Os presets também são grafos (24 deles; abra um e todos os nós estão lá para editar). Os hi-fi mostram para que
 serve o grafo: **Mossy Rock** (cards de musgo espalhados sobre a rocha), **Ancient Oak** (raízes, ramos grossos
 e uma copa densa) e **Fern Patch** (um scatter de tufos de feto). Presets low-poly: Low-poly Rock,
-Low-poly Tree e Low-poly Pine.
+Low-poly Tree e Low-poly Pine. O **Spruce** junta-se ao Pine como segunda conífera (um abeto estreito e descaído).
+
+### Como cresce uma árvore
+
+<figure class="doc-figure">
+  <img src="../images/doppio/nature/nature-tree-portraits.png" alt="Renders do motor dos presets de árvores e arbustos: carvalho, pinheiro, abeto, bétula, ácer de outono, arbusto, árvore morta, pinheiro low-poly, árvore low-poly e carvalho antigo" loading="lazy">
+  <figcaption>Os presets de árvores e arbustos colocados num projeto e desenhados pelo motor, um por imagem, com sol e um plano
+  de chão. Feito pelo teste <code>nature_engine_portraits_for_review</code> (ver secção 9).</figcaption>
+</figure>
+
+O **Grow Branches** faz crescer o esqueleto nível a nível, como o descrevem os artigos de modelação de árvores (Weber e Penn),
+por isso um orçamento pequeno de segmentos rarefaz a copa toda por igual em vez de acabar um ramo e deixar os outros à fome:
+
+| O quê | Como |
+|---|---|
+| **Crown shape** | *Auto* (redonda para folhosas, um cone para coníferas), *Round*, *Cone*, *Dome*, *Column*, *Vase* ou *Flame*. A forma define o comprimento de cada ramo principal pela sua altura no tronco, por isso o contorno da copa é a forma que escolher. |
+| **Distribuição uniforme** | Os ramos rodam à volta do tronco pelo ângulo de ouro e espaçam-se por igual ao longo dele (com um pouco de jitter), por isso não há tufos nem lados nus. As coníferas crescem em **verticilos** de 3-5 ramos. |
+| **Ramos suaves** | Cada ramo é uma curva: afasta-se do pai, ondula com *Gnarl*, descai com *Droop* e sobe na ponta (*Tips reach up*). Um passo nunca vira mais de cerca de 20°, por isso não há quebras. As folhosas mantêm uma **guia** até ao topo da copa. |
+| **Afunilamento** | Os raios seguem o modelo de tubos (um filho é mais fino que o pai pela sua parte do fluxo), por isso os troncos acabam em raminhos finos. *Trunk flare* alarga a base onde toca o chão; cada ramo acaba numa tampa arredondada. |
+| **Estilos** | *Broadleaf*, *Conifer*, *Dead* (nua, com cotos partidos) e *Shrub* (vários caules desde o chão, sem tronco). |
+
+O **Leaves** põe os cards onde as folhas estão numa árvore real: em **tufos** nos nós dos raminhos (*Leaves per cluster*), virados
+para a luz com um pouco de rotação, mais pequenos para a ponta do raminho, com tom por raminho e mais escuros no fundo da copa.
+As folhas novas ficam nas pontas; a célula seca do atlas é rara. Os **atlas de raminhos** do nó *Leaf / Petal Texture*
+levam um raminho inteiro por card: *Broadleaf Sprigs* e *Autumn Sprigs* (rebentos com folhas a sério, com bake dos presets *Broadleaf Twig* e *Autumn Twig*),
+*Conifer Sprays* (rebentos de abeto) e *Pine Needles* (feixes de agulhas longas). Com um atlas de raminhos cada card é um raminho, por isso a
+copa fica densa com poucos triângulos. O low poly faz **tufos sólidos** nas copas de folhosas e **cones em níveis** nas coníferas.
 
 ## 4. Os materiais são nós, e são assets reais
 
@@ -118,7 +144,7 @@ Part, e os grafos dos presets mostram-nos (um nó de casca a alimentar o tronco,
 | Nó | Dá |
 |---|---|
 | **Library Material** | um preset da biblioteca PBR (rocha, casca, chão), cozinhado uma vez em `Nature/Materials/` |
-| **Leaf / Petal Texture** | um card recortado procedural (folha, pétala) ou um **atlas** (*Broadleaf Mix*, *Autumn Mix*: oito formas e tons de folha numa só imagem) cozinhado para RGBA |
+| **Leaf / Petal Texture** | um card recortado procedural (folha, pétala) ou um **atlas** (*Broadleaf Mix*, *Autumn Mix*: oito formas e tons de folha numa só imagem) ou um **atlas de raminhos** (*Broadleaf Sprigs*, *Autumn Sprigs*, *Conifer Sprays*, *Pine Needles*: um raminho inteiro por célula) cozinhado para RGBA |
 | **Solid Colour** | uma cor simples e roughness, ideal para low poly |
 | **Your Material (.mat)** | qualquer `.mat` do projeto, usado **tal como está**, nunca copiado nem recozinhado |
 | **Your Texture (PNG)** | um PNG com alpha; é criado um material **Cutout** à sua volta (`Nature/Materials/project_<name>.mat`) |
@@ -399,8 +425,8 @@ função (`uikit::recipe_ref::nature_variants`). Veja [`generator-recipes.md`](g
 
 * **Meshes de folha 3D reais** para as folhas mais próximas. (A face de trás translúcida e o mapa de normais do card estão feitos,
   veja 4c.)
-* **Folhas compostas e tufos de agulhas** como células do atlas (o atlas é só de folhosas; as coníferas continuam a usar o
-  card único). A tint por folha vem agora também da cor de vértice pintada, além das células do atlas.
+* **Folhas compostas** como células do atlas (os raminhos e os rebentos de agulhas estão feitos, ver secção 3; uma fronde
+  pinada para os fetos não). A tint por folha vem agora também da cor de vértice pintada, além das células do atlas.
 * **Casca a partir do bake da mesh.** A casca gerada (4c) faz tiling no espaço UV; o mesmo bake usado pelo Rock Surface
   (curvature, AO, height) poderia gerar nós, descasque, musgo no lado sombrio, raízes que se alargam para o chão,
   ramos partidos e tocos (a referência é um toco podre e musgoso).
@@ -417,7 +443,7 @@ carvalho com folhas variadas e curvas.
 * Os material slots já existem (veja *Merge parts*); o que falta para a vegetação hi-fi é o alargamento das raízes e a mistura no contacto com o solo.
 * A lista de slots é um campo de texto de no máximo ~250 bytes: cerca de sete slots com caminhos relativos ao projeto. A colocação mantém os slots que cabem inteiros
   e reporta os restantes.
-* O preset Low-poly Pine continua a ser uma pilha de blobs em vez de cones em níveis; é desejado um nó de níveis cónicos.
+* Os presets de erva e fetos ainda usam as lâminas e frondes anteriores; o novo crescimento só cobre árvores e arbustos.
 * A cor pintada existe apenas em cards de folhas e lâminas (troncos e rochas são brancos), não há cadeia de LOD nem
   impostor billboard para árvores distantes.
 * A pré-visualização é um render rápido de formas sem texturas nem sombras; **Place in scene** mostra a coisa real.
@@ -517,6 +543,13 @@ os combinar, seguida de uma lista honesta do que ainda fica aquém de uma fotogr
 ./scripts/capture-nature-docs.sh      # headless screenshots of the tab and the placed scene (needs libcaffeine-capi)
 ```
 
+Os retratos das árvores vêm de um teste que coloca cada preset num motor novo e o desenha fora do ecrã
+(`DOPPIO_NATURE_PORTRAIT_ONLY=Oak,Pine` limita a lista):
+
+```bash
+cd doppio && DOPPIO_NATURE_PORTRAITS=/tmp/portraits cargo test -p doppio-ui --lib nature_engine_portraits_for_review
+```
+
 ## Regra de ouro: todo o material é um asset
 
 Os nós Library Material, Leaf / Petal Texture e Solid Colour (e todos os presets) são apenas
@@ -546,3 +579,20 @@ declara-o com uma linha por parâmetro, `expose <name> <node>.<param> [min max]`
 `expose rough 2.amount 0.1 1.25`); sem intervalo aplica-se o do próprio parâmetro, e um grafo sem nada exposto fica
 igual, por isso as receitas antigas e as suas caches de bake continuam válidas. Uma classe com
 `unique on` é gerada uma vez por instância, para objetos hero.
+
+## Cria a tua própria folhagem e o teu chão
+
+Nada na biblioteca está fechado: cada imagem é um grafo que podes abrir, mudar e exportar.
+
+| O quê | Onde |
+|---|---|
+| Casca | Material Generator, nós <em>Bark Plates</em> e <em>Papery Bark</em>. As cascas da biblioteca usadas por uma árvore estão em <code>Materials/Nature</code> com o grafo ao lado; faz bake e guarda, e as árvores passam a usar a alteração. |
+| Folhas, fetos, erva | Texture Generator, nós <em>Leaf</em>, <em>Fern Frond</em> e <em>Grass Blade</em>. <em>Export</em> escreve a imagem e, ao lado, <code>_n.png</code> (relevo) e <code>_orm.png</code> (rugosidade e, no alfa, a luz que atravessa). |
+| A tua folha numa planta | Nature Generator, nó <em>Your Texture</em>: encontra os dois mapas pelo nome. |
+| Raminhos para uma copa | Nature Generator: constrói um raminho (<em>Shoot</em>, <em>Leaf Sites</em> com <em>Seen from: The front</em>, <em>Leaf</em>, <em>Place Leaves</em>) ou parte dos presets <em>Broadleaf Twig</em>, <em>Autumn Twig</em>, <em>Fir Spray</em> e <em>Pine Tuft</em>. <em>Bake Card</em> vê o modelo de frente em oito variações e escreve um material recortado com cor, relevo, rugosidade e espessura. Põe-no numa árvore com <em>Your Material</em>. |
+| Relva a sério e folhas caídas | Nature Generator: presets <em>Meadow Patch</em> e <em>Fallen Leaves</em>. <em>Grass Blades</em> tem <em>Dry blades</em>; <em>Ground Points</em> pousa qualquer coisa no chão, com inclinação e altura próprias. Por baixo, os materiais de chão <em>Dead Grass</em> (nó <em>Grass Thatch</em>) e <em>Forest Floor</em> (nó <em>Leaf Litter</em>). |
+| Forma de uma copa | Nature Generator, nó <em>Grow (Space Colonization)</em>: <em>Leaf masses</em> faz a copa com massas arredondadas separadas, com ar entre elas, e <em>Uneven outline</em> torna os lados diferentes. <em>Trunk runs into the crown</em> mantém o tronco direito copa adentro, em vez de dobrar para a primeira massa. Para coníferas, <em>Grow Branches</em> tem <em>Loose whorls</em> e <em>Leaves</em> tem <em>Sprays hang</em>. |
+| Rocha partida | Nature Generator, nó <em>Fracture</em>: juntas em três direções a distâncias desiguais; <em>Closed joints</em> deixa menos juntas abertas e <em>Steps between blocks</em> desnivela os blocos. A pedra em si é o nó <em>Weathered Rock</em> do Material Generator. |
+| Raminhos mais escuros que o tronco | Nature Generator, nó <em>Branch Tubes</em>: <em>Dark young twigs</em>, e abaixo de que raio (<em>Twigs are thinner than</em>). O preset <em>Birch</em> usa-o. |
+| Cor de uma espécie | Terrain Vegetation: <em>Tint</em> e <em>Colour jitter</em>, que torna cada planta um pouco diferente. |
+| Camadas do terreno | Terrain Paint: seleciona um material em Assets e carrega em <em>Use selected material or picture</em>. A altura no alfa do normal map decide que camada se vê onde duas se encontram. |
