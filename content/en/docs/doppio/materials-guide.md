@@ -183,6 +183,10 @@ A painted terrain layer has a **Roughness (ORM)** field in Terrain Paint: the gr
 channel of that map, so mud can shine and dust stay matt. **Use selected material or picture** fills in colour, relief and
 roughness at once. A layer without the map stays matt, as before.
 
+**Relief depth (m)** on the same layer gives the ground volume near the camera: stones and leaves stand up and hide what
+lies behind them, and shade each other. It reads the height in the alpha of the relief map, fades out between 9 and 18 m,
+and is 0 (flat) by default. Keep thin things thin: leaves want about 0.012, trodden soil 0.015; at 0.04 leaves become lumps.
+
 **Bark Flakes** (Realistic) builds bark from plates of dead bark lying over older ones, each with its own broken edge.
 **Plate width** and **Plate length** set how much of the furrow shows; keep the plates longer than wide, because nearly square
 ones read as a stone wall on a trunk. The library's Oak Bark and Pine Bark are made with it.
