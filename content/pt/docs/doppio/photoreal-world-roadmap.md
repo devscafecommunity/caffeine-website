@@ -22,7 +22,7 @@ A ideia tem quatro partes. O seu estado no repositório:
 
 | Ideia | Estado | Evidência |
 |---|---|---|
-| Materiais procedurais, multifrequência, anti-tiling | **Feito**, afine com receitas | ~123 ops procedurais, 78 presets, classe Variation (`material-pipeline.md`) |
+| Materiais procedurais, multifrequência, anti-tiling | **Feito**, afine com receitas | 135 ops procedurais, 88 presets, classe Variation (`material-pipeline.md`) |
 | Profundidade: parallax, micro-sombras, AO, IBL | **Feito** | POM com autossombra, displacement geométrico, AO derivado da altura, env map + IBL por probe (`scene_lit.frag`) |
 | Regras como ficheiros (`.nature`, `.mat`, grafos de terreno/água) | **Feito por ferramenta**, sem ligação entre si | cada gerador guarda o seu próprio grafo e coloca assets |
 | Seed → mundo determinístico, com streaming por chunk | **Parcial** | `ProceduralStreamer` + `hash01(cx, cz, seed)` existem, mas usam um terreno fbm e props incorporados, não os geradores |

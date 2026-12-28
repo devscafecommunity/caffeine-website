@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Estável</span>
   <span class="doc-badge">Doppio</span>
-  <span>Última atualização: <time datetime="2026-12-16">2026-12-16</time></span>
+  <span>Última atualização: <time datetime="2026-12-28">2026-12-28</time></span>
 </div>
 
 <p class="doc-lede">Construa rochas, árvores e vegetação rasteira a partir de um grafo de nós, escolha um nível de qualidade e coloque o resultado na cena.</p>
@@ -60,13 +60,14 @@ Tudo é determinístico: o mesmo grafo, qualidade e seeds constroem sempre o mes
 | Categoria | Nós |
 |---|---|
 | Shapes | **Icosphere**, **Ellipsoid** |
-| Modifiers | **Noise Displace** (altos e baixos fractais), **Cut Planes** (faces de rocha facetadas), **Flat Base**, **Transform**, **Place on Ground**, **Subdivide**, **Shade** (smooth / flat / ângulo de crease), **UV Box Projection** |
+| Modifiers | **Noise Displace** (altos e baixos fractais), **Strata** (camadas inclinadas, as mais duras salientes), **Fracture** (juntas que partem a pedra em blocos), **Cut Planes** (faces de rocha facetadas), **Flat Base**, **Transform**, **Place on Ground**, **Subdivide**, **Shade** (smooth / flat / ângulo de crease), **UV Box Projection** |
+| Surface | **Rock Surface** (um conjunto de texturas com bake a partir do modelo, secção 4b) |
 | Combine | **Merge** |
-| Trees | **Grow Branches** (skeleton), **Roots**, **Branch Tubes**, **Leaves** (cards dobrados e caídos com um atlas de formas de folha, ou blobs) |
+| Trees | Madeira: **Grow Branches** ou **Grow (Space Colonization)** (skeletons), **Twigs**, **Roots**, **Branch Tubes**. Folhagem num só nó: **Leaves** (cards dobrados e caídos com um atlas de formas de folha, ou blobs). Folhagem por etapas: **Shoot**, **Leaf Sites**, **Leaf**, **Place Leaves** |
 | Plants | **Grass Blades**, **Fern Fronds**, **Leafy Bush**, **Stem**, **Petals** |
-| Scatter | **Scatter Points**, **Instance on Points** (musgo, seixos, folhas pequenas sobre qualquer mesh) |
+| Scatter | **Scatter Points**, **Ground Points** (pousa qualquer coisa no chão), **Instance on Points** (musgo, seixos, folhas pequenas sobre qualquer mesh) |
 | Output | **Texture** (imagens somadas num material), **Material** (definições de superfície), **Part**, **Output** |
-| Materials | **Library Material** (presets de rocha, casca, chão), **Leaf / Petal Texture** (cards e atlas), **Solid Colour**, **Your Material (.mat)**, **Your Texture (PNG)** |
+| Materials | **Library Material** (presets de rocha, casca, chão), **Leaf / Petal Texture** (cards e atlas), **Solid Colour**, **Your Material (.mat)**, **Your Texture (PNG)**, **Edit Library Material** (secção 4) |
 | Output | **Part**, **Output** |
 
 As rochas são `Icosphere → Noise Displace → Cut Planes → Noise Displace (grain) → Flat Base → Transform → Place
@@ -105,10 +106,22 @@ Regra testada: Stylized < Balanced < Detailed em contagem de triângulos para ro
 </figure>
 
 
-Os presets também são grafos (24 deles; abra um e todos os nós estão lá para editar). Os hi-fi mostram para que
+Os presets também são grafos (36 deles; abra um e todos os nós estão lá para editar). Os hi-fi mostram para que
 serve o grafo: **Mossy Rock** (cards de musgo espalhados sobre a rocha), **Ancient Oak** (raízes, ramos grossos
 e uma copa densa) e **Fern Patch** (um scatter de tufos de feto). Presets low-poly: Low-poly Rock,
 Low-poly Tree e Low-poly Pine. O **Spruce** junta-se ao Pine como segunda conífera (um abeto estreito e descaído).
+
+| Categoria | Presets |
+|---|---|
+| Rocks (10) | Boulder, Cut Stone, Flat Slab, Pebble, Crystal Spire, Layered Cliff, Fractured Granite, Mossy Rock, Photoreal Rock, Low-poly Rock |
+| Trees (12) | Natural Oak, Orchard Tree, Young Tree, Oak, Ancient Oak, Birch, Autumn Maple, Pine, Spruce, Dead Tree, Low-poly Tree, Low-poly Pine |
+| Twigs (4) | Broadleaf Twig, Autumn Twig, Fir Spray, Pine Tuft: feitos para o **Bake Card**, que os transforma nas imagens que uma copa veste |
+| Plants (10) | Grass Clump, Tall Grass, Meadow Patch, Fallen Leaves, Fern, Fern Patch, Shrub, Autumn Shrub, Pink Flower, White Flower |
+
+<figure class="doc-figure">
+  <img src="../images/doppio/nature/nature-twigs.png" alt="Presets de raminhos" loading="lazy">
+  <figcaption>Os presets de raminhos, vistos de frente, tal como o Bake Card os vê</figcaption>
+</figure>
 
 ### Como cresce uma árvore
 
@@ -135,6 +148,21 @@ As folhas novas ficam nas pontas; a célula seca do atlas é rara. Os **atlas de
 levam um raminho inteiro por card: *Broadleaf Sprigs* e *Autumn Sprigs* (rebentos com folhas a sério, com bake dos presets *Broadleaf Twig* e *Autumn Twig*),
 *Conifer Sprays* (rebentos de abeto) e *Pine Needles* (feixes de agulhas longas). Com um atlas de raminhos cada card é um raminho, por isso a
 copa fica densa com poucos triângulos. O low poly faz **tufos sólidos** nas copas de folhosas e **cones em níveis** nas coníferas.
+
+### Árvores feitas em etapas separadas
+
+*Natural Oak*, *Orchard Tree* e *Young Tree* mantêm madeira, rebentos e folhas à parte: três partes, cada uma com a sua
+mesh, material e textura, por isso pode mudar uma sem mexer nas outras.
+
+| Etapa | Nó | O que decide |
+|---|---|---|
+| 1. Madeira | **Grow (Space Colonization)** | Há pontos a encher a copa e os ramos competem por eles, por isso bifurcam onde há espaço. *Age* define a altura e o tronco por uma curva de crescimento; *Crown shape*, *Gaps in the crown*, *Leaf masses* e *Uneven outline* dão-lhe a forma. |
+| 2. Rebentos | **Twigs** | Rebentos finos, só na madeira fina: *Shoots per metre*, *Length* e *Grow on wood up to* (uma parte do raio do tronco). |
+| 3. Onde nascem as folhas | **Leaf Sites** | *Arrangement* (alternada, espiral, oposta ou verticilada), nós por metro e quanto se viram para a luz (*Face the light*). |
+| 4. Uma folha | **Leaf** | Uma mesh a sério: *Outline*, comprimento, largura, dobra, queda e pecíolo. *Card (texture cuts it)* deixa o contorno para a imagem. |
+| 5. A copa | **Place Leaves** | Copia a folha para cada sítio, dentro de um *Triangle budget*, com *Colour variation* e *Shade inside the crown*. |
+
+As folhas passam pelo **Place Leaves** para uma Part própria; a madeira e os rebentos passam cada um por **Branch Tubes** para a sua.
 
 ## 4. Os materiais são nós, e são assets reais
 
@@ -423,10 +451,10 @@ função (`uikit::recipe_ref::nature_variants`). Veja [`generator-recipes.md`](g
 
 **Ainda falta:**
 
-* **Meshes de folha 3D reais** para as folhas mais próximas. (A face de trás translúcida e o mapa de normais do card estão feitos,
+* **Meshes de folha 3D reais só perto da câmara.** *Leaf* e *Place Leaves* fazem-nas, mas para a copa inteira. (A face de trás translúcida e o mapa de normais do card estão feitos,
   veja 4c.)
-* **Folhas compostas** como células do atlas (os raminhos e os rebentos de agulhas estão feitos, ver secção 3; uma fronde
-  pinada para os fetos não). A tint por folha vem agora também da cor de vértice pintada, além das células do atlas.
+* **Folhas compostas** como células do atlas (os raminhos e os rebentos de agulhas estão feitos, ver secção 3; o Texture Generator tem *Compound Leaf* e *Fern Frond*, cada um
+  uma só imagem). A tint por folha vem agora também da cor de vértice pintada, além das células do atlas.
 * **Casca a partir do bake da mesh.** A casca gerada (4c) faz tiling no espaço UV; o mesmo bake usado pelo Rock Surface
   (curvature, AO, height) poderia gerar nós, descasque, musgo no lado sombrio, raízes que se alargam para o chão,
   ramos partidos e tocos (a referência é um toco podre e musgoso).
@@ -444,8 +472,8 @@ carvalho com folhas variadas e curvas.
 * A lista de slots é um campo de texto de no máximo ~250 bytes: cerca de sete slots com caminhos relativos ao projeto. A colocação mantém os slots que cabem inteiros
   e reporta os restantes.
 * Os presets de erva e fetos ainda usam as lâminas e frondes anteriores; o novo crescimento só cobre árvores e arbustos.
-* A cor pintada existe apenas em cards de folhas e lâminas (troncos e rochas são brancos), não há cadeia de LOD nem
-  impostor billboard para árvores distantes.
+* A cor pintada existe apenas em cards de folhas e lâminas (troncos e rochas são brancos). As plantas de um terreno têm níveis mais grosseiros ao longe
+  (ver [vegetação do terreno](terrain-vegetation-gpu.md)); não há impostor billboard para as árvores mais distantes.
 * A pré-visualização é um render rápido de formas sem texturas nem sombras; **Place in scene** mostra a coisa real.
 * Apenas `.obj` (ainda não há escritor de `.glb`).
 * O scatter sobre terreno, os biomas e os mapas de densidade pertencem ao gerador de terreno, que é separado.
@@ -462,15 +490,15 @@ os combinar, seguida de uma lista honesta do que ainda fica aquém de uma fotogr
 <table class="doc-table">
   <thead><tr><th>Ingrediente</th><th>Estado</th><th>Como obter agora</th></tr></thead>
   <tbody>
-    <tr><td>Esqueleto irregular</td><td>Feito</td><td><strong>Grow Branches</strong>: <em>Gnarl</em>, <em>Droop</em>, 3-4 níveis, <em>Branches start at</em> 0,3-0,4, um orçamento alto de segmentos, seeds diferentes</td></tr>
+    <tr><td>Esqueleto irregular</td><td>Feito</td><td><strong>Grow (Space Colonization)</strong>: <em>Leaf masses</em>, <em>Uneven outline</em>, <em>Gnarl</em>; ou <strong>Grow Branches</strong>: <em>Gnarl</em>, <em>Droop</em>, 3-4 níveis, <em>Branches start at</em> 0,3-0,4, um orçamento alto de segmentos, seeds diferentes</td></tr>
     <tr><td>Relevo e cor da casca</td><td>Feito (espaço UV)</td><td>casca gerada de carvalho, pinheiro ou vidoeiro: sulcos com parallax, occlusion nas fendas, musgo nas fendas do carvalho; empilhe os seus próprios scans com nós <strong>Texture</strong></td></tr>
     <tr><td>Raízes e base do tronco</td><td>Parcial</td><td>nó <strong>Roots</strong> (o alargamento é geometria, não uma saia misturada)</td></tr>
     <tr><td>Folhas variadas</td><td>Feito</td><td>atlas de folhas 4 x 2, cards dobrados e caídos, tamanhos de 0,55-1,35x, folhas interiores escuras</td></tr>
     <tr><td>Sombreamento das folhas</td><td>Feito</td><td>occlusion da copa cozinhada na cor de vértice, mapa de normais a partir do card, sombras testadas por alpha, <em>translucency</em></td></tr>
     <tr><td>Movimento</td><td>Feito</td><td>wind sway partilhado por tronco e copa, flutter pintado nas pontas das folhas, fase por árvore</td></tr>
-    <tr><td>Variedade numa floresta</td><td>Feito na ferramenta, ainda não no mundo</td><td>variantes com seed (<code>doppio-material variants</code>) e o núcleo de scatter (tint, escala, variante por instância)</td></tr>
+    <tr><td>Variedade numa floresta</td><td>Feito</td><td>Terrain Vegetation (<em>Tint</em>, <em>Colour jitter</em>, várias receitas por espécie), o <a href="world-composition.md">World Composer</a>, ou variantes com seed (<code>doppio-material variants</code>)</td></tr>
     <tr><td>Estação, chuva, neve, idade</td><td>Feito</td><td>modificadores em tempo de execução no Mesh Renderer ou no material: tint, wetness, snow, age</td></tr>
-    <tr><td>Massa de árvores</td><td>Parcial</td><td>cópias instanciadas em batch; ainda sem cadeia de LOD nem impostores</td></tr>
+    <tr><td>Massa de árvores</td><td>Parcial</td><td>as plantas do terreno são instanciadas e têm níveis mais grosseiros ao longe; ainda sem impostores</td></tr>
   </tbody>
 </table>
 
@@ -514,12 +542,12 @@ os combinar, seguida de uma lista honesta do que ainda fica aquém de uma fotogr
 <details>
   <summary>Lista honesta, e que roadmap resolve cada ponto</summary>
   <ul>
-    <li><strong>As folhas são cards, não meshes.</strong> A um metro a silhueta é um card com borda de alpha; estão planeadas meshes de folha 3D reais para as folhas mais próximas (secção 8, <em>Real 3D leaf meshes</em>).</li>
+    <li><strong>A maioria das copas são cards, não meshes.</strong> A um metro a silhueta é um card com borda de alpha. <em>Leaf</em> e <em>Place Leaves</em> fazem folhas a sério, mas ainda nada as usa só perto da câmara.</li>
     <li><strong>A casca faz tiling no espaço UV.</strong> Sem nós, placas a descascar, tocos partidos nem musgo que siga o lado sombrio: o bake da mesh que conduz o Rock Surface poderia fazê-lo (<em>Bark from the mesh bake</em>).</li>
     <li><strong>Um material por tipo de superfície.</strong> Uma entidade fundida tem um material slot por parte (tronco, ramos, raízes, cada um com a sua casca), mas as partes sólidas e cut-out continuam a ser duas entidades porque as sombras são por entidade.</li>
     <li><strong>Sem modelo de subsurface scattering.</strong> A translucency é um termo de luz por trás, não luz a difundir-se dentro de uma folha ou casca.</li>
-    <li><strong>Sem cadeia de LOD nem impostores.</strong> Uma árvore hero é cara e uma floresta delas ainda não é possível (<a href="photoreal-world-roadmap.md">photoreal-world-roadmap.md</a>, fase 4).</li>
-    <li><strong>Nada coloca árvores sobre o terreno por si.</strong> O núcleo de scatter existe e está testado, mas nenhuma ferramenta do editor nem máscara de terreno o alimenta ainda (fases 1, 2 e 6).</li>
+    <li><strong>Sem impostores.</strong> As plantas de um terreno têm níveis de detalhe (<a href="terrain-vegetation-gpu.md">terrain-vegetation-gpu.md</a>), mas as árvores mais distantes ainda são desenhadas como geometria (<a href="photoreal-world-roadmap.md">photoreal-world-roadmap.md</a>, fase 4).</li>
+    <li><strong>O separador Nature coloca um modelo de cada vez.</strong> Para cobrir um terreno, use a receita como espécie no Terrain Vegetation ou como classe no <a href="world-composition.md">World Composer</a>.</li>
     <li><strong>A iluminação global é em screen-space para a luz direta.</strong> A luz que ressalta sob uma copa é aproximada até o Photon injetar as luzes reais (<a href="graphics-roadmap.md">graphics-roadmap.md</a>, fase P-A).</li>
     <li><strong>Geometria densa.</strong> Um tronco de 100k triângulos com geometria de casca real precisa do renderer de clusters, e ele existe: ligue o <strong>Micromesh</strong> no Mesh Renderer de uma parte opaca colocada (rochas, troncos, rochedos) e ela é desenhada como um corte de clusters escolhido pela GPU com sombras, cores de vértice e sub-meshes (veja <a href="micromeshes.md">micromeshes.md</a>; 6x menos triângulos em rochas densas, 3x numa floresta densa). Colocar liga-o para partes sólidas de 3 000 triângulos ou mais (a checkbox <strong>Micromesh</strong>), e os cards de folhagem testados por alpha e as partes animadas por vento ficam no caminho instanciado por desenho.</li>
   </ul>
@@ -586,7 +614,7 @@ Nada na biblioteca está fechado: cada imagem é um grafo que podes abrir, mudar
 
 | O quê | Onde |
 |---|---|
-| Casca | Material Generator, nós <em>Bark Plates</em> e <em>Papery Bark</em>. As cascas da biblioteca usadas por uma árvore estão em <code>Materials/Nature</code> com o grafo ao lado; faz bake e guarda, e as árvores passam a usar a alteração. |
+| Casca | Material Generator, nós <em>Bark Flakes</em>, <em>Bark Plates</em> e <em>Papery Bark</em>. As cascas da biblioteca usadas por uma árvore estão em <code>Materials/Nature</code> com o grafo ao lado; faz bake e guarda, e as árvores passam a usar a alteração. |
 | Folhas, fetos, erva | Texture Generator, nós <em>Leaf</em>, <em>Fern Frond</em> e <em>Grass Blade</em>. <em>Export</em> escreve a imagem e, ao lado, <code>_n.png</code> (relevo) e <code>_orm.png</code> (rugosidade e, no alfa, a luz que atravessa). |
 | A tua folha numa planta | Nature Generator, nó <em>Your Texture</em>: encontra os dois mapas pelo nome. |
 | Raminhos para uma copa | Nature Generator: constrói um raminho (<em>Shoot</em>, <em>Leaf Sites</em> com <em>Seen from: The front</em>, <em>Leaf</em>, <em>Place Leaves</em>) ou parte dos presets <em>Broadleaf Twig</em>, <em>Autumn Twig</em>, <em>Fir Spray</em> e <em>Pine Tuft</em>. <em>Bake Card</em> vê o modelo de frente em oito variações e escreve um material recortado com cor, relevo, rugosidade e espessura. Põe-no numa árvore com <em>Your Material</em>. |

@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Estável</span>
   <span class="doc-badge">Doppio</span>
-  <span>Última atualização: <time datetime="2026-11-18">2026-11-18</time></span>
+  <span>Última atualização: <time datetime="2026-12-28">2026-12-28</time></span>
 </div>
 
 <p class="doc-lede">Um guia prático para criar materiais PBR tileable com a biblioteca de nós procedurais, profundidade e bake de mapas.</p>
@@ -20,7 +20,7 @@ as regenerar estão no fim.
 ## 1. A biblioteca procedural
 
 O separador Generator é um grafo de nós que faz bake para os mapas do material. Além
-dos nós originais, tem agora **129 operações orientadas a dados** (`uikit/procedural/`),
+dos nós originais, tem agora **135 operações orientadas a dados** (`uikit/procedural/`),
 todas com seed, tileable e multithread:
 
 | Category | Examples |
@@ -33,13 +33,13 @@ todas com seed, tileable e multithread:
 | Geometry (8) | Transform 2D, Mirror, Polar, Twirl, Pixelate, Slope Blur, Tile Sampler, Warp |
 | Height & PBR (14) | Height-to-Normal, Height Blend, Terrace, Bevel, Curvature, multi-scale AO, Edge Wear, Dust |
 | **Variation (6)** | Noise Variation, Cell Variation, Patch Blend, Tile Shuffle, Wave Function Collapse, Diamond-Square |
-| **Realistic (17)** | Rock Fracture, River Pebbles, Grass Blades, Water Waves, Foam, Bark Fissures, Soil Clumps, Leaf Litter, Lichen, Wet / Puddle Mask, Cavity Grime, Ice, Lava, Asphalt, Carbon Fibre, Paint Chips, Water Droplets |
+| **Realistic (23)** | Rock Fracture, Weathered Rock, River Pebbles, Grass Blades, Grass Thatch, Water Waves, Foam, Bark Flakes, Bark Plates, Papery Bark, Bark Fissures, Soil Clumps, Trodden Soil, Leaf Litter, Lichen, Wet / Puddle Mask, Cavity Grime, Ice, Lava, Asphalt, Carbon Fibre, Paint Chips, Water Droplets |
 
 Aparecem na palette de nós agrupados por categoria (com pesquisa) e os seus
 parâmetros recebem automaticamente sliders, seletores de cor e dropdowns no
 painel de propriedades, porque cada op é uma linha de tabela (`OpDef`).
 
-### Biblioteca de presets (85 materiais)
+### Biblioteca de presets (88 materiais)
 
 O dropdown **Library** no cabeçalho do Generator parte de um grafo pronto
 (um passo com undo; a sua resolução é mantida). Os presets são grafos normais,
@@ -82,6 +82,10 @@ fotorrealistas. Todos fazem tiling, têm seed e vivem em `uikit/procedural/reali
 | Bark Fissures | placas esticadas na vertical, separadas por fissuras | Colour, Height |
 | Soil Clumps | torrões, migalhas e pequenas pedras | Colour, Height |
 | Leaf Litter | folhas sobrepostas com nervuras, de três a quatro camadas de profundidade | Colour, Height |
+| Weathered Rock | a pele de uma rocha antiga: massas arredondadas, faces partidas, algumas fraturas longas, minerais, manchas e líquenes | Colour, Height |
+| Bark Flakes, Bark Plates, Papery Bark | placas de casca morta sobre outras mais antigas, cristas contínuas, e o papel da bétula com as suas marcas e rolos | Colour, Height |
+| Trodden Soil | terra pisada: grão, pedras e covas húmidas | Colour, Height |
+| Grass Thatch | lâminas mortas e caídas, emaranhadas sobre o solo, algumas ainda verdes | Colour, Height |
 | Lichen | colónias irregulares | Mask |
 | Wet / Puddle Mask | as zonas baixas de uma entrada de height enchem-se de água | Mask |
 | Cavity Grime | sujidade a acumular-se nas frestas de uma entrada de height | Mask |
@@ -114,6 +118,9 @@ droplets on glass, swamp), **Realistic Nature** (lawn, meadow, dry and tall wild
 needles, forest floor, autumn leaves), **Realistic Ground** (soil, forest mud, fresh and cracked
 asphalt), **Realistic Wood** (oak, pine and birch bark) e **Realistic Man-made** (carbon fibre,
 chipped red and blue paint, rusty painted panel, mossy brick wall).
+
+A família **Ground** tem três materiais feitos para camadas de terreno: *Dead Grass* (com *Grass Thatch*), *Trodden Path* e
+*Damp Path*. O exemplo Forest usa-os por baixo das plantas.
 
 ### Variation: padrões vivos que nunca se repetem
 

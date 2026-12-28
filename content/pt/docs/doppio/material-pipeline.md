@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Referência</span>
   <span class="doc-badge">Doppio</span>
-  <span>Última atualização: <time datetime="2026-11-20">2026-11-20</time></span>
+  <span>Última atualização: <time datetime="2026-12-28">2026-12-28</time></span>
   <span>Fonte: <a href="https://github.com/devscafecommunity/caffeine/blob/main/material-pipeline.md"><code>material-pipeline.md</code></a></span>
 </div>
 
@@ -255,9 +255,9 @@ que ainda falta ao pintor.
 
 Guia de utilizador com imagens renderizadas: [materials-guide.md](materials-guide.md).
 
-- [x] `uikit/procedural/`: ~123 ops orientadas a dados, tileable, com seed e multithread
+- [x] `uikit/procedural/`: 135 ops orientadas a dados, tileable, com seed e multithread
       (`NodeKind::Proc`) — Noise 16, Natural 17, Patterns 18, Shapes 8,
-      Math 25, Geometry 8, Height & PBR 14, **Realistic 17** (`realistic.rs`). Cada op é uma linha `OpDef` (portas,
+      Math 25, Geometry 8, Height & PBR 14, Variation 6, **Realistic 23** (`realistic.rs`, `bark.rs`). Cada op é uma linha `OpDef` (portas,
       `ParamSpec`s, cores, `eval`); a palette, o painel de propriedades, o `.mgraph`
       (`proc <id> …`) e o MaterialCraft (`doppio_proc`) são gerados a partir dela.
 - [x] Nó Output: entradas Emissive / Opacity / Normal acrescentadas depois de
@@ -265,7 +265,7 @@ Guia de utilizador com imagens renderizadas: [materials-guide.md](materials-guid
       está ligado), `normalize_height` e `height_contrast`, para que o height nunca seja
       um plano plano. `BakedMaterial` ganhou `emissive(16)`, `has_emissive`,
       `opacity(16)`, `has_opacity`, `normal`.
-- [x] `uikit/material_library.rs`: 78 presets parametrizáveis (Stone, Brick,
+- [x] `uikit/material_library.rs`: 88 presets parametrizáveis (Stone, Brick,
       Concrete, Ground, Wood, Metal, Fabric, Organic, Sci-fi, Misc e as famílias Realistic
       Rock/Water/Nature/Ground/Wood/Man-made com camadas de acento opcionais
       e ligação de emissive), escolhidos a partir do
@@ -354,8 +354,8 @@ Plano à escala do mundo (seed, scatter, streaming): [`photoreal-world-roadmap.m
 - [x] Painel próprio, ficheiro `.texgraph` (`CAFTEXGRAPH1`), nó `Texture Output` (cor + alpha, ou
       R/G/B/A empacotados), palette e presets; os carregadores de material e de textura recusam os
       ficheiros um do outro, e a palette de materiais esconde as ops de VFX & Shapes.
-- [x] 10 ops de VFX & Shapes (leaf, feather, droplet, shockwave ring, flame, smoke puff, sparks,
-      radial burst, soft glow, colour ramp) e 16 presets.
+- [x] 14 ops de VFX & Shapes (leaf, fern frond, grass blade, needle cluster, compound leaf, feather, droplet, shockwave ring, flame, smoke puff, sparks,
+      radial burst, soft glow, colour ramp) e 25 presets.
 - [x] Pré-visualização sobre um tabuleiro de xadrez com vistas Colour / Alpha / R / G / B.
 - [x] Exportação PNG (8 e 16 bits, alpha straight) e flipbook sheets que fazem loop de cada parâmetro `phase`;
       `doppio-material bake-texture`; consulta de agente `texture_generator` e ações.
@@ -371,6 +371,8 @@ Plano à escala do mundo (seed, scatter, streaming): [`photoreal-world-roadmap.m
 - [x] Pré-visualização 3D por software, exportação `.obj` (um ficheiro por parte) e receitas `.nature`, **Place in scene** como um
       grupo com uma entidade por parte e materiais com bake (presets da biblioteca, cartões do Texture Generator).
 - [x] Correção no motor: `propagateTransforms` já não falha em filhos sem matriz de mundo.
+- [x] Árvores em etapas separadas: space colonization com curva de crescimento, raminhos, sítios das folhas, uma mesh de folha, folhas colocadas, cada parte com o seu
+      material; o **Bake Card** transforma um raminho nos cards de uma copa. Strata e Fracture para rochas, Meadow Patch e Fallen Leaves para o chão.
 - [x] Vento (oscilação de vértices + flutter das folhas, também na passagem de sombras), translucência das folhas, conjuntos de casca gerados,
       normal maps de cartões de folhas e sombreamento do interior da copa (ver o guia, secção 4c).
 - [x] **Modificadores em tempo de execução** (C ABI **10**): tint, wetness, snow, age no material e no Mesh Renderer, aplicados em

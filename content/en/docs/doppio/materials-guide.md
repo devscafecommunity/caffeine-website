@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Doppio</span>
-  <span>Last updated: <time datetime="2026-11-18">2026-11-18</time></span>
+  <span>Last updated: <time datetime="2026-12-28">2026-12-28</time></span>
 </div>
 
 <p class="doc-lede">A practical guide to authoring tileable PBR materials with the procedural node library, depth and map baking.</p>
@@ -20,7 +20,7 @@ regenerate them are at the end.
 ## 1. The procedural library
 
 The Generator tab is a node graph that bakes into the material's maps. Besides
-the original nodes it now has **129 data-driven operations** (`uikit/procedural/`),
+the original nodes it now has **135 data-driven operations** (`uikit/procedural/`),
 all seeded, tileable and multi-threaded:
 
 | Category | Examples |
@@ -33,13 +33,13 @@ all seeded, tileable and multi-threaded:
 | Geometry (8) | Transform 2D, Mirror, Polar, Twirl, Pixelate, Slope Blur, Tile Sampler, Warp |
 | Height & PBR (14) | Height-to-Normal, Height Blend, Terrace, Bevel, Curvature, multi-scale AO, Edge Wear, Dust |
 | **Variation (6)** | Noise Variation, Cell Variation, Patch Blend, Tile Shuffle, Wave Function Collapse, Diamond-Square |
-| **Realistic (17)** | Rock Fracture, River Pebbles, Grass Blades, Water Waves, Foam, Bark Fissures, Soil Clumps, Leaf Litter, Lichen, Wet / Puddle Mask, Cavity Grime, Ice, Lava, Asphalt, Carbon Fibre, Paint Chips, Water Droplets |
+| **Realistic (23)** | Rock Fracture, Weathered Rock, River Pebbles, Grass Blades, Grass Thatch, Water Waves, Foam, Bark Flakes, Bark Plates, Papery Bark, Bark Fissures, Soil Clumps, Trodden Soil, Leaf Litter, Lichen, Wet / Puddle Mask, Cavity Grime, Ice, Lava, Asphalt, Carbon Fibre, Paint Chips, Water Droplets |
 
 They appear in the node palette grouped by category (searchable) and their
 parameters get sliders, colour pickers and dropdowns automatically in the
 properties panel, because each op is one table row (`OpDef`).
 
-### Preset library (85 materials)
+### Preset library (88 materials)
 
 The **Library** dropdown in the Generator header starts from a ready-made
 graph (one undoable step; your resolution is kept). Presets are normal graphs,
@@ -82,6 +82,10 @@ presets. All of them tile, are seeded and live in `uikit/procedural/realistic.rs
 | Bark Fissures | vertically stretched plates separated by fissures | Colour, Height |
 | Soil Clumps | clods, crumbs and small stones | Colour, Height |
 | Leaf Litter | overlapping leaves with veins, three to four layers deep | Colour, Height |
+| Weathered Rock | the skin of an old rock: rounded masses, broken faces, a few long fractures, minerals, stains and lichen | Colour, Height |
+| Bark Flakes, Bark Plates, Papery Bark | plates of dead bark lying over older ones, running ridges, and birch paper with its marks and curls | Colour, Height |
+| Trodden Soil | walked earth: grain, stones and damp hollows | Colour, Height |
+| Grass Thatch | dead and fallen blades matted over soil, some still green | Colour, Height |
 | Lichen | ragged colonies | Mask |
 | Wet / Puddle Mask | low areas of a height input fill with water | Mask |
 | Cavity Grime | dirt gathering in the crevices of a height input | Mask |
@@ -114,6 +118,9 @@ droplets on glass, swamp), **Realistic Nature** (lawn, meadow, dry and tall wild
 needles, forest floor, autumn leaves), **Realistic Ground** (soil, forest mud, fresh and cracked
 asphalt), **Realistic Wood** (oak, pine and birch bark) and **Realistic Man-made** (carbon fibre,
 chipped red and blue paint, rusty painted panel, mossy brick wall).
+
+The **Ground** family has three materials made for terrain layers: *Dead Grass* (from *Grass Thatch*), *Trodden Path* and
+*Damp Path*. The Forest example uses them under its plants.
 
 ### Variation: lively patterns that never repeat
 

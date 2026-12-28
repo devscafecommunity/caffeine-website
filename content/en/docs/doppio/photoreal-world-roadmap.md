@@ -22,7 +22,7 @@ The idea has four parts. Their status in the repository:
 
 | Idea | Status | Evidence |
 |---|---|---|
-| Procedural materials, multi-frequency, anti-tiling | **Done**, tune with recipes | ~123 procedural ops, 78 presets, Variation class (`material-pipeline.md`) |
+| Procedural materials, multi-frequency, anti-tiling | **Done**, tune with recipes | 135 procedural ops, 88 presets, Variation class (`material-pipeline.md`) |
 | Depth: parallax, micro-shadows, AO, IBL | **Done** | POM with self-shadow, geometric displacement, height-derived AO, env map + probe IBL (`scene_lit.frag`) |
 | Rules as files (`.nature`, `.mat`, terrain/water graphs) | **Done per tool**, not linked | each generator saves its own graph and places assets |
 | Seed → deterministic world, streamed by chunk | **Partial** | `ProceduralStreamer` + `hash01(cx, cz, seed)` exist, but use a built-in fbm terrain and props, not the generators |

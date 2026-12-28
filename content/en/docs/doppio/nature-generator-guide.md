@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Doppio</span>
-  <span>Last updated: <time datetime="2026-12-16">2026-12-16</time></span>
+  <span>Last updated: <time datetime="2026-12-28">2026-12-28</time></span>
 </div>
 
 <p class="doc-lede">Build rocks, trees and low vegetation from a node graph, choose a quality level and place the result in the scene.</p>
@@ -60,13 +60,14 @@ Everything is deterministic: the same graph, quality and seeds always build the 
 | Category | Nodes |
 |---|---|
 | Shapes | **Icosphere**, **Ellipsoid** |
-| Modifiers | **Noise Displace** (fractal lumps), **Cut Planes** (faceted rock faces), **Flat Base**, **Transform**, **Place on Ground**, **Subdivide**, **Shade** (smooth / flat / crease angle), **UV Box Projection** |
+| Modifiers | **Noise Displace** (fractal lumps), **Strata** (tilted layers, the harder ones standing proud), **Fracture** (joints that split the stone in blocks), **Cut Planes** (faceted rock faces), **Flat Base**, **Transform**, **Place on Ground**, **Subdivide**, **Shade** (smooth / flat / crease angle), **UV Box Projection** |
+| Surface | **Rock Surface** (a texture set baked from the model, section 4b) |
 | Combine | **Merge** |
-| Trees | **Grow Branches** (skeleton), **Roots**, **Branch Tubes**, **Leaves** (folded, drooping cards with a leaf-shape atlas, or blobs) |
+| Trees | Wood: **Grow Branches** or **Grow (Space Colonization)** (skeletons), **Twigs**, **Roots**, **Branch Tubes**. Foliage in one node: **Leaves** (folded, drooping cards with a leaf-shape atlas, or blobs). Foliage in stages: **Shoot**, **Leaf Sites**, **Leaf**, **Place Leaves** |
 | Plants | **Grass Blades**, **Fern Fronds**, **Leafy Bush**, **Stem**, **Petals** |
-| Scatter | **Scatter Points**, **Instance on Points** (moss, pebbles, small leaves on any mesh) |
+| Scatter | **Scatter Points**, **Ground Points** (lays anything on the ground), **Instance on Points** (moss, pebbles, small leaves on any mesh) |
 | Output | **Texture** (images summed into a material), **Material** (surface settings), **Part**, **Output** |
-| Materials | **Library Material** (rock, bark, ground presets), **Leaf / Petal Texture** (cards and atlases), **Solid Colour**, **Your Material (.mat)**, **Your Texture (PNG)** |
+| Materials | **Library Material** (rock, bark, ground presets), **Leaf / Petal Texture** (cards and atlases), **Solid Colour**, **Your Material (.mat)**, **Your Texture (PNG)**, **Edit Library Material** (section 4) |
 | Output | **Part**, **Output** |
 
 Rocks are `Icosphere → Noise Displace → Cut Planes → Noise Displace (grain) → Flat Base → Transform → Place
@@ -105,10 +106,22 @@ Tested rule: Stylized < Balanced < Detailed in triangle count for rocks, trees a
 </figure>
 
 
-Presets are graphs too (24 of them; open one and every node is there to edit). The hi-fi ones show what
+Presets are graphs too (36 of them; open one and every node is there to edit). The hi-fi ones show what
 the graph is for: **Mossy Rock** (moss cards scattered over the rock), **Ancient Oak** (roots, thick
 branches and a dense crown) and **Fern Patch** (a scatter of fern clumps). Low-poly presets: Low-poly Rock,
 Low-poly Tree and Low-poly Pine. **Spruce** joins Pine as a second conifer (a narrow, drooping fir).
+
+| Category | Presets |
+|---|---|
+| Rocks (10) | Boulder, Cut Stone, Flat Slab, Pebble, Crystal Spire, Layered Cliff, Fractured Granite, Mossy Rock, Photoreal Rock, Low-poly Rock |
+| Trees (12) | Natural Oak, Orchard Tree, Young Tree, Oak, Ancient Oak, Birch, Autumn Maple, Pine, Spruce, Dead Tree, Low-poly Tree, Low-poly Pine |
+| Twigs (4) | Broadleaf Twig, Autumn Twig, Fir Spray, Pine Tuft: made for **Bake Card**, which turns them into the pictures a crown wears |
+| Plants (10) | Grass Clump, Tall Grass, Meadow Patch, Fallen Leaves, Fern, Fern Patch, Shrub, Autumn Shrub, Pink Flower, White Flower |
+
+<figure class="doc-figure">
+  <img src="../images/doppio/nature/nature-twigs.png" alt="Twig presets" loading="lazy">
+  <figcaption>The twig presets, seen from the front as Bake Card sees them</figcaption>
+</figure>
 
 ### How a tree grows
 
@@ -135,6 +148,21 @@ Young leaves sit at the tips; the dry cell of the atlas is rare. The **twig atla
 carry a whole sprig per card: *Broadleaf Sprigs* and *Autumn Sprigs* (shoots with real leaves, baked from the *Broadleaf Twig* and *Autumn Twig* presets),
 *Conifer Sprays* (fir shoots) and *Pine Needles* (long needle bundles). With a twig atlas each card is one sprig, so the
 crown is dense for few triangles. Low poly makes solid **blob clumps** for broadleaf crowns and **tiered cones** for conifers.
+
+### Trees built in separate stages
+
+*Natural Oak*, *Orchard Tree* and *Young Tree* keep wood, shoots and leaves apart: three parts, each with its own
+mesh, material and texture, so you can change one and leave the others alone.
+
+| Stage | Node | What it decides |
+|---|---|---|
+| 1. Wood | **Grow (Space Colonization)** | Points fill the crown and the branches compete for them, so limbs fork where there is room. *Age* sets the height and the trunk by a growth curve; *Crown shape*, *Gaps in the crown*, *Leaf masses* and *Uneven outline* shape it. |
+| 2. Shoots | **Twigs** | Fine shoots on the thin wood only: *Shoots per metre*, *Length* and *Grow on wood up to* (a share of the trunk's radius). |
+| 3. Where leaves grow | **Leaf Sites** | *Arrangement* (alternate, spiral, opposite or whorled), nodes per metre and how much they *Face the light*. |
+| 4. One leaf | **Leaf** | A real mesh: *Outline*, length, width, fold, droop and stalk. *Card (texture cuts it)* leaves the outline to the picture. |
+| 5. The crown | **Place Leaves** | Copies the leaf to every site, within a *Triangle budget*, with *Colour variation* and *Shade inside the crown*. |
+
+The leaves go through **Place Leaves** to a Part of their own; the wood and the shoots each go through **Branch Tubes** to theirs.
 
 ## 4. Materials are nodes, and they are real assets
 
@@ -423,10 +451,10 @@ function (`uikit::recipe_ref::nature_variants`). See [`generator-recipes.md`](ge
 
 **Still missing:**
 
-* **Real 3D leaf meshes** for the nearest leaves. (The translucent back face and the card normal map are done,
+* **Real 3D leaf meshes only near the camera.** *Leaf* and *Place Leaves* build them, but for the whole crown. (The translucent back face and the card normal map are done,
   see 4c.)
-* **Compound leaves** as atlas cells (sprigs and needle sprays are done, see section 3; a pinnate frond for ferns
-  is not). Per-leaf tint now comes from the painted vertex colour as well as the atlas cells.
+* **Compound leaves** as atlas cells (sprigs and needle sprays are done, see section 3; the Texture Generator has *Compound Leaf* and *Fern Frond*, each
+  a single picture). Per-leaf tint now comes from the painted vertex colour as well as the atlas cells.
 * **Bark from the mesh bake.** The generated bark (4c) tiles in UV space; the same bake used by the Rock Surface
   (curvature, AO, height) could drive knots, peeling, moss on the shady side, roots flaring into the ground,
   broken branches and stumps (the reference is a mossy rotten stump).
@@ -444,8 +472,8 @@ oak crown with varied, curved leaves.
 * The slot list is one text field of at most ~250 bytes: about seven slots with project-relative paths. Placement keeps the slots that fit whole
   and reports the rest.
 * Grass and fern presets still use the earlier blades and fronds; the new growth only covers trees and shrubs.
-* Painted colour exists only on leaf cards and blades (trunks and rocks are white), there is no LOD chain or
-  billboard impostor for distant trees.
+* Painted colour exists only on leaf cards and blades (trunks and rocks are white). Plants of a terrain get coarser levels with distance
+  (see [terrain vegetation](terrain-vegetation-gpu.md)); there is no billboard impostor for the farthest trees.
 * The preview is a quick shape render without textures or shadows; **Place in scene** shows the real thing.
 * `.obj` only (no `.glb` writer yet).
 * Scattering over terrain, biomes and density maps belong to the terrain generator, which is separate.
@@ -462,15 +490,15 @@ combine them, then an honest list of what is still short of a close-up photograp
 <table class="doc-table">
   <thead><tr><th>Ingredient</th><th>Status</th><th>How to get it now</th></tr></thead>
   <tbody>
-    <tr><td>Irregular skeleton</td><td>Done</td><td><strong>Grow Branches</strong>: <em>Gnarl</em>, <em>Droop</em>, 3-4 levels, <em>Branches start at</em> 0.3-0.4, a high segment budget, different seeds</td></tr>
+    <tr><td>Irregular skeleton</td><td>Done</td><td><strong>Grow (Space Colonization)</strong>: <em>Leaf masses</em>, <em>Uneven outline</em>, <em>Gnarl</em>; or <strong>Grow Branches</strong>: <em>Gnarl</em>, <em>Droop</em>, 3-4 levels, <em>Branches start at</em> 0.3-0.4, a high segment budget, different seeds</td></tr>
     <tr><td>Bark relief and colour</td><td>Done (UV-space)</td><td>generated oak, pine or birch bark: parallax furrows, occlusion in the cracks, moss in oak crevices; stack your own scans with <strong>Texture</strong> nodes</td></tr>
     <tr><td>Roots and trunk base</td><td>Partial</td><td><strong>Roots</strong> node (flare is geometry, not a blended skirt)</td></tr>
     <tr><td>Varied leaves</td><td>Done</td><td>4 x 2 leaf atlas, folded and drooping cards, 0.55-1.35x sizes, dark inner leaves</td></tr>
     <tr><td>Leaf shading</td><td>Done</td><td>baked crown occlusion in the vertex colour, normal map from the card, alpha-tested shadows, <em>translucency</em></td></tr>
     <tr><td>Motion</td><td>Done</td><td>wind sway shared by trunk and crown, painted flutter on the leaf tips, phase per tree</td></tr>
-    <tr><td>Variety across a forest</td><td>Done in the tool, not yet in the world</td><td>seeded variants (<code>doppio-material variants</code>) and the scatter core (tint, scale, variant per instance)</td></tr>
+    <tr><td>Variety across a forest</td><td>Done</td><td>Terrain Vegetation (<em>Tint</em>, <em>Colour jitter</em>, several recipes per species), the <a href="world-composition.md">World Composer</a>, or seeded variants (<code>doppio-material variants</code>)</td></tr>
     <tr><td>Season, rain, snow, age</td><td>Done</td><td>run-time modifiers on the Mesh Renderer or the material: tint, wetness, snow, age</td></tr>
-    <tr><td>Mass of trees</td><td>Partial</td><td>batched instanced copies; no LOD chain or impostors yet</td></tr>
+    <tr><td>Mass of trees</td><td>Partial</td><td>terrain plants are instanced and get coarser levels with distance; no impostors yet</td></tr>
   </tbody>
 </table>
 
@@ -514,12 +542,12 @@ combine them, then an honest list of what is still short of a close-up photograp
 <details>
   <summary>Honest list, and which roadmap closes each item</summary>
   <ul>
-    <li><strong>Leaves are cards, not meshes.</strong> At a metre the silhouette is a card with an alpha edge; real 3D leaf meshes for the nearest leaves are planned (section 8, <em>Real 3D leaf meshes</em>).</li>
+    <li><strong>Most crowns are cards, not meshes.</strong> At a metre the silhouette is a card with an alpha edge. <em>Leaf</em> and <em>Place Leaves</em> make real leaves, but nothing swaps them in only near the camera yet.</li>
     <li><strong>Bark is tiled in UV space.</strong> No knots, peeling plates, broken stubs or moss that follows the shady side: the mesh bake that drives the Rock Surface could do it (<em>Bark from the mesh bake</em>).</li>
     <li><strong>One material per kind of surface.</strong> A merged entity has a material slot per part (trunk, branches, roots, each with its own bark), but solid and cut-out parts stay two entities because shadows are per entity.</li>
     <li><strong>No subsurface scattering model.</strong> Translucency is a back-lit term, not light diffusing inside a leaf or bark.</li>
-    <li><strong>No LOD chain or impostors.</strong> A hero tree is expensive and a forest of them is not possible yet (<a href="photoreal-world-roadmap.md">photoreal-world-roadmap.md</a>, phase 4).</li>
-    <li><strong>Nothing places trees over terrain on its own.</strong> The scatter core exists and is tested, but no editor tool or terrain mask feeds it yet (phases 1, 2 and 6).</li>
+    <li><strong>No impostors.</strong> Plants of a terrain have levels of detail (<a href="terrain-vegetation-gpu.md">terrain-vegetation-gpu.md</a>), but the farthest trees are still drawn as geometry (<a href="photoreal-world-roadmap.md">photoreal-world-roadmap.md</a>, phase 4).</li>
+    <li><strong>The Nature tab places one model at a time.</strong> To cover a terrain, use the recipe as a species in Terrain Vegetation or as a class in the <a href="world-composition.md">World Composer</a>.</li>
     <li><strong>Global illumination is screen-space for direct light.</strong> Light bouncing under a crown is approximate until Photon injects the real lights (<a href="graphics-roadmap.md">graphics-roadmap.md</a>, phase P-A).</li>
     <li><strong>Dense geometry.</strong> A 100k-triangle trunk with real bark geometry needs the cluster renderer, and it exists: turn on <strong>Micromesh</strong> in the Mesh Renderer of a placed opaque part (rocks, trunks, boulders) and it draws as a GPU-selected cluster cut with shadows, vertex colours and sub-meshes (see <a href="micromeshes.md">micromeshes.md</a>; 6x fewer triangles on dense rocks, 3x on a dense forest). Placing switches it on for solid parts of 3 000 triangles or more (the <strong>Micromesh</strong> checkbox), and alpha-tested foliage cards and wind-animated parts stay on the instanced path by design.</li>
   </ul>
@@ -586,7 +614,7 @@ Nothing in the library is closed: every picture is a graph you can open, change 
 
 | What | Where |
 |---|---|
-| Bark | Material Generator, nodes <em>Bark Plates</em> and <em>Papery Bark</em>. Library barks used by a tree are in <code>Materials/Nature</code> with their graph beside them; bake and save, and the trees wear the change. |
+| Bark | Material Generator, nodes <em>Bark Flakes</em>, <em>Bark Plates</em> and <em>Papery Bark</em>. Library barks used by a tree are in <code>Materials/Nature</code> with their graph beside them; bake and save, and the trees wear the change. |
 | Leaves, fronds, grass | Texture Generator, nodes <em>Leaf</em>, <em>Fern Frond</em> and <em>Grass Blade</em>. <em>Export</em> writes the picture and, beside it, <code>_n.png</code> (relief) and <code>_orm.png</code> (roughness, and in its alpha the light that gets through). |
 | Your leaf on a plant | Nature Generator, node <em>Your Texture</em>: it finds the two maps by their names. |
 | Twigs for a crown | Nature Generator: build a twig (<em>Shoot</em>, <em>Leaf Sites</em> with <em>Seen from: The front</em>, <em>Leaf</em>, <em>Place Leaves</em>) or start from the presets <em>Broadleaf Twig</em>, <em>Autumn Twig</em>, <em>Fir Spray</em> and <em>Pine Tuft</em>. <em>Bake Card</em> looks at the model from the front in eight variations and writes a cut-out material with colour, relief, roughness and thickness. Put it in a tree with <em>Your Material</em>. |
