@@ -42,8 +42,8 @@
     {
       "id": "project",
       "title": { "en": "Project", "pt": "Projeto" },
-      "description": { "en": "Releases, roadmaps, history, design plans and the LaTeX books.", "pt": "Versões, roteiros, história, planos de design e os livros em LaTeX." },
-      "items": ["releases", "plans", "analysis", "HISTORY.md", "architecture_specs.md", "AUDIT_REPORT.md", "MASTER.md"]
+      "description": { "en": "The coverage map, releases, roadmaps, history, design plans and the LaTeX books.", "pt": "O mapa de cobertura, versões, roteiros, história, planos de design e os livros em LaTeX." },
+      "items": ["coverage", "releases", "plans", "analysis", "HISTORY.md", "architecture_specs.md", "AUDIT_REPORT.md", "MASTER.md"]
     }
   ],
   "titles": {
@@ -76,7 +76,8 @@
     "plans/archive": { "en": "Archive", "pt": "Arquivo" },
     "doppio/generators": { "en": "Generator guides", "pt": "Guias dos geradores" },
     "doppio/terrain-editing": { "en": "Terrain editing", "pt": "Edição de terreno" },
-    "analysis": { "en": "Analysis", "pt": "Análise" }
+    "analysis": { "en": "Analysis", "pt": "Análise" },
+    "coverage": { "en": "Coverage map", "pt": "Mapa de cobertura" }
   },
   "githubDocsPath": "content"
 }
