@@ -81,7 +81,7 @@ dragging turns yellow. Every drag is one undo step per handle.
 * Values are clamped to `0.01 .. 1000`.
 
 For the texture side of scaling (a quad twice as big no longer stretches its material), see
-[the UV scale section of the materials guide](materials-guide.md#6-scaling-an-object-keep-the-texture-density).
+[the UV scale section of the materials guide](generators/materials-guide.md#6-scaling-an-object-keep-the-texture-density).
 
 ### Edits
 

@@ -59,7 +59,7 @@ Verified against the engine's `main` (C ABI version 27).
 
 | Piece | Where | State |
 |---|---|---|
-| Recipe files, one per generator | `Oak.generator.nature`, `Lake.generator.water`, ... (`uikit/recipe.rs`, [`generator-recipes.md`](generator-recipes.md)) | done; `generator_version` in every one |
+| Recipe files, one per generator | `Oak.generator.nature`, `Lake.generator.water`, ... (`uikit/recipe.rs`, [`generator-recipes.md`](generators/generator-recipes.md)) | done; `generator_version` in every one |
 | Recipe resolver and variants | `uikit/recipe_ref.rs`: `nature_variants`, `bake_nature_variant(recipe, seed, quality, cache)` | done, cache keyed by graph + version + seed + quality |
 | Integer hash | `core/Hash.hpp`: SplitMix64 `deriveSeed(parent, salt, x, z)`, `toUnit`; Rust twin in `recipe_ref.rs`; golden tests | done |
 | Terrain masks | C ABI v15: `height`, `slope`, `curvature` (engine), `flow`, `wetness`, `wear`, `deposit` (graph) | done |
@@ -396,6 +396,6 @@ Each step is useful alone and testable headless. `[x]` means already true on the
 ## 10. Related
 
 - [`photoreal-world-roadmap.md`](photoreal-world-roadmap.md): the engine, rendering, streaming and quality phases this builds on.
-- [`generator-recipes.md`](generator-recipes.md): recipe files, references, variants, the hash.
-- [`terrain-generator-guide.md`](terrain-generator-guide.md): masks, biome table, scatter .
-- [`nature-generator-guide.md`](nature-generator-guide.md), [`water-generator-guide.md`](water-generator-guide.md), [`material-pipeline.md`](material-pipeline.md).
+- [`generator-recipes.md`](generators/generator-recipes.md): recipe files, references, variants, the hash.
+- [`terrain-generator-guide.md`](generators/terrain-generator-guide.md): masks, biome table, scatter .
+- [`nature-generator-guide.md`](generators/nature-generator-guide.md), [`water-generator-guide.md`](generators/water-generator-guide.md), [`material-pipeline.md`](generators/material-pipeline.md).

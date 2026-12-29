@@ -251,9 +251,9 @@ camadas e o formato de deltas antes da fase 5.
 
 ## 6. Relacionado
 
-- [`material-pipeline.md`](material-pipeline.md): materiais, profundidade, variação.
-- [`nature-generator-guide.md`](nature-generator-guide.md): receitas, lacunas de LOD e instancing.
-- [`terrain-generator-guide.md`](terrain-generator-guide.md): máscaras, camadas de splat, limites.
-- [`water-generator-guide.md`](water-generator-guide.md): superfície de água e `water_height`.
+- [`material-pipeline.md`](generators/material-pipeline.md): materiais, profundidade, variação.
+- [`nature-generator-guide.md`](generators/nature-generator-guide.md): receitas, lacunas de LOD e instancing.
+- [`terrain-generator-guide.md`](generators/terrain-generator-guide.md): máscaras, camadas de splat, limites.
+- [`water-generator-guide.md`](generators/water-generator-guide.md): superfície de água e `water_height`.
 - [`graphics-roadmap.md`](graphics-roadmap.md): o lado do renderer (Micromeshes, Photon).
-- [`micromeshes.md`](micromeshes.md): a hierarquia de clusters e o corte na GPU que os troncos e rochas densos usam agora, com o conjunto de benchmarks.
+- [`micromeshes.md`](generators/micromeshes.md): a hierarquia de clusters e o corte na GPU que os troncos e rochas densos usam agora, com o conjunto de benchmarks.

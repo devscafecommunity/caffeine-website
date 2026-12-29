@@ -253,7 +253,7 @@ A suite não impõe um alvo de frame rate.
 
 ## Dependências
 
-- **Upstream:** [Animation System](../animation/animation-2d.md), [3D Math](../math/vectors.md), [Mesh Loading](../assets/mesh-loading.md)
+- **Upstream:** [Animation System](animation-2d.md), [3D Math](../math/vectors.md), [Mesh Loading](../assets/mesh-loading.md)
 - **Downstream:** timeline do Doppio, overlay de joints no viewport, personagens do runtime
 
 ---
@@ -269,7 +269,7 @@ explicitamente; modelos com skins glTF autorais importam os bones e clipes diret
 
 | Tópico | Descrição |
 |--------|-----------|
-| [Animation System](../animation/animation-2d.md) | Clipes de sprite e o grafo `Animator` partilhado |
+| [Animation System](animation-2d.md) | Clipes de sprite e o grafo `Animator` partilhado |
 | [Mesh Loading](../assets/mesh-loading.md) | Importação glTF e cache de meshes |
 | [ECS Core](../ecs/core.md) | Componentes e queries |
 

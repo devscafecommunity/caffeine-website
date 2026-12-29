@@ -90,5 +90,5 @@ is the fixture used by the gizmo/marker capture flows.
 
 - [Viewport toolbar](viewport-toolbar.md) — icon toolbar and projections.
 - [Gizmos and markers](../doppio/gizmos-and-markers.md)
-- [Materials guide](../doppio/materials-guide.md)
+- [Materials guide](../doppio/generators/materials-guide.md)
 - [Performance](../performance/editor-viewport-performance.md)

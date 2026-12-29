@@ -316,7 +316,7 @@ bus.publishDeferred(Caffeine::Events::OnCollision2D{ /* ... */ });
   `ScriptEngine` (`src/caffeine/script`) exposes `on` / `emit` to Lua; `UISystem` (`src/caffeine/ui`)
   and `SceneEditor` (`doppio-archived/src/doppio/editor/`) consume events
 - **Related docs:** [Physics 2D](../physics/physics-2d.md), [Audio](../audio/audio-system.md),
-  [Game UI](../runtime-ui/game-ui.md), [GameLoop](../core/game-loop.md) (calls `dispatch()`)
+  [Game UI](../runtime-ui/game-ui.md), [GameLoop](game-loop.md) (calls `dispatch()`)
 
 ---
 
@@ -331,5 +331,5 @@ bus.publishDeferred(Caffeine::Events::OnCollision2D{ /* ... */ });
 
 - [`docs/architecture_specs.md`](../architecture_specs.md) — §6 Event Bus
 - [`../physics/physics-2d.md`](../physics/physics-2d.md) — publishes `OnCollision2D`
-- [`core/game-loop.md`](../core/game-loop.md) — calls `eventBus.dispatch()`
+- [`core/game-loop.md`](game-loop.md) — calls `eventBus.dispatch()`
 - [Transversal Topic Index]()

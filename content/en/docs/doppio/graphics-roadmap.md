@@ -18,7 +18,7 @@ companion of [`photoreal-world-roadmap.md`](photoreal-world-roadmap.md), which f
 materials.
 
 > **Status (2026-11-20):** **Micromeshes M-0, M-1 and M-2 are done** (occlusion is single-phase), tested on the GPU and drawn through the real scene
-> renderer (see [`micromeshes.md`](micromeshes.md)): RHI indirect draws and storage buffers, render stats and a HUD readout, the offline
+> renderer (see [`micromeshes.md`](generators/micromeshes.md)): RHI indirect draws and storage buffers, render stats and a HUD readout, the offline
 > cluster hierarchy with normals, UVs, tangents and vertex colours, the GPU cut with per-instance transforms, the lit G-buffer draw and
 > the sun cascades' own coarser cut into a shared index arena, and a single-phase occlusion test against last frame's depth. **Open in
 > M-2:** two-phase occlusion and point and spot shadow cuts. **Photon P-A is nearly done** (P-A: the conservative voxeliser first, because the direct-light injection could not be verified
@@ -32,7 +32,7 @@ materials.
 <figure class="doc-figure">
   <img src="../images/doppio/micromesh/micromesh-cuts.png" alt="One rock drawn at four error budgets, coloured by cluster" loading="lazy">
   <figcaption>Phase M-1 and M-2 as they run today: one rock, four error budgets, every colour a cluster (details in
-  <a href="micromeshes.md">micromeshes.md</a>).</figcaption>
+  <a href="generators/micromeshes.md">micromeshes.md</a>).</figcaption>
 </figure>
 
 ## 1. Verdict
@@ -202,7 +202,7 @@ Each phase ships alone and keeps the old path as a fallback behind a flag.
 - [x] **The reproducible benchmark set** (`./scripts/benchmark-micromesh.sh`): a dense rock field, a forest of 300 dense trees and a terrain at two grid
       sizes, fixed camera paths, content generated in code (no assets, byte-identical every run, tested), every renderer path that applies.
       Triangle and draw counts reproduce exactly; wall time is a whole frame including read-back, encode time the CPU's. Results in
-      [`micromeshes.md`](micromeshes.md): Micromesh draws 6.1x (rocks) and 3.3x (forest) fewer triangles and a median frame of 0.56 and
+      [`micromeshes.md`](generators/micromeshes.md): Micromesh draws 6.1x (rocks) and 3.3x (forest) fewer triangles and a median frame of 0.56 and
       0.75 of the instanced one, but the forest costs more CPU (one draw per tree); the terrain baseline is 0.2 to 0.8 M triangles in 100 to
       400 draws. The old `assets/benchmarks` (an unused 43 KB scene) is not part of it.
 
@@ -235,7 +235,7 @@ Each phase ships alone and keeps the old path as a fallback behind a flag.
       one position buffer, one index buffer with every cluster's global indices, and an indirect-argument buffer.
 - [x] Per-instance transforms: `MicromeshGpu::setInstances`, cull index `instance * clusterCount + cluster`, per-instance cut, frustum
   and cone, one dispatch and one indirect draw for the whole field (196 rocks, 16 M source triangles: 0.15 to 0.5 M drawn per frame, 10x
-  fewer than the exact mesh on average). Images and GIF in [`micromeshes.md`](micromeshes.md). Still one hierarchy per object and a uniform scale per instance.
+  fewer than the exact mesh on average). Images and GIF in [`micromeshes.md`](generators/micromeshes.md). Still one hierarchy per object and a uniform scale per instance.
 - [x] Compute pass 1 (`shaders/micromesh_cull.comp`): per cluster, the cut test (own error within the threshold, parent's not,
       optionally projected by distance), frustum test and back-face cone; it writes one indexed-draw argument set per cluster
       with `indexCount` 0 when culled, so the CPU issues the same `drawIndexedIndirect(args, 0, clusterCount)` every frame
@@ -243,7 +243,7 @@ Each phase ships alone and keeps the old path as a fallback behind a flag.
 - [x] **Occlusion, single-phase**: each frame the previous depth buffer becomes a farthest-depth pyramid (`MicromeshHzb`, one storage
       buffer) and the camera's compacting cull drops clusters whose sphere is behind it (Mesh Renderer -> Micromesh occlusion, off by
       default). Behind a wall: 1.5x to 2.5x fewer triangles (2.1x mean), picture difference 0.11 / 255 mean; a cluster that becomes
-      visible shows one frame late at silhouette edges. Images in [`micromeshes.md`](micromeshes.md).
+      visible shows one frame late at silhouette edges. Images in [`micromeshes.md`](generators/micromeshes.md).
 - [ ] **Two-phase occlusion** (draw last frame's visible clusters, rebuild the pyramid from that depth, test the rest): removes the
       one-frame lag; needs the opaque pass split in two.
 - [x] The indirect draw works on the GPU: `MicromeshGpu::draw` binds the buffers and issues one multi-draw over every cluster.
@@ -252,13 +252,13 @@ Each phase ships alone and keeps the old path as a fallback behind a flag.
       the CPU, a farther camera picks a coarser cut, and a rendered cut covers the sphere's disc (fine and coarse alike).
 - [x] Prerequisite for it: **shading normals** carried through every collapse and drawn with `MicromeshGpu::drawLit`; a coarse cut shades
   within 1.6 to 10 / 255 of the exact mesh (facets: 2.9 to 13). **UVs** are carried too (seams stay locked): a bump map and a UV
-  checker stay within 1.2 to 11.7 / 255 of the exact render across the cuts. Images in [`micromeshes.md`](micromeshes.md). Tangents,
+  checker stay within 1.2 to 11.7 / 255 of the exact render across the cuts. Images in [`micromeshes.md`](generators/micromeshes.md). Tangents,
   vertex colours and a second UV set are still missing.
 - [x] **Draw the visible clusters into the existing G-buffer targets through the scene pipeline** (Photon, SSAO, TAA and post keep
       working unchanged): Mesh Renderer -> **Micromesh** (+ error in px) draws the mesh as a cut through `scene_lit.frag`, one indexed
       draw per instance (the cull pass compacts the cut: SDL3 GPU has no indirect-count draw). 81 lit, shadowed rocks: 5.3x to 7.1x
       fewer triangles per frame for the camera, 10.8x from the air, picture difference 1.5 / 255. Details, the benchmark table and the
-      limits in [`micromeshes.md`](micromeshes.md). Also fixed on the way: a dense mesh without materials re-read its file on
+      limits in [`micromeshes.md`](generators/micromeshes.md). Also fixed on the way: a dense mesh without materials re-read its file on
       every draw of every frame (4 to 8 ms of CPU per draw).
 - [x] **Shadow cascades draw their own coarser cut** (same hierarchy, so no cracks): the sun's cascades are cut at four shadow texels by
       `shadow_micromesh.vert`, into a **shared index arena** that grows by itself (32 MB for 81 rocks instead of one full-size index buffer
@@ -324,8 +324,8 @@ Done: **M-0**, **M-1** and **M-2** (Micromeshes, up to single-phase occlusion). 
 
 ## 9. Related
 
-- [`micromeshes.md`](micromeshes.md): what is built of Micromeshes, with renders from the GPU path.
+- [`micromeshes.md`](generators/micromeshes.md): what is built of Micromeshes, with renders from the GPU path.
 - [`photoreal-world-roadmap.md`](photoreal-world-roadmap.md): the content generated for this renderer.
-- [`material-pipeline.md`](material-pipeline.md): POM, displacement and height-derived AO.
-- [`nature-generator-guide.md`](nature-generator-guide.md): vegetation LOD and instancing gaps.
-- [`terrain-generator-guide.md`](terrain-generator-guide.md): tiled and large terrains.
+- [`material-pipeline.md`](generators/material-pipeline.md): POM, displacement and height-derived AO.
+- [`nature-generator-guide.md`](generators/nature-generator-guide.md): vegetation LOD and instancing gaps.
+- [`terrain-generator-guide.md`](generators/terrain-generator-guide.md): tiled and large terrains.

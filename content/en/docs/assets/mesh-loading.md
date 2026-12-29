@@ -23,7 +23,7 @@ handedness in `.w`). The editor binds normal maps through
 `MeshFilterComponent::customNormalPath` in the forward PBR pass
 [`materials-phong.md`](../rendering/materials-phong.md).
 
-**Smooth shading:** meshes importadas sem normais recebem `computeSmoothNormals()` em `MeshLoader.cpp` . Primitivas GPU procedurais ( `GpuProceduralMeshes.cpp` ) use analytical normals** — not call `computeSmoothNormals()` in them (avoids seams in sphere/torus/capsule). See [`plans/2026-09-22-viewport-rendering-quality-session.md`](../plans/2026-09-22-viewport-rendering-quality-session.md).
+**Smooth shading:** meshes importadas sem normais recebem `computeSmoothNormals()` em `MeshLoader.cpp` . Primitivas GPU procedurais ( `GpuProceduralMeshes.cpp` ) use analytical normals** — not call `computeSmoothNormals()` in them (avoids seams in sphere/torus/capsule). See [`plans/archive/2026-09-22-viewport-rendering-quality-session.md`](../plans/archive/2026-09-22-viewport-rendering-quality-session.md).
 
 **Alpha modes:** glTF `alphaMode` (`OPAQUE`, `MASK`, `BLEND`) and `alphaCutoff` are imported into `MeshSurfaceMaterial`; the renderer applies them per submesh so one mesh can mix opaque and cutout materials.
 
@@ -233,7 +233,7 @@ meshSystem.onUpdate(world, 0.016f);
 
 ## Dependencies
 
-- **Upstream:** [Asset Manager](../assets/asset-manager.md), [Formato .caf](../assets/caf-format.md), [RHI](../rendering/rhi.md)
+- **Upstream:** [Asset Manager](asset-manager.md), [Formato .caf](caf-format.md), [RHI](../rendering/rhi.md)
 - **Downstream:** [Skeletal Animation](../animation/skeletal-animation.md), [Asset Pipeline](asset-pipeline.md)
 
 ---
@@ -250,4 +250,4 @@ meshSystem.onUpdate(world, 0.016f);
 - [`architecture_specs.md`](../architecture_specs.md) — §15 Math Library
 - [`rendering/rhi.md`](../rendering/rhi.md) — Buffer/Shader creation
 - [`rendering/texture-quality-lod.md`](../rendering/texture-quality-lod.md) — LOD of textures in rendering GPU
-- [`plans/2026-09-22-viewport-rendering-quality-session.md`](../plans/2026-09-22-viewport-rendering-quality-session.md) — shading seams in primitive
+- [`plans/archive/2026-09-22-viewport-rendering-quality-session.md`](../plans/archive/2026-09-22-viewport-rendering-quality-session.md) — shading seams in primitive

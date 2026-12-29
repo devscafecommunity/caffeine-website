@@ -25,7 +25,7 @@ Este plano divide o desenvolvimento em **4 milestones** progressivas:
 
 > **Nota:** Cada milestone é autónoma — pode ser entregue e testada independentemente.
 
-> **Engine pillars:** subsistemas de runtime (rendering Phong, Bullet3, OpenAL, networking, PBR, etc.) estão no roadmap de pilares — [`docs/plans/2026-09-22-engine-pillars-roadmap.md`](../../plans/2026-09-22-engine-pillars-roadmap.md).
+> **Engine pillars:** subsistemas de runtime (rendering Phong, Bullet3, OpenAL, networking, PBR, etc.) estão no roadmap de pilares — [`docs/plans/archive/2026-09-22-engine-pillars-roadmap.md`](../archive/2026-09-22-engine-pillars-roadmap.md).
 
 ---
 

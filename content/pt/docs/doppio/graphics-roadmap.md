@@ -18,7 +18,7 @@ radiance cascades, voxel clipmaps, visibility buffers) é a única referência. 
 materiais.
 
 > **Estado (2026-11-20):** **Os Micromeshes M-0, M-1 e M-2 estão concluídos** (a occlusion é de fase única), testados na GPU e desenhados através do renderer de cena
-> real (veja [`micromeshes.md`](micromeshes.md)): draws indiretos e storage buffers no RHI, estatísticas de render e uma leitura no HUD, a hierarquia
+> real (veja [`micromeshes.md`](generators/micromeshes.md)): draws indiretos e storage buffers no RHI, estatísticas de render e uma leitura no HUD, a hierarquia
 > de clusters offline com normais, UVs, tangentes e cores de vértice, o corte na GPU com transformações por instância, o draw iluminado no G-buffer e
 > o corte mais grosseiro próprio das cascatas do sol para uma arena de índices partilhada, e um teste de occlusion de fase única contra a profundidade do frame anterior. **Em aberto
 > no M-2:** occlusion em duas fases e cortes para sombras de pontos de luz e de focos. **O P-A do Photon está quase feito** (P-A: primeiro o voxelizador conservador, porque a injeção de luz direta não podia ser verificada
@@ -32,7 +32,7 @@ materiais.
 <figure class="doc-figure">
   <img src="../images/doppio/micromesh/micromesh-cuts.png" alt="Uma rocha desenhada com quatro orçamentos de erro, colorida por cluster" loading="lazy">
   <figcaption>As fases M-1 e M-2 tal como funcionam hoje: uma rocha, quatro orçamentos de erro, cada cor um cluster (detalhes em
-  <a href="micromeshes.md">micromeshes.md</a>).</figcaption>
+  <a href="generators/micromeshes.md">micromeshes.md</a>).</figcaption>
 </figure>
 
 ## 1. Veredito
@@ -202,7 +202,7 @@ Cada fase é entregue sozinha e mantém o caminho antigo como recurso, por trás
 - [x] **O conjunto de benchmarks reproduzível** (`./scripts/benchmark-micromesh.sh`): um campo denso de rochas, uma floresta de 300 árvores densas e um terreno com dois
       tamanhos de grelha, caminhos de câmara fixos, conteúdo gerado em código (sem assets, idêntico byte a byte em cada execução, testado), todos os caminhos do renderer que se aplicam.
       As contagens de triângulos e de draws reproduzem-se exatamente; o tempo wall é um frame inteiro incluindo a leitura de volta, o tempo de encode o do CPU. Resultados em
-      [`micromeshes.md`](micromeshes.md): o Micromesh desenha 6,1x (rochas) e 3,3x (floresta) menos triângulos e um frame mediano de 0,56 e
+      [`micromeshes.md`](generators/micromeshes.md): o Micromesh desenha 6,1x (rochas) e 3,3x (floresta) menos triângulos e um frame mediano de 0,56 e
       0,75 do instanciado, mas a floresta custa mais CPU (um draw por árvore); a linha de base do terreno é de 0,2 a 0,8 M de triângulos em 100 a
       400 draws. O antigo `assets/benchmarks` (uma cena não usada de 43 KB) não faz parte dele.
 
@@ -235,7 +235,7 @@ Cada fase é entregue sozinha e mantém o caminho antigo como recurso, por trás
       um buffer de posições, um buffer de índices com os índices globais de cada cluster e um buffer de argumentos indiretos.
 - [x] Transformações por instância: `MicromeshGpu::setInstances`, índice de cull `instance * clusterCount + cluster`, corte, frustum
   e cone por instância, um dispatch e um draw indireto para o campo inteiro (196 rochas, 16 M triângulos de origem: 0,15 a 0,5 M desenhados por frame, 10x
-  menos do que a mesh exata em média). Imagens e GIF em [`micromeshes.md`](micromeshes.md). Continua a ser uma hierarquia por objeto e uma escala uniforme por instância.
+  menos do que a mesh exata em média). Imagens e GIF em [`micromeshes.md`](generators/micromeshes.md). Continua a ser uma hierarquia por objeto e uma escala uniforme por instância.
 - [x] Passo de compute 1 (`shaders/micromesh_cull.comp`): por cluster, o teste de corte (erro próprio dentro do limiar, o do pai não,
       opcionalmente projetado pela distância), teste de frustum e cone de back-face; escreve um conjunto de argumentos de draw indexado por cluster
       com `indexCount` 0 quando eliminado, pelo que o CPU emite o mesmo `drawIndexedIndirect(args, 0, clusterCount)` em cada frame
@@ -243,7 +243,7 @@ Cada fase é entregue sozinha e mantém o caminho antigo como recurso, por trás
 - [x] **Occlusion, fase única**: a cada frame o depth buffer anterior torna-se uma pirâmide de profundidade máxima (`MicromeshHzb`, um storage
       buffer) e o cull compactante da câmara descarta os clusters cuja esfera está atrás dela (Mesh Renderer -> Micromesh occlusion, desativada
       por omissão). Atrás de uma parede: 1,5x a 2,5x menos triângulos (2,1x em média), diferença de imagem de 0,11 / 255 em média; um cluster que se torna
-      visível aparece um frame atrasado nos contornos das silhuetas. Imagens em [`micromeshes.md`](micromeshes.md).
+      visível aparece um frame atrasado nos contornos das silhuetas. Imagens em [`micromeshes.md`](generators/micromeshes.md).
 - [ ] **Occlusion em duas fases** (desenhar os clusters visíveis do frame anterior, reconstruir a pirâmide a partir dessa profundidade, testar os restantes): elimina o
       atraso de um frame; exige dividir o passo opaco em dois.
 - [x] O draw indireto funciona na GPU: `MicromeshGpu::draw` liga os buffers e emite um multi-draw sobre todos os clusters.
@@ -252,13 +252,13 @@ Cada fase é entregue sozinha e mantém o caminho antigo como recurso, por trás
       CPU, uma câmara mais afastada escolhe um corte mais grosseiro, e um corte renderizado cobre o disco da esfera (fino e grosseiro por igual).
 - [x] Pré-requisito para isso: **normais de sombreamento** transportadas por todos os colapsos e desenhadas com `MicromeshGpu::drawLit`; um corte grosseiro sombreia
   a 1,6 a 10 / 255 da mesh exata (facetas: 2,9 a 13). Os **UVs** também são transportados (as costuras ficam bloqueadas): um bump map e um checker de UV
-  ficam a 1,2 a 11,7 / 255 do render exato ao longo dos cortes. Imagens em [`micromeshes.md`](micromeshes.md). Tangentes,
+  ficam a 1,2 a 11,7 / 255 do render exato ao longo dos cortes. Imagens em [`micromeshes.md`](generators/micromeshes.md). Tangentes,
   cores de vértice e um segundo conjunto de UVs ainda faltam.
 - [x] **Desenhar os clusters visíveis para os alvos existentes do G-buffer através do pipeline da cena** (Photon, SSAO, TAA e pós-processamento continuam
       a funcionar sem alterações): Mesh Renderer -> **Micromesh** (+ erro em px) desenha a mesh como um corte através de `scene_lit.frag`, um draw
       indexado por instância (o passo de cull compacta o corte: o SDL3 GPU não tem draw com contagem indireta). 81 rochas iluminadas e com sombras: 5,3x a 7,1x
       menos triângulos por frame para a câmara, 10,8x vistas do ar, diferença de imagem de 1,5 / 255. Detalhes, a tabela de benchmark e os
-      limites em [`micromeshes.md`](micromeshes.md). Também corrigido pelo caminho: uma mesh densa sem materiais relia o seu ficheiro em
+      limites em [`micromeshes.md`](generators/micromeshes.md). Também corrigido pelo caminho: uma mesh densa sem materiais relia o seu ficheiro em
       cada draw de cada frame (4 a 8 ms de CPU por draw).
 - [x] **As cascatas de sombras desenham o seu próprio corte mais grosseiro** (a mesma hierarquia, logo sem fissuras): as cascatas do sol são cortadas a quatro texels de sombra por
       `shadow_micromesh.vert`, para uma **arena de índices partilhada** que cresce sozinha (32 MB para 81 rochas em vez de um buffer de índices de tamanho completo
@@ -324,8 +324,8 @@ Concluídos: **M-0**, **M-1** e **M-2** (Micromeshes, até à occlusion de fase 
 
 ## 9. Relacionado
 
-- [`micromeshes.md`](micromeshes.md): o que está construído dos Micromeshes, com renders do caminho da GPU.
+- [`micromeshes.md`](generators/micromeshes.md): o que está construído dos Micromeshes, com renders do caminho da GPU.
 - [`photoreal-world-roadmap.md`](photoreal-world-roadmap.md): o conteúdo gerado para este renderer.
-- [`material-pipeline.md`](material-pipeline.md): POM, displacement e AO derivado de height maps.
-- [`nature-generator-guide.md`](nature-generator-guide.md): lacunas de LOD e instanciação da vegetação.
-- [`terrain-generator-guide.md`](terrain-generator-guide.md): terrenos em tiles e de grandes dimensões.
+- [`material-pipeline.md`](generators/material-pipeline.md): POM, displacement e AO derivado de height maps.
+- [`nature-generator-guide.md`](generators/nature-generator-guide.md): lacunas de LOD e instanciação da vegetação.
+- [`terrain-generator-guide.md`](generators/terrain-generator-guide.md): terrenos em tiles e de grandes dimensões.

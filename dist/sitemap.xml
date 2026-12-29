@@ -28,25 +28,34 @@
   <url><loc>https://caffeine.devscafe.org/en/docs/debug/debug-tools/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/debug/testing/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/color-grading-guide/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/environment-guide/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/generator-recipes/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/example-projects/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/generators/generator-recipes/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/generators/material-pipeline/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/generators/materials-guide/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/generators/micromeshes/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/generators/nature-generator-guide/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/generators/terrain-generator-guide/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/generators/texture-generator-guide/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/generators/water-generator-guide/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/gizmos-and-markers/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/graphics-roadmap/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/headless-testing/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/material-pipeline/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/materials-guide/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/micromeshes/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/nature-generator-guide/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/photon-guide/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/photoreal-world-roadmap/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/profiler-guide/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/runtime-modifiers/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/rust-ui/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing-phase-0/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing-roadmap/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-generator-guide/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/texture-generator-guide/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/water-generator-guide/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing/terrain-editing-phase-0/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing/terrain-editing-phase-1/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing/terrain-editing-phase-2/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing/terrain-editing-phase-3/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing/terrain-editing-phase-4/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing/terrain-editing-phase-5-masks/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing/terrain-editing-phase-5-paths/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing/terrain-editing-roadmap/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/doppio/terrain-editing/terrain-vegetation-gpu/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/world-composition/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/ecs/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/ecs/core/</loc></url>
@@ -81,51 +90,51 @@
   <url><loc>https://caffeine.devscafe.org/en/docs/physics/physics-2d/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/physics/physics-3d/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/physics/spatial-partitioning/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2025-05-15-script-editor/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-10-camera3d/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-11-scripting-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-11-scripting-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-14-transform-gizmos-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-14-transform-gizmos-implementation/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-15-asset-pipeline-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-15-asset-pipeline-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-15-hot-reload-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-15-project-manager-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-audio-preview-spatial-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-audio-preview-spatial-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-buildsystem-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-buildsystem-implementation/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-e2e-testing-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-e2e-testing-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-material-shader-editor-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-material-shader-editor-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-project-startup-dialog-tabs-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-project-startup-dialog-tabs/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-16-projectstartup-dialog-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-17-ecosystem-three-phase-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-17-ecosystem-three-phase-implementation/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-17-scene-viewport-and-entity-types/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-17-unified-ecosystem-build/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-18-inspector-v2/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-18-play-mode-physics-scripting-tileset/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-20-viewport-3d-iso-gizmos-xyz/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-23-3d-mesh-enhancements/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-23-gizmo-raycasting-performance/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-23-gizmo-raycasting-vp-inverse/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-23-mesh-prefab-asset-pipeline/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-23-mesh-prefab-wiring/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-23-object-selection-raycasting/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-05-24-doppio-ui-test-framework/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-09-21-rendering-roadmap/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-09-22-engine-pillars-roadmap/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-09-22-phong-gpu-handles-session/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-09-22-viewport-rendering-quality-session/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-10-02-editor-backlog-phase-b/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-10-02-forward-pbr-post-session/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-10-03-unity-56-manual-gap/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/plans/2026-10-19-dryad-node-scripts/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2025-05-15-script-editor/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-10-camera3d/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-11-scripting-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-11-scripting-plan/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-14-transform-gizmos-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-14-transform-gizmos-implementation/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-15-asset-pipeline-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-15-asset-pipeline-plan/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-15-hot-reload-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-15-project-manager-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-audio-preview-spatial-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-audio-preview-spatial-plan/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-buildsystem-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-buildsystem-implementation/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-e2e-testing-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-e2e-testing-plan/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-material-shader-editor-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-material-shader-editor-plan/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-project-startup-dialog-session/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-project-startup-dialog-tabs-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-project-startup-dialog-tabs/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-16-projectstartup-dialog-plan/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-17-ecosystem-three-phase-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-17-ecosystem-three-phase-implementation/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-17-scene-viewport-and-entity-types/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-17-unified-ecosystem-build/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-18-inspector-v2/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-18-play-mode-physics-scripting-tileset/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-18-status-report/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-20-viewport-3d-iso-gizmos-xyz/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-23-3d-mesh-enhancements/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-23-gizmo-raycasting-performance/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-23-gizmo-raycasting-vp-inverse/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-23-mesh-prefab-asset-pipeline/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-23-mesh-prefab-wiring/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-23-object-selection-raycasting/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-05-24-doppio-ui-test-framework/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-09-21-rendering-roadmap/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-09-22-engine-pillars-roadmap/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-09-22-phong-gpu-handles-session/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-09-22-viewport-rendering-quality-session/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-10-02-editor-backlog-phase-b/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-10-02-forward-pbr-post-session/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-10-03-unity-56-manual-gap/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/2026-10-19-dryad-node-scripts/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/plans/archive/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/plans/milestones/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/plans/milestones/caffeine-studio-ide/</loc></url>
@@ -269,25 +278,34 @@
   <url><loc>https://caffeine.devscafe.org/pt/docs/debug/debug-tools/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/debug/testing/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/color-grading-guide/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/environment-guide/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/generator-recipes/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/example-projects/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/generators/generator-recipes/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/generators/material-pipeline/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/generators/materials-guide/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/generators/micromeshes/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/generators/nature-generator-guide/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/generators/terrain-generator-guide/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/generators/texture-generator-guide/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/generators/water-generator-guide/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/gizmos-and-markers/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/graphics-roadmap/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/headless-testing/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/material-pipeline/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/materials-guide/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/micromeshes/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/nature-generator-guide/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/photon-guide/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/photoreal-world-roadmap/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/profiler-guide/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/runtime-modifiers/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/rust-ui/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing-phase-0/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing-roadmap/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-generator-guide/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/texture-generator-guide/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/water-generator-guide/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing/terrain-editing-phase-0/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing/terrain-editing-phase-1/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing/terrain-editing-phase-2/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing/terrain-editing-phase-3/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing/terrain-editing-phase-4/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing/terrain-editing-phase-5-masks/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing/terrain-editing-phase-5-paths/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing/terrain-editing-roadmap/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/terrain-editing/terrain-vegetation-gpu/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/world-composition/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/ecs/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/ecs/core/</loc></url>
@@ -322,51 +340,51 @@
   <url><loc>https://caffeine.devscafe.org/pt/docs/physics/physics-2d/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/physics/physics-3d/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/physics/spatial-partitioning/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2025-05-15-script-editor/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-10-camera3d/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-11-scripting-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-11-scripting-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-14-transform-gizmos-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-14-transform-gizmos-implementation/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-15-asset-pipeline-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-15-asset-pipeline-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-15-hot-reload-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-15-project-manager-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-audio-preview-spatial-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-audio-preview-spatial-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-buildsystem-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-buildsystem-implementation/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-e2e-testing-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-e2e-testing-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-material-shader-editor-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-material-shader-editor-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-project-startup-dialog-tabs-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-project-startup-dialog-tabs/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-16-projectstartup-dialog-plan/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-17-ecosystem-three-phase-design/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-17-ecosystem-three-phase-implementation/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-17-scene-viewport-and-entity-types/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-17-unified-ecosystem-build/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-18-inspector-v2/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-18-play-mode-physics-scripting-tileset/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-20-viewport-3d-iso-gizmos-xyz/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-23-3d-mesh-enhancements/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-23-gizmo-raycasting-performance/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-23-gizmo-raycasting-vp-inverse/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-23-mesh-prefab-asset-pipeline/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-23-mesh-prefab-wiring/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-23-object-selection-raycasting/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-05-24-doppio-ui-test-framework/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-09-21-rendering-roadmap/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-09-22-engine-pillars-roadmap/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-09-22-phong-gpu-handles-session/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-09-22-viewport-rendering-quality-session/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-10-02-editor-backlog-phase-b/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-10-02-forward-pbr-post-session/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-10-03-unity-56-manual-gap/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/2026-10-19-dryad-node-scripts/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2025-05-15-script-editor/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-10-camera3d/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-11-scripting-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-11-scripting-plan/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-14-transform-gizmos-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-14-transform-gizmos-implementation/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-15-asset-pipeline-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-15-asset-pipeline-plan/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-15-hot-reload-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-15-project-manager-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-audio-preview-spatial-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-audio-preview-spatial-plan/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-buildsystem-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-buildsystem-implementation/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-e2e-testing-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-e2e-testing-plan/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-material-shader-editor-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-material-shader-editor-plan/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-project-startup-dialog-session/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-project-startup-dialog-tabs-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-project-startup-dialog-tabs/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-16-projectstartup-dialog-plan/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-17-ecosystem-three-phase-design/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-17-ecosystem-three-phase-implementation/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-17-scene-viewport-and-entity-types/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-17-unified-ecosystem-build/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-18-inspector-v2/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-18-play-mode-physics-scripting-tileset/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-18-status-report/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-20-viewport-3d-iso-gizmos-xyz/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-23-3d-mesh-enhancements/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-23-gizmo-raycasting-performance/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-23-gizmo-raycasting-vp-inverse/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-23-mesh-prefab-asset-pipeline/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-23-mesh-prefab-wiring/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-23-object-selection-raycasting/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-05-24-doppio-ui-test-framework/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-09-21-rendering-roadmap/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-09-22-engine-pillars-roadmap/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-09-22-phong-gpu-handles-session/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-09-22-viewport-rendering-quality-session/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-10-02-editor-backlog-phase-b/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-10-02-forward-pbr-post-session/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-10-03-unity-56-manual-gap/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/2026-10-19-dryad-node-scripts/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/plans/archive/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/plans/milestones/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/plans/milestones/caffeine-studio-ide/</loc></url>

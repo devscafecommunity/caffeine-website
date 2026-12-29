@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doppio: os guias do editor · Caffeine</title>
-<meta name="description" content="Os guias do editor Doppio em Rust/Iced: como a UI é construída, como a controlar sem janela, e os geradores que fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do motor guarda os mesmos ficheiro">
+<meta name="description" content="Os guias do editor Doppio em Rust/Iced: como a UI é construída, como a controlar sem janela, o World Composer, a edição de terreno, e os geradores que fazem rochas, árvores, água, terreno, texturas e materiais. O reposit">
 <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbf8f4" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Doppio: os guias do editor · Caffeine">
-<meta property="og:description" content="Os guias do editor Doppio em Rust/Iced: como a UI é construída, como a controlar sem janela, e os geradores que fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do motor guarda os mesmos ficheiro">
+<meta property="og:description" content="Os guias do editor Doppio em Rust/Iced: como a UI é construída, como a controlar sem janela, o World Composer, a edição de terreno, e os geradores que fazem rochas, árvores, água, terreno, texturas e materiais. O reposit">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Caffeine">
 <link rel="canonical" href="https://caffeine.devscafe.org/pt/docs/doppio/">
@@ -35,7 +35,7 @@
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" id="sidebar" aria-label="Doppio"><div class="nav-title">Doppio</div><ul class="nav-root"><li class="nav-dir top"><div class="nav-dir-row"><button class="nav-dir-label" type="button">Painéis do editor</button><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/editor/test-automation/">Automação de testes do editor</a></li><li><a class="nav-link" href="/pt/docs/editor/scene-editor/">Editor de cena</a></li><li><a class="nav-link" href="/pt/docs/editor/material-editor/">Editor de materiais</a></li><li><a class="nav-link" href="/pt/docs/editor/ui-gallery/">Galeria de UI do editor</a></li><li><a class="nav-link" href="/pt/docs/editor/git-plugin/">Git Plugin</a></li><li><a class="nav-link" href="/pt/docs/editor/plugin-migration/">Guia de migração de plugins</a></li><li><a class="nav-link" href="/pt/docs/editor/viewport-toolbar/">HUD e controlos do viewport</a></li><li><a class="nav-link" href="/pt/docs/editor/photon/">Photon — GI híbrido nativo por radiance cascades</a></li><li><a class="nav-link" href="/pt/docs/editor/plugin-manager/">Plugin Manager (host legado)</a></li><li><a class="nav-link" href="/pt/docs/editor/plugin-sdk/">Plugin SDK (C++ legado)</a></li><li><a class="nav-link" href="/pt/docs/editor/ui-reference/">Referência da UI do Doppio</a></li><li><a class="nav-link" href="/pt/docs/editor/scene-viewport/">Scene viewport</a></li><li><a class="nav-link" href="/pt/docs/editor/workspace-and-theme/">Workspace, tema e componentes</a></li></ul></li><li class="nav-dir open top"><div class="nav-dir-row"><a class="nav-link nav-dir-link active" href="/pt/docs/doppio/" aria-current="page">Geradores &amp; World Composer</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing-roadmap/">Edição de terreno: pincéis, paleta de materiais e vegetação</a></li><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing-phase-0/">Edição de terreno: relatório da Fase 0</a></li><li><a class="nav-link" href="/pt/docs/doppio/environment-guide/">Environment: nuvens, névoa, chuva e relâmpagos no Doppio</a></li><li><a class="nav-link" href="/pt/docs/doppio/rust-ui/">Frontend Rust UI (Iced)</a></li><li><a class="nav-link" href="/pt/docs/doppio/gizmos-and-markers/">Gizmos e marcadores de cena</a></li><li><a class="nav-link" href="/pt/docs/doppio/materials-guide/">Materiais no Doppio: biblioteca procedural, profundidade real e bake</a></li><li><a class="nav-link" href="/pt/docs/doppio/graphics-roadmap/">Melhoria gráfica — Roadmap de Micromeshes e Photon</a></li><li><a class="nav-link" href="/pt/docs/doppio/micromeshes/">Micromeshes: clusters, cortes e o draw na GPU</a></li><li><a class="nav-link" href="/pt/docs/doppio/runtime-modifiers/">Modificadores em tempo de execução para materiais gerados</a></li><li><a class="nav-link" href="/pt/docs/doppio/photoreal-world-roadmap/">Mundo procedural fotorrealista — validação e roadmap</a></li><li><a class="nav-link" href="/pt/docs/doppio/nature-generator-guide/">Nature Generator: rochas, árvores e plantas procedurais, construídas com nós</a></li><li><a class="nav-link" href="/pt/docs/doppio/photon-guide/">Photon: iluminação global no Doppio</a></li><li><a class="nav-link" href="/pt/docs/doppio/material-pipeline/">Pipeline de materiais, texturas e geradores — backlog</a></li><li><a class="nav-link" href="/pt/docs/doppio/profiler-guide/">Profiler: para onde vai o tempo de um frame</a></li><li><a class="nav-link" href="/pt/docs/doppio/generator-recipes/">Receitas de geradores (generator.*)</a></li><li><a class="nav-link" href="/pt/docs/doppio/terrain-generator-guide/">Terrain Generator: heightfields construídos com nós</a></li><li><a class="nav-link" href="/pt/docs/doppio/headless-testing/">Testes de UI headless para o Doppio (doppio-headless)</a></li><li><a class="nav-link" href="/pt/docs/doppio/texture-generator-guide/">Texture Generator: sprites procedurais, VFX e máscaras empacotadas</a></li><li><a class="nav-link" href="/pt/docs/doppio/water-generator-guide/">Water Generator: corpos de água construídos com nós</a></li><li><a class="nav-link" href="/pt/docs/doppio/world-composition/">World Composer: construir um mundo prefab a partir de receitas de geradores</a></li></ul></li><li class="nav-dir top"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/pt/docs/plugins/">Plugins</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/plugins/compatibility/">Compatibilidade de plugins</a></li><li><a class="nav-link" href="/pt/docs/plugins/getting-started/">Getting started</a></li><li><a class="nav-link" href="/pt/docs/plugins/installing-plugins/">Installing plugins</a></li><li><a class="nav-link" href="/pt/docs/plugins/natural-fluids/">Natural Fluids</a></li><li><a class="nav-link" href="/pt/docs/plugins/service-registry/">Service registry</a></li><li><a class="nav-link" href="/pt/docs/plugins/volumetric-clouds/">VC&amp;M — Volumetric Clouds &amp; Mist</a></li><li><a class="nav-link" href="/pt/docs/plugins/writing-a-plugin/">Writing a plugin</a></li></ul></li></ul></nav>
+  <nav class="sidebar" id="sidebar" aria-label="Doppio"><div class="nav-title">Doppio</div><ul class="nav-root"><li class="nav-dir top"><div class="nav-dir-row"><button class="nav-dir-label" type="button">Painéis do editor</button><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/editor/test-automation/">Automação de testes do editor</a></li><li><a class="nav-link" href="/pt/docs/editor/scene-editor/">Editor de cena</a></li><li><a class="nav-link" href="/pt/docs/editor/material-editor/">Editor de materiais</a></li><li><a class="nav-link" href="/pt/docs/editor/ui-gallery/">Galeria de UI do editor</a></li><li><a class="nav-link" href="/pt/docs/editor/git-plugin/">Git Plugin</a></li><li><a class="nav-link" href="/pt/docs/editor/plugin-migration/">Guia de migração de plugins</a></li><li><a class="nav-link" href="/pt/docs/editor/viewport-toolbar/">HUD e controlos do viewport</a></li><li><a class="nav-link" href="/pt/docs/editor/photon/">Photon — GI híbrido nativo por radiance cascades</a></li><li><a class="nav-link" href="/pt/docs/editor/plugin-manager/">Plugin Manager (host legado)</a></li><li><a class="nav-link" href="/pt/docs/editor/plugin-sdk/">Plugin SDK (C++ legado)</a></li><li><a class="nav-link" href="/pt/docs/editor/ui-reference/">Referência da UI do Doppio</a></li><li><a class="nav-link" href="/pt/docs/editor/scene-viewport/">Scene viewport</a></li><li><a class="nav-link" href="/pt/docs/editor/workspace-and-theme/">Workspace, tema e componentes</a></li></ul></li><li class="nav-dir open top"><div class="nav-dir-row"><a class="nav-link nav-dir-link active" href="/pt/docs/doppio/" aria-current="page">Guias do Doppio</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/doppio/color-grading-guide/">Color grading: o aspeto da imagem final</a></li><li><a class="nav-link" href="/pt/docs/doppio/environment-guide/">Environment: nuvens, névoa, chuva e relâmpagos no Doppio</a></li><li><a class="nav-link" href="/pt/docs/doppio/rust-ui/">Frontend Rust UI (Iced)</a></li><li><a class="nav-link" href="/pt/docs/doppio/gizmos-and-markers/">Gizmos e marcadores de cena</a></li><li><a class="nav-link" href="/pt/docs/doppio/graphics-roadmap/">Melhoria gráfica — Roadmap de Micromeshes e Photon</a></li><li><a class="nav-link" href="/pt/docs/doppio/runtime-modifiers/">Modificadores em tempo de execução para materiais gerados</a></li><li><a class="nav-link" href="/pt/docs/doppio/photoreal-world-roadmap/">Mundo procedural fotorrealista — validação e roadmap</a></li><li><a class="nav-link" href="/pt/docs/doppio/photon-guide/">Photon: iluminação global no Doppio</a></li><li><a class="nav-link" href="/pt/docs/doppio/profiler-guide/">Profiler: para onde vai o tempo de um frame</a></li><li><a class="nav-link" href="/pt/docs/doppio/example-projects/">Projetos de exemplo</a></li><li><a class="nav-link" href="/pt/docs/doppio/headless-testing/">Testes de UI headless para o Doppio (doppio-headless)</a></li><li><a class="nav-link" href="/pt/docs/doppio/world-composition/">World Composer: construir um mundo prefab a partir de receitas de geradores</a></li><li class="nav-dir"><div class="nav-dir-row"><button class="nav-dir-label" type="button">Edição de terreno</button><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing/terrain-editing-roadmap/">Edição de terreno: pincéis, paleta de materiais e vegetação</a></li><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-0/">Edição de terreno: relatório da Fase 0</a></li><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-1/">Edição de terreno: relatório da Fase 1 (escultura)</a></li><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-2/">Edição de terreno: relatório da Fase 2 (paleta de materiais e pintura)</a></li><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-3/">Edição de terreno: relatório da Fase 3 (vegetação)</a></li><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-4/">Edição de terreno: relatório da Fase 4 (espécies a partir de receitas)</a></li><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-5-masks/">Edição de terreno: relatório da Fase 5.1 (máscaras pintadas)</a></li><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-5-paths/">Edição de terreno: relatório da Fase 5.2 (estradas e rios)</a></li><li><a class="nav-link" href="/pt/docs/doppio/terrain-editing/terrain-vegetation-gpu/">Vegetação do terreno na GPU: descarte, níveis de detalhe e sombras</a></li></ul></li><li class="nav-dir"><div class="nav-dir-row"><button class="nav-dir-label" type="button">Guias dos geradores</button><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/doppio/generators/materials-guide/">Materiais no Doppio: biblioteca procedural, profundidade real e bake</a></li><li><a class="nav-link" href="/pt/docs/doppio/generators/micromeshes/">Micromeshes: clusters, cortes e o draw na GPU</a></li><li><a class="nav-link" href="/pt/docs/doppio/generators/nature-generator-guide/">Nature Generator: rochas, árvores e plantas procedurais, construídas com nós</a></li><li><a class="nav-link" href="/pt/docs/doppio/generators/material-pipeline/">Pipeline de materiais, texturas e geradores — backlog</a></li><li><a class="nav-link" href="/pt/docs/doppio/generators/generator-recipes/">Receitas de geradores (generator.*)</a></li><li><a class="nav-link" href="/pt/docs/doppio/generators/terrain-generator-guide/">Terrain Generator: heightfields construídos com nós</a></li><li><a class="nav-link" href="/pt/docs/doppio/generators/texture-generator-guide/">Texture Generator: sprites procedurais, VFX e máscaras empacotadas</a></li><li><a class="nav-link" href="/pt/docs/doppio/generators/water-generator-guide/">Water Generator: corpos de água construídos com nós</a></li></ul></li></ul></li><li class="nav-dir top"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/pt/docs/plugins/">Plugins</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/plugins/compatibility/">Compatibilidade de plugins</a></li><li><a class="nav-link" href="/pt/docs/plugins/getting-started/">Getting started</a></li><li><a class="nav-link" href="/pt/docs/plugins/installing-plugins/">Installing plugins</a></li><li><a class="nav-link" href="/pt/docs/plugins/natural-fluids/">Natural Fluids</a></li><li><a class="nav-link" href="/pt/docs/plugins/service-registry/">Service registry</a></li><li><a class="nav-link" href="/pt/docs/plugins/volumetric-clouds/">VC&amp;M — Volumetric Clouds &amp; Mist</a></li><li><a class="nav-link" href="/pt/docs/plugins/writing-a-plugin/">Writing a plugin</a></li></ul></li></ul></nav>
   <main class="main" id="content">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/pt/docs/">Documentação</a><span aria-hidden="true">/</span><a href="/pt/section/editor/">Doppio</a></nav>
     <article class="doc">
@@ -43,11 +43,12 @@
       <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Referência</span>
   <span class="doc-badge">Doppio</span>
-  <span>Última atualização: <time datetime="2026-11-21">2026-11-21</time></span>
+  <span>Última atualização: <time datetime="2026-11-26">2026-11-26</time></span>
   <span>Fonte: <a href="https://github.com/devscafecommunity/caffeine-website/tree/main/content/en/docs/doppio"><code>content/en/docs/doppio</code></a></span>
 </div>
-<p class="doc-lede">Os guias do editor Doppio em Rust/Iced: como a UI é construída, como a controlar sem janela, e os geradores que
-fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do motor guarda os mesmos ficheiros junto ao código.</p>
+<p class="doc-lede">Os guias do editor Doppio em Rust/Iced: como a UI é construída, como a controlar sem janela, o World
+Composer, a edição de terreno, e os geradores que fazem rochas, árvores, água, terreno, texturas e materiais. O
+repositório do motor guarda os mesmos ficheiros junto ao código.</p>
 <h2 id="1-o-editor">1. O editor<a class="anchor" href="#1-o-editor" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
@@ -62,8 +63,16 @@ fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do 
 <td>Arquitetura do editor Iced: painéis, componentes, ids, mensagens, a ponte para agentes</td>
 </tr>
 <tr>
+<td><a href="/pt/docs/doppio/world-composition/"><code>world-composition.md</code></a></td>
+<td>World Composer: compor um mundo a partir de receitas de geradores, o seu Graph de nós, Rules e o pipeline de build/bake</td>
+</tr>
+<tr>
 <td><a href="/pt/docs/doppio/headless-testing/"><code>headless-testing.md</code></a></td>
 <td>O driver <code>doppio-headless</code>: ações, alvos, fluxos, capturas de ecrã</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/doppio/example-projects/"><code>example-projects.md</code></a></td>
+<td>Projetos de exemplo construídos com as ferramentas do editor: o separador, a Forest, como escrever um</td>
 </tr>
 <tr>
 <td><a href="/pt/docs/doppio/gizmos-and-markers/"><code>gizmos-and-markers.md</code></a></td>
@@ -75,7 +84,7 @@ fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do 
 </tr>
 </tbody>
 </table></div>
-<h2 id="2-geradores">2. Geradores<a class="anchor" href="#2-geradores" aria-label="Link to this section">#</a></h2>
+<h2 id="2-geradores-generators">2. Geradores (<code>generators/</code>)<a class="anchor" href="#2-geradores-generators" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -85,36 +94,40 @@ fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do 
 </thead>
 <tbody>
 <tr>
-<td><a href="/pt/docs/doppio/generator-recipes/"><code>generator-recipes.md</code></a></td>
+<td><a href="/pt/docs/doppio/generators/generator-recipes/"><code>generator-recipes.md</code></a></td>
 <td>Receitas <code>generator.*</code>, prefabs e como uma coisa gerada continua editável</td>
 </tr>
 <tr>
-<td><a href="/pt/docs/doppio/nature-generator-guide/"><code>nature-generator-guide.md</code></a></td>
+<td><a href="/pt/docs/doppio/generators/nature-generator-guide/"><code>nature-generator-guide.md</code></a></td>
 <td>Rochas, árvores e plantas a partir de um grafo de nós, o nó Edit Library Material</td>
 </tr>
 <tr>
-<td><a href="/pt/docs/doppio/terrain-generator-guide/"><code>terrain-generator-guide.md</code></a></td>
+<td><a href="/pt/docs/doppio/generators/terrain-generator-guide/"><code>terrain-generator-guide.md</code></a></td>
 <td>Terrenos a partir de fontes de campo, modificadores, máscaras e erosão</td>
 </tr>
 <tr>
-<td><a href="/pt/docs/doppio/water-generator-guide/"><code>water-generator-guide.md</code></a></td>
+<td><a href="/pt/docs/doppio/generators/water-generator-guide/"><code>water-generator-guide.md</code></a></td>
 <td>Superfícies de água a partir de fontes de ondas e modificadores</td>
 </tr>
 <tr>
-<td><a href="/pt/docs/doppio/texture-generator-guide/"><code>texture-generator-guide.md</code></a></td>
+<td><a href="/pt/docs/doppio/generators/texture-generator-guide/"><code>texture-generator-guide.md</code></a></td>
 <td>Texturas, VFX e flipbooks a partir de um grafo de nós</td>
 </tr>
 <tr>
-<td><a href="/pt/docs/doppio/materials-guide/"><code>materials-guide.md</code></a></td>
+<td><a href="/pt/docs/doppio/generators/materials-guide/"><code>materials-guide.md</code></a></td>
 <td>A biblioteca de materiais, profundidade, variação e escala UV, com renders</td>
 </tr>
 <tr>
-<td><a href="/pt/docs/doppio/material-pipeline/"><code>material-pipeline.md</code></a></td>
+<td><a href="/pt/docs/doppio/generators/material-pipeline/"><code>material-pipeline.md</code></a></td>
 <td>A lista viva do pipeline de materiais</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/doppio/generators/micromeshes/"><code>micromeshes.md</code></a></td>
+<td>Micromeshes: uma hierarquia de clusters e um corte na GPU para malhas densas</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="3-renderização-e-roadmaps">3. Renderização e roadmaps<a class="anchor" href="#3-renderização-e-roadmaps" aria-label="Link to this section">#</a></h2>
+<h2 id="3-edição-de-terreno-terrain-editing">3. Edição de terreno (<code>terrain-editing/</code>)<a class="anchor" href="#3-edição-de-terreno-terrain-editing" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -124,9 +137,52 @@ fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do 
 </thead>
 <tbody>
 <tr>
-<td><a href="/pt/docs/doppio/micromeshes/"><code>micromeshes.md</code></a></td>
-<td>Micromeshes: uma hierarquia de clusters e um corte na GPU para malhas densas</td>
+<td><a href="/pt/docs/doppio/terrain-editing/terrain-editing-roadmap/"><code>terrain-editing-roadmap.md</code></a></td>
+<td>O plano de edição de terreno: pincéis customizados, paleta de materiais, vegetação adaptativa e o formato nativo do terreno</td>
 </tr>
+<tr>
+<td><a href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-0/"><code>terrain-editing-phase-0.md</code></a></td>
+<td>A base como foi construída: modelo de tiles, motor de traço, contêiner nativo, GI regional, cursor do pincel, C ABI 25 a 27</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-1/"><code>terrain-editing-phase-1.md</code></a></td>
+<td>A escultura como foi construída: 16 modos de pincel, 58 pincéis, arquivos <code>.brush</code>, simetria, proteção, a aba Terrain Brush, C ABI 28</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-2/"><code>terrain-editing-phase-2.md</code></a></td>
+<td>Pintar até 64 camadas de material como foi construído: paleta, mapa de camadas, auto-layering, a aba Terrain Paint, C ABI 29</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-3/"><code>terrain-editing-phase-3.md</code></a></td>
+<td>Vegetação como dados do terreno como foi construído: paleta de espécies, plantas crescidas e colocadas à mão, a aba Terrain Vegetation, C ABI 30</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-4/"><code>terrain-editing-phase-4.md</code></a></td>
+<td>Espécies a partir de receitas <code>.generator.nature</code>: variantes cozidas, materiais por parte, máscaras a readaptar tamanho e cor, C ABI 31</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-5-masks/"><code>terrain-editing-phase-5-masks.md</code></a></td>
+<td>Máscaras guardadas do terreno pintadas com o mesmo pincel da escultura e das camadas, lidas pelas regras e pelo auto-layering</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/doppio/terrain-editing/terrain-editing-phase-5-paths/"><code>terrain-editing-phase-5-paths.md</code></a></td>
+<td>Estradas e rios como uma spline sobre o terreno: nivela o solo, pinta uma camada, escreve uma máscara, um passo de undo</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/doppio/terrain-editing/terrain-vegetation-gpu/"><code>terrain-vegetation-gpu.md</code></a></td>
+<td>O caminho de desenho da vegetação da Fase 3 feito GPU-driven: páginas em pool, culling e LOD por compute, draws indiretos, sombras, C ABI 35</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-renderização-e-roadmaps">4. Renderização e roadmaps<a class="anchor" href="#4-renderização-e-roadmaps" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Página</th>
+<th>O que cobre</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><a href="/pt/docs/doppio/photon-guide/"><code>photon-guide.md</code></a></td>
 <td>Photon: iluminação global, o separador Photon, o volume de voxels e as suas estatísticas</td>
@@ -134,6 +190,10 @@ fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do 
 <tr>
 <td><a href="/pt/docs/doppio/profiler-guide/"><code>profiler-guide.md</code></a></td>
 <td>Profiler: scopes cronometrados do renderer, GPU timing, o separador Profiler e como ler um perfil</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/doppio/color-grading-guide/"><code>color-grading-guide.md</code></a></td>
+<td>Color grading: o separador Color Grading, as predefinições, sombras, meios-tons e luzes, e tabelas .cube</td>
 </tr>
 <tr>
 <td><a href="/pt/docs/doppio/environment-guide/"><code>environment-guide.md</code></a></td>
@@ -147,22 +207,14 @@ fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do 
 <td><a href="/pt/docs/doppio/photoreal-world-roadmap/"><code>photoreal-world-roadmap.md</code></a></td>
 <td>O plano de conteúdo: terreno, natureza, água, scatter e streaming</td>
 </tr>
-<tr>
-<td><a href="/pt/docs/doppio/terrain-editing-roadmap/"><code>terrain-editing-roadmap.md</code></a></td>
-<td>O plano de edição de terreno: pincéis customizados, paleta de materiais, vegetação adaptativa e o formato nativo do terreno</td>
-</tr>
-<tr>
-<td><a href="/pt/docs/doppio/terrain-editing-phase-0/"><code>terrain-editing-phase-0.md</code></a></td>
-<td>A base da edição de terreno como foi construída: modelo de tiles, motor de traço, contêiner nativo, GI regional, cursor do pincel, C ABI 25 a 27</td>
-</tr>
 </tbody>
 </table></div>
 
     </article>
     <div class="doc-foot"><a class="edit-link" href="https://github.com/devscafecommunity/caffeine-website/edit/main/content/pt/docs/doppio/README.md" rel="noopener">Editar esta página</a></div>
-    <nav class="pager" aria-label="Pager"><a class="pager-prev" href="/pt/docs/editor/workspace-and-theme/"><span>Anterior</span><strong>Workspace, tema e componentes</strong></a><a class="pager-next" href="/pt/docs/doppio/terrain-editing-roadmap/"><span>Seguinte</span><strong>Edição de terreno: pincéis, paleta de materiais e vegetação</strong></a></nav>
+    <nav class="pager" aria-label="Pager"><a class="pager-prev" href="/pt/docs/editor/workspace-and-theme/"><span>Anterior</span><strong>Workspace, tema e componentes</strong></a><a class="pager-next" href="/pt/docs/doppio/color-grading-guide/"><span>Seguinte</span><strong>Color grading: o aspeto da imagem final</strong></a></nav>
   </main>
-  <aside class="toc" aria-label="Nesta página"><div class="toc-title">Nesta página</div><ul><li class="l2"><a href="#1-o-editor">1. O editor</a></li><li class="l2"><a href="#2-geradores">2. Geradores</a></li><li class="l2"><a href="#3-renderização-e-roadmaps">3. Renderização e roadmaps</a></li></ul></aside>
+  <aside class="toc" aria-label="Nesta página"><div class="toc-title">Nesta página</div><ul><li class="l2"><a href="#1-o-editor">1. O editor</a></li><li class="l2"><a href="#2-geradores-generators">2. Geradores (generators/)</a></li><li class="l2"><a href="#3-edição-de-terreno-terrain-editing">3. Edição de terreno (terrain-editing/)</a></li><li class="l2"><a href="#4-renderização-e-roadmaps">4. Renderização e roadmaps</a></li></ul></aside>
 </div>
 <footer class="site-footer"><div class="site-footer-inner">
   <span>Motor Caffeine e Doppio. A documentação faz parte do projeto open source.</span>

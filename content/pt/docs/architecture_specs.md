@@ -12,7 +12,7 @@
 
 
 > ⚠️ **Status:** Versão 1.0 — Completo para as Fases 1-6.  
-> ⚠️ Para contexto completo, consulte [`docs/MASTER.md`](../docs/MASTER.md) §3.
+> ⚠️ Para contexto completo, consulte [`docs/MASTER.md`](MASTER.md) §3.
 
 Este documento contém as **especificações técnicas detalhadas** de cada subsistema da Caffeine Engine. Baseado em pesquisa de padrões de engines como [flecs](https://github.com/SanderMertens/flecs), [EnTT](https://github.com/skypjack/entt), e integrações com SDL3.
 

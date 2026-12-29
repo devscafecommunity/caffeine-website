@@ -52,17 +52,17 @@
     <tr>
       <td>Doppio</td>
       <td>Do editor C++ em ImGui para o workspace Rust/Iced, o layout de cinco painéis e a fronteira C ABI.</td>
-      <td><a href="editor/scene-editor.md">Editor de cena</a>, <a href="doppio/rust-ui.md">Notas da UI Rust</a>, <a href="plans/2026-05-24-doppio-ui-test-framework.md">Plano do framework de testes</a></td>
+      <td><a href="editor/scene-editor.md">Editor de cena</a>, <a href="doppio/rust-ui.md">Notas da UI Rust</a>, <a href="plans/archive/2026-05-24-doppio-ui-test-framework.md">Plano do framework de testes</a></td>
     </tr>
     <tr>
       <td>Impulso de render</td>
       <td>PBR, pós-processamento HDR, TAA, sombras, reflexos, iluminação volumétrica e viewport com readback GPU.</td>
-      <td><a href="plans/2026-09-21-rendering-roadmap.md">Roadmap de render</a>, <a href="plans/2026-10-02-forward-pbr-post-session.md">Sessão forward PBR</a>, <a href="rendering/materials-pbr.md">Materiais PBR</a></td>
+      <td><a href="plans/archive/2026-09-21-rendering-roadmap.md">Roadmap de render</a>, <a href="plans/archive/2026-10-02-forward-pbr-post-session.md">Sessão forward PBR</a>, <a href="rendering/materials-pbr.md">Materiais PBR</a></td>
     </tr>
     <tr>
       <td>Ferramentas de conteúdo</td>
       <td>Material Generator, Texture Generator, pintor Texture Set, Nature, Water e Terrain.</td>
-      <td><a href="doppio/material-pipeline.md">Material pipeline</a>, <a href="doppio/texture-generator-guide.md">Guia de texturas</a>, <a href="doppio/terrain-generator-guide.md">Guia de terreno</a></td>
+      <td><a href="doppio/generators/material-pipeline.md">Material pipeline</a>, <a href="doppio/generators/texture-generator-guide.md">Guia de texturas</a>, <a href="doppio/generators/terrain-generator-guide.md">Guia de terreno</a></td>
     </tr>
     <tr>
       <td>Testes headless</td>
@@ -76,8 +76,8 @@
 
 | Trilho | Páginas |
 |---|---|
-| Pilares fundamentais | [Roadmap de pilares](plans/2026-09-22-engine-pillars-roadmap.md) |
-| Renderização | [Roadmap de render](plans/2026-09-21-rendering-roadmap.md) |
+| Pilares fundamentais | [Roadmap de pilares](plans/archive/2026-09-22-engine-pillars-roadmap.md) |
+| Renderização | [Roadmap de render](plans/archive/2026-09-21-rendering-roadmap.md) |
 | Marcos do editor M1–M4 | [Milestones](plans/milestones/README.md) |
 | Plano do módulo de terreno | [Milestones de terreno](plans/milestones/terrain/README.md) |
 | Arquivo de sessões | [Arquivo](plans/archive/README.md) |

@@ -229,7 +229,7 @@ implícita de `Camera3D` para `GpuSceneCamera`.
 ## Dependências
 
 - **Upstream:** [Fase 1 — Mat4, Vec2](../math/vectors.md), [Fase 4 — ECS Entity](../ecs/core.md)
-- **Downstream:** [Batch Renderer](batch-renderer.md), [Fase 5 — Camera3D](../rendering/camera-3d.md)
+- **Downstream:** [Batch Renderer](batch-renderer.md), [Fase 5 — Camera3D](camera-3d.md)
 
 ---
 

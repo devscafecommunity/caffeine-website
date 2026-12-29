@@ -143,4 +143,4 @@ cmake --build build
 
 - [`ECOSYSTEM_WORKFLOW.md`](../ECOSYSTEM_WORKFLOW.md)
 - [`assets/caf-format.md`](../assets/caf-format.md) — engine-internal format (legated)
-- [`plans/2026-05-17-unified-ecosystem-build.md`](../plans/2026-05-17-unified-ecosystem-build.md)
+- [`plans/archive/2026-05-17-unified-ecosystem-build.md`](../plans/archive/2026-05-17-unified-ecosystem-build.md)
