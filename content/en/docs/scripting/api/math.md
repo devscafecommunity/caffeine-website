@@ -3,8 +3,8 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Core</span>
-  <span>Last updated: <time datetime="2026-11-19">2026-11-19</time></span>
-  <span>Lua 23 · Dryad 0</span>
+  <span>Last updated: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Lua 23 · Dryad 20</span>
 </div>
 
 <p class="doc-lede">Vector tables ({x, y[, z]}), scalar helpers and angle conversion. Also defines the constants caffeine.math.pi and caffeine.math.epsilon (1e-5).</p>
@@ -352,7 +352,7 @@ local mid = caffeine.math.lerpVec(a, b, 0.5)
 
 ## clamp
 
-Lua: `caffeine.math.clamp`
+Lua: `caffeine.math.clamp` · Dryad: `caffeine_math_clamp`
 
 ```
 clamp(v, lo, hi) -> number
@@ -379,7 +379,7 @@ local hp = caffeine.math.clamp(hp, 0, 100)
 
 ## clamp01
 
-Lua: `caffeine.math.clamp01`
+Lua: `caffeine.math.clamp01` · Dryad: `caffeine_math_clamp01`
 
 ```
 clamp01(v) -> number
@@ -404,7 +404,7 @@ local t = caffeine.math.clamp01(t)
 
 ## lerp
 
-Lua: `caffeine.math.lerp`
+Lua: `caffeine.math.lerp` · Dryad: `caffeine_math_lerp`
 
 ```
 lerp(a, b, t) -> number
@@ -431,7 +431,7 @@ local x = caffeine.math.lerp(0, 10, 0.25)
 
 ## inverseLerp
 
-Lua: `caffeine.math.inverseLerp`
+Lua: `caffeine.math.inverseLerp` · Dryad: `caffeine_math_inverse_lerp`
 
 ```
 inverseLerp(a, b, v) -> number
@@ -458,7 +458,7 @@ local t = caffeine.math.inverseLerp(0, 10, 5)
 
 ## remap
 
-Lua: `caffeine.math.remap`
+Lua: `caffeine.math.remap` · Dryad: `caffeine_math_remap`
 
 ```
 remap(v, inLo, inHi, outLo, outHi) -> number
@@ -487,7 +487,7 @@ local pct = caffeine.math.remap(hp, 0, 100, 0, 1)
 
 ## smoothstep
 
-Lua: `caffeine.math.smoothstep`
+Lua: `caffeine.math.smoothstep` · Dryad: `caffeine_math_smoothstep`
 
 ```
 smoothstep(e0, e1, v) -> number
@@ -514,7 +514,7 @@ local s = caffeine.math.smoothstep(0, 1, t)
 
 ## approach
 
-Lua: `caffeine.math.approach`
+Lua: `caffeine.math.approach` · Dryad: `caffeine_math_approach`
 
 ```
 approach(cur, target, step) -> number
@@ -541,7 +541,7 @@ speed = caffeine.math.approach(speed, 0, 20 * caffeine.time.delta())
 
 ## sign
 
-Lua: `caffeine.math.sign`
+Lua: `caffeine.math.sign` · Dryad: `caffeine_math_sign`
 
 ```
 sign(v) -> number
@@ -566,7 +566,7 @@ local s = caffeine.math.sign(-3)
 
 ## radians
 
-Lua: `caffeine.math.radians`
+Lua: `caffeine.math.radians` · Dryad: `caffeine_math_radians`
 
 ```
 radians(deg) -> number
@@ -591,7 +591,7 @@ local r = caffeine.math.radians(90)
 
 ## degrees
 
-Lua: `caffeine.math.degrees`
+Lua: `caffeine.math.degrees` · Dryad: `caffeine_math_degrees`
 
 ```
 degrees(rad) -> number
@@ -612,4 +612,257 @@ Converts radians to degrees.
 
 ```lua
 local d = caffeine.math.degrees(caffeine.math.pi)
+```
+
+## caffeine_math_min
+
+Lua: not available · Dryad: `caffeine_math_min`
+
+```
+min(a, b) -> number
+```
+
+Smaller of two numbers. Dryad only; in Lua use the standard math library.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>a</code></td><td>number</td><td>a.</td></tr>
+<tr><td><code>b</code></td><td>number</td><td>b.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `number`. Smaller of two numbers.
+
+**Example**
+
+```dryad
+var r = caffeine_math_min(1, 1);
+```
+
+## caffeine_math_max
+
+Lua: not available · Dryad: `caffeine_math_max`
+
+```
+max(a, b) -> number
+```
+
+Larger of two numbers. Dryad only; in Lua use the standard math library.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>a</code></td><td>number</td><td>a.</td></tr>
+<tr><td><code>b</code></td><td>number</td><td>b.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `number`. Larger of two numbers.
+
+**Example**
+
+```dryad
+var r = caffeine_math_max(1, 1);
+```
+
+## caffeine_math_abs
+
+Lua: not available · Dryad: `caffeine_math_abs`
+
+```
+abs(v) -> number
+```
+
+Absolute value. Dryad only; in Lua use the standard math library.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>v</code></td><td>number</td><td>v.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `number`. Absolute value.
+
+**Example**
+
+```dryad
+var r = caffeine_math_abs(1);
+```
+
+## caffeine_math_floor
+
+Lua: not available · Dryad: `caffeine_math_floor`
+
+```
+floor(v) -> number
+```
+
+Rounds down to a whole number. Dryad only; in Lua use the standard math library.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>v</code></td><td>number</td><td>v.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `number`. Rounds down to a whole number.
+
+**Example**
+
+```dryad
+var r = caffeine_math_floor(1);
+```
+
+## caffeine_math_ceil
+
+Lua: not available · Dryad: `caffeine_math_ceil`
+
+```
+ceil(v) -> number
+```
+
+Rounds up to a whole number. Dryad only; in Lua use the standard math library.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>v</code></td><td>number</td><td>v.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `number`. Rounds up to a whole number.
+
+**Example**
+
+```dryad
+var r = caffeine_math_ceil(1);
+```
+
+## caffeine_math_round
+
+Lua: not available · Dryad: `caffeine_math_round`
+
+```
+round(v) -> number
+```
+
+Rounds to the nearest whole number. Dryad only; in Lua use the standard math library.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>v</code></td><td>number</td><td>v.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `number`. Rounds to the nearest whole number.
+
+**Example**
+
+```dryad
+var r = caffeine_math_round(1);
+```
+
+## caffeine_math_sqrt
+
+Lua: not available · Dryad: `caffeine_math_sqrt`
+
+```
+sqrt(v) -> number
+```
+
+Square root; negative input gives 0. Dryad only; in Lua use the standard math library.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>v</code></td><td>number</td><td>v.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `number`. Square root; negative input gives 0.
+
+**Example**
+
+```dryad
+var r = caffeine_math_sqrt(1);
+```
+
+## caffeine_math_sin
+
+Lua: not available · Dryad: `caffeine_math_sin`
+
+```
+sin(rad) -> number
+```
+
+Sine of an angle in radians. Dryad only; in Lua use the standard math library.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>rad</code></td><td>number</td><td>rad.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `number`. Sine of an angle in radians.
+
+**Example**
+
+```dryad
+var r = caffeine_math_sin(1);
+```
+
+## caffeine_math_cos
+
+Lua: not available · Dryad: `caffeine_math_cos`
+
+```
+cos(rad) -> number
+```
+
+Cosine of an angle in radians. Dryad only; in Lua use the standard math library.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>rad</code></td><td>number</td><td>rad.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `number`. Cosine of an angle in radians.
+
+**Example**
+
+```dryad
+var r = caffeine_math_cos(1);
+```
+
+## caffeine_math_pow
+
+Lua: not available · Dryad: `caffeine_math_pow`
+
+```
+pow(base, exponent) -> number
+```
+
+Raises a number to a power. Dryad only; in Lua use the standard math library.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>base</code></td><td>number</td><td>base.</td></tr>
+<tr><td><code>exponent</code></td><td>number</td><td>exponent.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `number`. Raises a number to a power.
+
+**Example**
+
+```dryad
+var r = caffeine_math_pow(1, 1);
 ```

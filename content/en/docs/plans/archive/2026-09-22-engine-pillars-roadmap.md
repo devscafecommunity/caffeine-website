@@ -278,7 +278,7 @@ flowchart LR
 
 **Note:** Moon remains supported; C#/Python would be ** Additional layer**, not immediate replacement.
 
-**Docs:** [`scripting/scripting.md`](../../scripting/scripting.md)
+**Docs:** [`scripting/scripting.md`](../../scripting/README.md)
 
 ---
 

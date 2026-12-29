@@ -2,12 +2,12 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Última atualização: <time datetime="2026-11-19">2026-11-19</time></span>
+  <span>Última atualização: <time datetime="2026-12-29">2026-12-29</time></span>
 </div>
 
 <p class="doc-lede">Todas as funções que o engine expõe aos scripts, agrupadas como uma biblioteca padrão. Os nomes Lua aparecem como caffeine.&lt;namespace&gt;.&lt;função&gt;; o native Dryad é mostrado quando existe.</p>
 
-232 funções em 29 namespaces.
+246 funções em 29 namespaces.
 
 ## Core
 
@@ -18,7 +18,7 @@
 | [Depuração](debug.md) | 3 | Registo na consola do motor. |
 | [Entidade](entity.md) | 5 | Nomes e procura. As entidades são ids numéricos; o nome é opcional e não tem de ser único. |
 | [Hierarquia](hierarchy.md) | 6 | Ligações pai e filho entre entidades. O transform do filho compõe-se com o do pai. |
-| [Matemática](math.md) | 23 | Tabelas de vetor ({x, y[, z]}), auxiliares escalares e conversão de ângulos. Define também as constantes caffeine.math.pi e caffeine.math.epsilon (1e-5). |
+| [Matemática](math.md) | 33 | Tabelas de vetor ({x, y[, z]}), auxiliares escalares e conversão de ângulos. Define também as constantes caffeine.math.pi e caffeine.math.epsilon (1e-5). |
 | [Aleatório](random.md) | 5 | Um gerador determinístico: a mesma semente dá sempre a mesma sequência, em todas as plataformas. |
 | [Tempo](time.md) | 11 | O relógio de jogo: tempo de frame com e sem escala, o passo fixo, pausa e a semente aleatória determinística. |
 | [Mundo](world.md) | 27 | Criar e destruir entidades, movê-las e ler ou escrever transformações, física 2D, sprites e emissores de partículas. O Dryad acrescenta natives de posição e escala. |
@@ -34,7 +34,7 @@
 
 | Namespace | Funções | Descrição |
 |---|---|---|
-| [Física 3D](physics3d.md) | 7 | Consultas por raio e forças no mundo 3D Bullet. Tudo é um no-op seguro (false ou nil) quando o host corre sem física 3D. Forças e velocidade só afetam corpos dinâmicos. |
+| [Física 3D](physics3d.md) | 8 | Consultas por raio e forças no mundo 3D Bullet. Tudo é um no-op seguro (false ou nil) quando o host corre sem física 3D. Forças e velocidade só afetam corpos dinâmicos. |
 
 ## Game
 
@@ -60,7 +60,7 @@
 
 | Namespace | Funções | Descrição |
 |---|---|---|
-| [Animação](animation.md) | 7 | Controlo de animação por clips, máquina de estados, malhas com skin e sprite sheets. |
+| [Animação](animation.md) | 10 | Controlo de animação por clips, máquina de estados, malhas com skin e sprite sheets. |
 | [Efeitos](effects.md) | 6 | Componentes de efeitos em entidades: partículas, luz volumétrica, superfícies refletoras, sombreados de material e nevoeiro. |
 | [Render forward](forwardrender.md) | 6 | Funcionalidades do renderer forward por entidade: instancing, iluminação baseada em imagem, oclusão, reflexos e volumétricos. |
 | [Partículas](particles.md) | 1 | Emissão manual de partículas em entidades com um emissor de partículas. |

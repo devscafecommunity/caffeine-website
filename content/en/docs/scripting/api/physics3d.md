@@ -3,8 +3,8 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Physics</span>
-  <span>Last updated: <time datetime="2026-11-19">2026-11-19</time></span>
-  <span>Lua 7 · Dryad 7</span>
+  <span>Last updated: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Lua 8 · Dryad 8</span>
 </div>
 
 <p class="doc-lede">Ray queries and forces on the Bullet 3D world. Everything is a safe no-op (false or nil) when the host runs without 3D physics. Forces and velocity only affect dynamic bodies.</p>
@@ -58,6 +58,31 @@ Sets the gravity vector in metres per second squared (default 0, -9.81, 0).
 caffeine.physics3d.setGravity(0, -3.7, 0) -- Mars
 ```
 
+## setSurfaceCombine
+
+Lua: `caffeine.physics3d.setSurfaceCombine` · Dryad: `caffeine_physics3d_set_surface_combine`
+
+```
+setSurfaceCombine(mode) -> boolean
+```
+
+Chooses how the two surfaces of a contact are merged. The default blend makes a bouncy ball bounce on any floor; use "product" for scenes tuned against the old rule.
+
+<table>
+<thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>mode</code></td><td>string</td><td>"blend" (default): friction is the geometric mean of the two surfaces and restitution the larger. "product": both are multiplied, Bullet's own rule.</td></tr>
+</tbody>
+</table>
+
+**Returns:** `boolean`. false for an unknown mode or when 3D physics is not available.
+
+**Example**
+
+```lua
+caffeine.physics3d.setSurfaceCombine("product")
+```
+
 ## raycast
 
 Lua: `caffeine.physics3d.raycast` · Dryad: `caffeine_physics3d_raycast`
@@ -94,7 +119,7 @@ Lua: `caffeine.physics3d.addForce` · Dryad: `caffeine_physics3d_add_force`
 addForce(entity, x, y, z) -> boolean
 ```
 
-Applies a force (newtons) at the centre of mass for the next physics step.
+Applies a force (newtons) at the centre of mass. A force holds for the frame it is called in, like holding a key: call it every frame while the push should last. The push is the same at any frame rate.
 
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>

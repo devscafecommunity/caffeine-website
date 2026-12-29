@@ -25,6 +25,7 @@
   <url><loc>https://caffeine.devscafe.org/en/docs/core/game-loop/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/core/timer/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/core/types/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/coverage/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/debug/debug-tools/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/debug/testing/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/doppio/</loc></url>
@@ -205,6 +206,7 @@
   <url><loc>https://caffeine.devscafe.org/en/docs/runtime-ui/editor-ui/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/runtime-ui/game-ui/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/runtime-ui/ui-kit/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/scripting/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/scripting/api/animation/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/scripting/api/assets/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/scripting/api/audio/</loc></url>
@@ -236,9 +238,11 @@
   <url><loc>https://caffeine.devscafe.org/en/docs/scripting/api/ui/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/scripting/api/world/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/scripting/api-roadmap/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/scripting/dryad-scripts/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/scripting/first-script/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/scripting/native-modules/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/en/docs/scripting/recipes/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/scripting/runtime-apis/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/en/docs/scripting/scripting/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/terrain/procedural-tools-plugin/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/terrain/terrain-plugin/</loc></url>
   <url><loc>https://caffeine.devscafe.org/en/docs/terrain/terrain-system/</loc></url>
@@ -275,6 +279,7 @@
   <url><loc>https://caffeine.devscafe.org/pt/docs/core/game-loop/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/core/timer/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/core/types/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/coverage/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/debug/debug-tools/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/debug/testing/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/doppio/</loc></url>
@@ -455,6 +460,7 @@
   <url><loc>https://caffeine.devscafe.org/pt/docs/runtime-ui/editor-ui/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/runtime-ui/game-ui/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/runtime-ui/ui-kit/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/api/animation/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/api/assets/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/api/audio/</loc></url>
@@ -486,9 +492,11 @@
   <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/api/ui/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/api/world/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/api-roadmap/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/dryad-scripts/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/first-script/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/native-modules/</loc></url>
+  <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/recipes/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/runtime-apis/</loc></url>
-  <url><loc>https://caffeine.devscafe.org/pt/docs/scripting/scripting/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/terrain/procedural-tools-plugin/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/terrain/terrain-plugin/</loc></url>
   <url><loc>https://caffeine.devscafe.org/pt/docs/terrain/terrain-system/</loc></url>

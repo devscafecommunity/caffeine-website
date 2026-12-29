@@ -72,7 +72,7 @@ the editor talks to it through <code>libcaffeine-capi</code>.</p>
     </tr>
     <tr>
       <td><strong>Scripting</strong></td>
-      <td><a href="scripting/scripting.md">Scripting overview</a></td>
+      <td><a href="scripting/README.md">Scripting overview</a></td>
       <td><a href="scripting/runtime-apis.md">Runtime APIs</a>, <a href="api/scripting-components.md">Generic component access</a>, <a href="scripting/native-modules.md">Native modules</a></td>
     </tr>
     <tr>

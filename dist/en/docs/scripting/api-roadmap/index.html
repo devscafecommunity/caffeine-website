@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scripting API: parity and roadmap · Caffeine</title>
-<meta name="description" content="One scripting surface, two languages: what Lua and Dryad can do today, what was added in this pass, and the ordered plan to grow the API without letting the two drift apart.">
+<meta name="description" content="One scripting surface, two languages. This page says what Lua and Dryad do today, what is broken, and in which order the API will grow without letting the two drift apart. It is the starting point for anyone about to wor">
 <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbf8f4" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Scripting API: parity and roadmap · Caffeine">
-<meta property="og:description" content="One scripting surface, two languages: what Lua and Dryad can do today, what was added in this pass, and the ordered plan to grow the API without letting the two drift apart.">
+<meta property="og:description" content="One scripting surface, two languages. This page says what Lua and Dryad do today, what is broken, and in which order the API will grow without letting the two drift apart. It is the starting point for anyone about to wor">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Caffeine">
 <link rel="canonical" href="https://caffeine.devscafe.org/en/docs/scripting/api-roadmap/">
@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="pt" href="https://caffeine.devscafe.org/pt/">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <script>try{var t=localStorage.getItem('caffeine-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=c88ed8e9">
+<link rel="stylesheet" href="/assets/style.css?v=8ec8def2">
 </head>
 <body data-page="doc">
 <a class="skip" href="#content">Skip to content</a>
@@ -35,29 +35,24 @@
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" id="sidebar" aria-label="Scripting"><div class="nav-title">Scripting</div><ul class="nav-root"><li class="nav-dir open top"><div class="nav-dir-row"><button class="nav-dir-label" type="button">Scripting</button><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/en/docs/scripting/runtime-apis/">Lua runtime APIs (core)</a></li><li><a class="nav-link" href="/en/docs/scripting/native-modules/">Runtime native modules</a></li><li><a class="nav-link" href="/en/docs/scripting/scripting/">Scripting</a></li><li><a class="nav-link active" href="/en/docs/scripting/api-roadmap/" aria-current="page">Scripting API: parity and roadmap</a></li><li class="nav-dir"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/en/docs/scripting/api/">API reference</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/en/docs/scripting/api/animation/">Animation</a></li><li><a class="nav-link" href="/en/docs/scripting/api/assets/">Assets</a></li><li><a class="nav-link" href="/en/docs/scripting/api/audio/">Audio</a></li><li><a class="nav-link" href="/en/docs/scripting/api/component/">Component</a></li><li><a class="nav-link" href="/en/docs/scripting/api/core/">Core</a></li><li><a class="nav-link" href="/en/docs/scripting/api/debug/">Debug</a></li><li><a class="nav-link" href="/en/docs/scripting/api/draw2d/">Draw 2D</a></li><li><a class="nav-link" href="/en/docs/scripting/api/effects/">Effects</a></li><li><a class="nav-link" href="/en/docs/scripting/api/entity/">Entity</a></li><li><a class="nav-link" href="/en/docs/scripting/api/events/">Events</a></li><li><a class="nav-link" href="/en/docs/scripting/api/forwardrender/">Forward render</a></li><li><a class="nav-link" href="/en/docs/scripting/api/gameState/">Game state</a></li><li><a class="nav-link" href="/en/docs/scripting/api/hierarchy/">Hierarchy</a></li><li><a class="nav-link" href="/en/docs/scripting/api/input/">Input</a></li><li><a class="nav-link" href="/en/docs/scripting/api/map/">Map</a></li><li><a class="nav-link" href="/en/docs/scripting/api/math/">Math</a></li><li><a class="nav-link" href="/en/docs/scripting/api/native/">Native modules</a></li><li><a class="nav-link" href="/en/docs/scripting/api/navigation/">Navigation</a></li><li><a class="nav-link" href="/en/docs/scripting/api/particles/">Particles</a></li><li><a class="nav-link" href="/en/docs/scripting/api/physics3d/">Physics 3D</a></li><li><a class="nav-link" href="/en/docs/scripting/api/pick/">Pick</a></li><li><a class="nav-link" href="/en/docs/scripting/api/postprocess/">Post-process</a></li><li><a class="nav-link" href="/en/docs/scripting/api/procedural/">Procedural</a></li><li><a class="nav-link" href="/en/docs/scripting/api/random/">Random</a></li><li><a class="nav-link" href="/en/docs/scripting/api/scene/">Scene</a></li><li><a class="nav-link" href="/en/docs/scripting/api/session/">Session</a></li><li><a class="nav-link" href="/en/docs/scripting/api/time/">Time</a></li><li><a class="nav-link" href="/en/docs/scripting/api/ui/">UI</a></li><li><a class="nav-link" href="/en/docs/scripting/api/world/">World</a></li></ul></li></ul></li><li class="nav-dir top"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/en/docs/api/">Engine API</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/en/docs/api/headless-engine-api/">Headless Engine API: build scenes and render images without the editor</a></li><li><a class="nav-link" href="/en/docs/api/scripting-components/">Scripting: generic component access</a></li></ul></li></ul></nav>
+  <nav class="sidebar" id="sidebar" aria-label="Scripting"><div class="nav-title">Scripting</div><ul class="nav-root"><li class="nav-dir open top"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/en/docs/scripting/">Scripting</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/en/docs/scripting/dryad-scripts/">Dryad scripts</a></li><li><a class="nav-link" href="/en/docs/scripting/first-script/">First script</a></li><li><a class="nav-link" href="/en/docs/scripting/runtime-apis/">Lua runtime APIs (core)</a></li><li><a class="nav-link" href="/en/docs/scripting/recipes/">Recipes</a></li><li><a class="nav-link" href="/en/docs/scripting/native-modules/">Runtime native modules</a></li><li><a class="nav-link active" href="/en/docs/scripting/api-roadmap/" aria-current="page">Scripting API: parity and roadmap</a></li><li class="nav-dir"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/en/docs/scripting/api/">API reference</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/en/docs/scripting/api/animation/">Animation</a></li><li><a class="nav-link" href="/en/docs/scripting/api/assets/">Assets</a></li><li><a class="nav-link" href="/en/docs/scripting/api/audio/">Audio</a></li><li><a class="nav-link" href="/en/docs/scripting/api/component/">Component</a></li><li><a class="nav-link" href="/en/docs/scripting/api/core/">Core</a></li><li><a class="nav-link" href="/en/docs/scripting/api/debug/">Debug</a></li><li><a class="nav-link" href="/en/docs/scripting/api/draw2d/">Draw 2D</a></li><li><a class="nav-link" href="/en/docs/scripting/api/effects/">Effects</a></li><li><a class="nav-link" href="/en/docs/scripting/api/entity/">Entity</a></li><li><a class="nav-link" href="/en/docs/scripting/api/events/">Events</a></li><li><a class="nav-link" href="/en/docs/scripting/api/forwardrender/">Forward render</a></li><li><a class="nav-link" href="/en/docs/scripting/api/gameState/">Game state</a></li><li><a class="nav-link" href="/en/docs/scripting/api/hierarchy/">Hierarchy</a></li><li><a class="nav-link" href="/en/docs/scripting/api/input/">Input</a></li><li><a class="nav-link" href="/en/docs/scripting/api/map/">Map</a></li><li><a class="nav-link" href="/en/docs/scripting/api/math/">Math</a></li><li><a class="nav-link" href="/en/docs/scripting/api/native/">Native modules</a></li><li><a class="nav-link" href="/en/docs/scripting/api/navigation/">Navigation</a></li><li><a class="nav-link" href="/en/docs/scripting/api/particles/">Particles</a></li><li><a class="nav-link" href="/en/docs/scripting/api/physics3d/">Physics 3D</a></li><li><a class="nav-link" href="/en/docs/scripting/api/pick/">Pick</a></li><li><a class="nav-link" href="/en/docs/scripting/api/postprocess/">Post-process</a></li><li><a class="nav-link" href="/en/docs/scripting/api/procedural/">Procedural</a></li><li><a class="nav-link" href="/en/docs/scripting/api/random/">Random</a></li><li><a class="nav-link" href="/en/docs/scripting/api/scene/">Scene</a></li><li><a class="nav-link" href="/en/docs/scripting/api/session/">Session</a></li><li><a class="nav-link" href="/en/docs/scripting/api/time/">Time</a></li><li><a class="nav-link" href="/en/docs/scripting/api/ui/">UI</a></li><li><a class="nav-link" href="/en/docs/scripting/api/world/">World</a></li></ul></li></ul></li><li class="nav-dir top"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/en/docs/api/">Engine API</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/en/docs/api/headless-engine-api/">Headless Engine API: build scenes and render images without the editor</a></li><li><a class="nav-link" href="/en/docs/api/scripting-components/">Scripting: generic component access</a></li></ul></li></ul></nav>
   <main class="main" id="content">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/docs/">Documentation</a><span aria-hidden="true">/</span><a href="/en/section/scripting/">Scripting</a></nav>
     <article class="doc">
       <h1 class="doc-title">Scripting API: parity and roadmap</h1>
       <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Last updated: <time datetime="2026-11-18">2026-11-18</time></span>
+  <span>Last updated: <time datetime="2026-12-29">2026-12-29</time></span>
   <span>Source: <a href="https://github.com/devscafecommunity/caffeine/tree/main/src/caffeine/script"><code>src/caffeine/script</code></a></span>
 </div>
-<p class="doc-lede">One scripting surface, two languages: what Lua and Dryad can do today, what was added in this
-pass, and the ordered plan to grow the API without letting the two drift apart.</p>
+<p class="doc-lede">One scripting surface, two languages. This page says what Lua and Dryad do today, what is broken, and in which order the API will grow without letting the two drift apart. It is the starting point for anyone about to work on scripting.</p>
 <h2 id="1-design-rules">1. Design rules<a class="anchor" href="#1-design-rules" aria-label="Link to this section">#</a></h2>
 <ol>
-<li><strong>One name, one meaning.</strong> A capability exists in both languages under parallel names:
-Lua <code>caffeine.&lt;area&gt;.&lt;verb&gt;</code>, Dryad <code>caffeine_&lt;area&gt;_&lt;verb&gt;</code>. Lookup tables (key, axis and action names)
-are shared C++ (<code>ScriptInputNames.hpp</code>), so both accept the same strings.</li>
-<li><strong>Bindings are thin.</strong> Logic lives in engine modules; a binding validates arguments, calls it and logs
-errors. Natives never crash on a bad id, a missing world or an unknown name.</li>
-<li><strong>Reflection first.</strong> Component data goes through <code>caffeine.component</code> / <code>caffeine_component_*</code>, driven by
-the reflection registry, so new components are scriptable without new bindings.</li>
-<li><strong>Messages stay the only editor mutation path.</strong> Scripts act on the play world, not on editor state.</li>
-<li><strong>A feature is done when it has a test in both languages</strong> (<code>tests/test_script.cpp</code>, <code>tests/test_dryad_host.cpp</code>).</li>
+<li><strong>One name, one meaning.</strong> Every capability exists in both languages with parallel names: Lua <code>caffeine.&lt;area&gt;.&lt;verb&gt;</code>, Dryad <code>caffeine_&lt;area&gt;_&lt;verb&gt;</code>. Name tables (keys, axes and actions) are shared C++ (<code>ScriptInputNames.hpp</code>), so both accept the same strings.</li>
+<li><strong>Thin bindings.</strong> Logic lives in engine modules (<code>ScriptWorldApi.hpp</code> and friends); a binding validates arguments, calls it and logs errors. Natives never crash on an invalid id, a missing world or an unknown name.</li>
+<li><strong>Reflection first.</strong> Component data goes through <code>caffeine.component</code> / <code>caffeine_component_*</code>, driven by the reflection registry, so a new component is reachable from scripts without new bindings.</li>
+<li><strong>Messages remain the editor's only mutation path.</strong> Scripts act on the game world, not on editor state.</li>
+<li><strong>A feature is done when it is tested in both languages</strong> (<code>tests/test_script.cpp</code>, <code>tests/test_dryad_host.cpp</code>) and has an entry in the <code>src/caffeine/script/api/*.json</code> registry, which generates the <a href="/en/docs/scripting/api/">reference</a>.</li>
 </ol>
 <h2 id="2-parity-matrix">2. Parity matrix<a class="anchor" href="#2-parity-matrix" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
@@ -70,105 +65,158 @@ the reflection registry, so new components are scriptable without new bindings.<
 </thead>
 <tbody>
 <tr>
-<td>Lifecycle <code>onCreate</code>, <code>onUpdate</code>, <code>onFixedUpdate</code></td>
+<td><code>onCreate</code>, <code>onUpdate</code>, <code>onFixedUpdate</code></td>
 <td>yes</td>
 <td>yes</td>
 </tr>
 <tr>
-<td><code>onDestroy</code>, <code>onCollision</code>, <code>onPostProcess</code></td>
-<td>yes</td>
-<td><strong>no</strong></td>
-</tr>
-<tr>
-<td>Position and scale</td>
-<td>yes</td>
-<td>yes (<code>caffeine_get/set_position</code>, scale, <code>translate</code>)</td>
-</tr>
-<tr>
-<td>Generic components (reflection)</td>
-<td>yes</td>
-<td>yes</td>
-</tr>
-<tr>
-<td>Time (<code>delta</code>, <code>time</code>, <code>fixedDelta</code>, scale, pause, frame)</td>
-<td>yes</td>
-<td><strong>new</strong> (<code>caffeine_time_*</code>)</td>
-</tr>
-<tr>
-<td>Input (keys, axes, actions, mouse)</td>
-<td>yes</td>
-<td><strong>new</strong> (<code>caffeine_input_*</code>)</td>
-</tr>
-<tr>
-<td>World create, destroy, alive, distance</td>
-<td>partly</td>
-<td><strong>new</strong> (<code>caffeine_world_*</code>)</td>
-</tr>
-<tr>
-<td>Math: 2D and 3D vectors, scalar helpers</td>
-<td><strong>new 3D</strong></td>
-<td>Dryad stdlib</td>
-</tr>
-<tr>
-<td>Events, UI, draw2d, picking, assets, native modules</td>
+<td><code>onCollision</code> (2D)</td>
 <td>yes</td>
 <td>no</td>
 </tr>
 <tr>
-<td>Post-process, animation, effects, navigation</td>
+<td><code>onPostProcess</code></td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>onDestroy</code></td>
+<td>never called</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Position and scale</td>
+<td>yes (<code>caffeine.world.getTransform</code> / <code>setTransform</code>)</td>
+<td>yes (<code>caffeine_set_position</code>, <code>caffeine_translate</code>, scale)</td>
+</tr>
+<tr>
+<td>Components through reflection</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>yes</td>
+<td>yes (<code>caffeine_time_*</code>)</td>
+</tr>
+<tr>
+<td>Input: keys, axes, actions, mouse</td>
+<td>yes</td>
+<td>yes (<code>caffeine_input_*</code>)</td>
+</tr>
+<tr>
+<td>World: create, destroy, alive, distance</td>
+<td>yes</td>
+<td>yes (<code>caffeine_world_*</code>)</td>
+</tr>
+<tr>
+<td>Entities and hierarchy</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Math</td>
+<td>yes (2D and 3D vectors, scalars)</td>
+<td>yes (20 <code>caffeine_math_*</code> natives, no vectors)</td>
+</tr>
+<tr>
+<td>Deterministic random</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>3D physics: rays, forces, velocity, gravity</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Audio, scenes, session</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Exposed variables (<code>Properties</code>)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Isolated copy per entity (<code>Isolated</code>)</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Reload while the game runs</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Events, UI, 2D drawing, picking, assets, native modules</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Animation, effects, navigation, post-process, procedural</td>
 <td>yes</td>
 <td>no</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="3-added-in-this-pass">3. Added in this pass<a class="anchor" href="#3-added-in-this-pass" aria-label="Link to this section">#</a></h2>
-<h3 id="dryad-natives">Dryad natives<a class="anchor" href="#dryad-natives" aria-label="Link to this section">#</a></h3>
+<p>In total, 246 functions across 29 namespaces: Lua has 217 and Dryad has 111 (many exist in both).</p>
+<h2 id="3-known-issues">3. Known issues<a class="anchor" href="#3-known-issues" aria-label="Link to this section">#</a></h2>
+<p>Current behaviour that contradicts what a script expects. Checked against the code on 2026-12-29; they are the first thing to fix (phase S0).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Native</th>
-<th>Returns</th>
+<th>Issue</th>
+<th>Where</th>
+<th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>caffeine_time_delta()</code>, <code>_unscaled_delta()</code>, <code>_total()</code>, <code>_fixed_delta()</code>, <code>_scale()</code>, <code>_frame()</code></td>
-<td>seconds / scale / frame number</td>
+<td><code>onFixedUpdate</code> only reaches the first entity</td>
+<td><code>ScriptSystem.cpp</code>: <code>consumeFixedSteps()</code> is called inside the entity loop and empties the pending steps</td>
+<td>Each frame, only the first scripted entity gets the fixed steps; the others (and Dryad scripts, when there is Lua) get none</td>
 </tr>
 <tr>
-<td><code>caffeine_time_set_scale(s)</code>, <code>caffeine_time_paused()</code>, <code>caffeine_time_set_paused(b)</code></td>
-<td>time control</td>
+<td><code>onDestroy</code> is never called</td>
+<td><code>ScriptEngine::callOnDestroy</code> exists, but nothing calls it</td>
+<td>Clean-up code in a script never runs</td>
 </tr>
 <tr>
-<td><code>caffeine_input_key_down(name)</code></td>
-<td>bool</td>
+<td><code>require</code> does not return the module</td>
+<td><code>RuntimeScriptBindings.cpp</code>: runs the file in its own environment and returns <code>nil</code>, again on every call</td>
+<td>Code can only be shared by putting it in a shared table such as <code>caffeine</code></td>
 </tr>
 <tr>
-<td><code>caffeine_input_axis(name)</code></td>
-<td>-1..1 (<code>Horizontal</code>, <code>Vertical</code>, <code>LookX</code>, <code>LookY</code>)</td>
+<td>Lua scripts do not reload during Play</td>
+<td><code>ScriptWatcher</code> is not wired; the editor does not call <code>reloadScript</code></td>
+<td>Changes only apply on the next Play (Dryad already reloads)</td>
 </tr>
 <tr>
-<td><code>caffeine_input_action_down(name)</code>, <code>_action_pressed(name)</code></td>
-<td>bool (held, just pressed)</td>
+<td><code>onCollision</code> does not reach Dryad</td>
+<td><code>GameSimulation.cpp</code> calls the Lua engine's <code>callOnCollision</code> even for <code>.dyd</code></td>
+<td>A <code>.dyd</code> with <code>onCollision</code> is silently ignored</td>
 </tr>
 <tr>
-<td><code>caffeine_input_mouse_x()</code>, <code>_y()</code>, <code>_dx()</code>, <code>_dy()</code>, <code>_mouse_down(button)</code></td>
-<td>position, delta, 1/2/3</td>
+<td>3D collisions do not reach scripts</td>
+<td>The <code>OnCollision3D</code> / <code>OnTrigger3D</code> events exist, but no subscriber calls scripts</td>
+<td>There is no way to react to 3D contacts or triggers</td>
 </tr>
 <tr>
-<td><code>caffeine_world_create([name])</code>, <code>_destroy(e)</code>, <code>_is_alive(e)</code>, <code>_distance(a, b)</code></td>
-<td>id, nothing, bool, metres (1e9 if unknown)</td>
+<td><code>caffeine.world.hasComponent</code> knows four names</td>
+<td><code>ScriptEngine.cpp</code>: only <code>Transform</code>, <code>Sprite</code>, <code>RigidBody2D</code>, <code>Collider2D</code></td>
+<td>For the others, use <code>caffeine.component.has</code></td>
+</tr>
+<tr>
+<td>Isolated copies are not freed</td>
+<td><code>ScriptSystem.cpp</code>: the <code>path#id</code> environment stays in memory</td>
+<td>With many entities created and destroyed, memory grows</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="lua-math-caffeinemath">Lua math (<code>caffeine.math</code>)<a class="anchor" href="#lua-math-caffeinemath" aria-label="Link to this section">#</a></h3>
-<p><code>vec2</code>, <code>vec3</code>, <code>add</code>, <code>sub</code>, <code>mul</code>, <code>scale</code>, <code>dot</code>, <code>cross</code>, <code>length</code>, <code>lengthSquared</code>, <code>distance</code>,
-<code>normalize</code>, <code>lerpVec</code>, <code>clamp</code>, <code>clamp01</code>, <code>lerp</code>, <code>inverseLerp</code>, <code>remap</code>, <code>smoothstep</code>, <code>approach</code>, <code>sign</code>,
-<code>radians</code>, <code>degrees</code>, <code>pi</code>, <code>epsilon</code>. Vector functions accept <code>{x, y}</code> or <code>{x, y, z}</code>; the result has <code>z</code>
-only when an operand does, so existing 2D scripts are unchanged.</p>
-<h2 id="3b-the-script-component">3b. The Script component<a class="anchor" href="#3b-the-script-component" aria-label="Link to this section">#</a></h2>
-<p><code>ScriptComponent</code> is no longer just a path. Fields (all in the Inspector through reflection, all saved in
-the scene; older scenes load with the defaults):</p>
+<h2 id="4-the-script-component">4. The Script component<a class="anchor" href="#4-the-script-component" aria-label="Link to this section">#</a></h2>
+<p><code>ScriptComponent</code> is more than a path. Its fields show in the Inspector through reflection and are saved with the scene; older scenes load with the defaults.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -191,38 +239,29 @@ the scene; older scenes load with the defaults):</p>
 <tr>
 <td><code>Order</code></td>
 <td>0</td>
-<td>lower runs first within a frame; ties keep entity order (stable)</td>
+<td>lowest runs first in the frame; ties keep entity order</td>
 </tr>
 <tr>
 <td><code>Properties</code></td>
 <td>empty</td>
-<td>per-entity overrides of the script's exposed variables, e.g. <code>speed=4.5; god=true; label=hi</code> (Lua and Dryad)</td>
+<td>per-entity values for the exposed variables, e.g. <code>speed=4.5; god=true; label=hi</code> (Lua and Dryad)</td>
 </tr>
 <tr>
 <td><code>Isolated</code></td>
 <td>off</td>
-<td>Lua: this entity runs its own copy of the script, with private globals</td>
+<td>Lua only: this entity runs its own copy of the script, with private globals</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>Properties</code> entries are separated by <code>;</code> or a new line. A value is a boolean for <code>true</code>/<code>false</code>, a number when
-it parses fully, and text otherwise; malformed entries are skipped. They are applied before every hook
-of that entity. Limits: without <code>Isolated</code>, Lua state is shared per script file, so overrides set inputs, they
-do not give each entity private globals; Dryad state is always shared per file. Isolated copies are not freed when
-their entity is destroyed yet.</p>
+<p><code>Properties</code> entries are separated by <code>;</code> or a new line. The value is a boolean for <code>true</code>/<code>false</code>, a number when it fully converts, and text otherwise; malformed entries are ignored. They are applied before each of that entity's hooks. Without <code>Isolated</code>, Lua state is shared per file, so per-entity values change the shared globals before each hook instead of creating private ones. Dryad state is always shared per file.</p>
 <h3 id="grouping-scripts">Grouping scripts<a class="anchor" href="#grouping-scripts" aria-label="Link to this section">#</a></h3>
-<p>Scripts are classified in groups and subgroups, two ways (<code>ScriptCatalog.hpp</code>):</p>
+<p>Scripts are sorted into groups and subgroups in two ways (<code>ScriptCatalog.hpp</code>):</p>
 <ol>
-<li><strong>Header tags</strong> in the first 40 lines, after <code>--</code>, <code>//</code> or <code>#</code>:
-<code>@group Gameplay/Combat/Melee</code>, <code>@name Sword swing</code>, <code>@description ...</code>, <code>@tags weapon, player</code>.</li>
-<li><strong>Folders</strong>: with no <code>@group</code>, <code>scripts/Gameplay/AI/patrol.lua</code> is in group <code>Gameplay/AI</code>.</li>
+<li><strong>Header tags</strong>, in the first 40 lines, after <code>--</code>, <code>//</code> or <code>#</code>: <code>@group Gameplay/Combat/Melee</code>, <code>@name Sword swing</code>, <code>@description ...</code>, <code>@tags weapon, player</code>.</li>
+<li><strong>Folders</strong>: without <code>@group</code>, <code>scripts/Gameplay/AI/patrol.lua</code> lands in the <code>Gameplay/AI</code> group.</li>
 </ol>
-<p><code>scanScripts(projectRoot)</code> reads every <code>.lua</code> and <code>.dyd</code> under <code>scripts/</code>; <code>buildScriptTree</code> returns a sorted tree
-(<code>find(&quot;Gameplay/Combat&quot;)</code>, <code>totalScripts()</code>), with loose scripts under <strong>Ungrouped</strong>. Not wired into the Assets
-panel or the component picker yet; see the roadmap.</p>
-<h2 id="3c-coverage-what-the-engine-has-and-scripts-cannot-reach">3c. Coverage: what the engine has and scripts cannot reach<a class="anchor" href="#3c-coverage-what-the-engine-has-and-scripts-cannot-reach" aria-label="Link to this section">#</a></h2>
-<p>The registry now documents every binding (<strong>232 functions, 29 namespaces</strong>, see the
-<a href="/en/docs/scripting/api/">API reference</a>). Measured against engine modules, the scriptable surface still misses:</p>
+<p><code>scanScripts(projectRoot)</code> reads every <code>.lua</code> and <code>.dyd</code> under <code>scripts/</code>; <code>buildScriptTree</code> returns a sorted tree (<code>find(&quot;Gameplay/Combat&quot;)</code>, <code>totalScripts()</code>), with loose scripts under <strong>Ungrouped</strong>. It is not wired to the Assets panel or the component picker yet.</p>
+<h2 id="5-coverage-what-the-engine-has-and-scripts-cannot-reach">5. Coverage: what the engine has and scripts cannot reach<a class="anchor" href="#5-coverage-what-the-engine-has-and-scripts-cannot-reach" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -234,28 +273,33 @@ panel or the component picker yet; see the roadmap.</p>
 <tbody>
 <tr>
 <td>3D physics (<code>PhysicsWorld3D</code>)</td>
-<td><code>caffeine.physics3d</code>: raycast, forces, impulse, velocity, gravity</td>
-<td>overlap queries and collision/trigger callbacks. The runtime now steps <code>PhysicsSystem3D</code> (it did not before)</td>
+<td><code>caffeine.physics3d</code>: rays, forces, impulse, velocity, gravity, surface rule</td>
+<td>collision and trigger callbacks (the events already exist), overlap queries</td>
+</tr>
+<tr>
+<td>2D physics</td>
+<td><code>onCollision</code>, velocity and body in <code>caffeine.world</code></td>
+<td>trigger enter and exit, 2D rays</td>
 </tr>
 <tr>
 <td>Audio (<code>AudioSystem</code>)</td>
-<td><code>caffeine.audio</code>: WAV play, positional 2D, handles, volume, loop</td>
-<td>OGG/MP3, 3D emitters, the <code>AudioEmitter</code> component, per-sound pitch</td>
+<td><code>caffeine.audio</code>: WAV, 2D position, handles, volume, loop, listener</td>
+<td>OGG/MP3, 3D sources, the <code>AudioEmitter</code> component, per-sound pitch</td>
 </tr>
 <tr>
 <td>Scenes</td>
-<td><code>caffeine.scene</code> (load, reload, current) and <code>caffeine.session</code> (data across scenes), runtime app only</td>
-<td>additive load, transitions, the editor's play mode</td>
+<td><code>caffeine.scene</code> (load, reload, current) and <code>caffeine.session</code>, in the runtime and in Play</td>
+<td>additive loading, transitions</td>
 </tr>
 <tr>
 <td>Camera and lights</td>
-<td>components via <code>caffeine.component</code></td>
-<td>helpers: <code>screenToRay</code>, <code>worldToScreen</code>, look-at</td>
+<td>components through <code>caffeine.component</code></td>
+<td><code>screenToRay</code>, <code>worldToScreen</code>, look-at</td>
 </tr>
 <tr>
 <td>Terrain, water, fluids</td>
 <td>components only</td>
-<td>height queries, <code>water_height</code>, splat painting</td>
+<td>terrain height, water height, splat painting</td>
 </tr>
 <tr>
 <td>Prefabs</td>
@@ -265,70 +309,77 @@ panel or the component picker yet; see the roadmap.</p>
 <tr>
 <td>Assets</td>
 <td>text only</td>
-<td>load textures, meshes, materials; hot reload hooks</td>
+<td>load textures, meshes and materials</td>
 </tr>
 <tr>
 <td>Photon and render features</td>
 <td>forward-render and post-process</td>
-<td>Photon quality, reflection and probe controls</td>
+<td>Photon quality, reflections and probes</td>
 </tr>
 <tr>
-<td>Coroutines and timers</td>
+<td>Timers and coroutines</td>
 <td>none</td>
 <td><code>after</code>, <code>every</code>, <code>wait</code></td>
 </tr>
 <tr>
-<td>Save data, JSON, string utilities</td>
+<td>Saving and data</td>
 <td>none</td>
-<td>persistent storage, parsing</td>
+<td>persistent storage, JSON</td>
 </tr>
 </tbody>
 </table></div>
-<p>Added so far in this pass: <code>caffeine.entity</code> (names, lookup), <code>caffeine.hierarchy</code> (parent, children, root, cycle-safe),
-<code>caffeine.random</code> (deterministic), each in Lua and Dryad from one shared implementation.</p>
-<h2 id="4-roadmap">4. Roadmap<a class="anchor" href="#4-roadmap" aria-label="Link to this section">#</a></h2>
-<p>Each step ships with tests in both languages and a page in this section.</p>
+<h2 id="6-roadmap">6. Roadmap<a class="anchor" href="#6-roadmap" aria-label="Link to this section">#</a></h2>
+<p>Each step ships with tests in both languages, a registry entry and a page in this section.</p>
+<h3 id="phase-s0-fix-what-already-exists">Phase S0 — Fix what already exists<a class="anchor" href="#phase-s0-fix-what-already-exists" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>[ ] <code>onFixedUpdate</code> on every entity: consume the fixed steps once per frame, before the loop, for Lua and Dryad.</li>
+<li>[ ] Call <code>onDestroy</code> when the entity is destroyed (by a script, the editor or a scene change) and free the isolated copy.</li>
+<li>[ ] <code>require</code> that returns the module's value and caches it, as plain Lua does.</li>
+<li>[ ] Reload Lua scripts during Play with <code>ScriptWatcher</code>, as Dryad already does.</li>
+<li>[ ] <code>caffeine.world.hasComponent</code> through the reflection registry.</li>
+<li>[ ] Error reports: script name, line and one Console entry per failure.</li>
+</ul>
 <h3 id="phase-s1-close-the-parity-gaps">Phase S1 — Close the parity gaps<a class="anchor" href="#phase-s1-close-the-parity-gaps" aria-label="Link to this section">#</a></h3>
 <ul>
-<li>[ ] Dryad <code>onDestroy</code>, <code>onCollision(entity, other)</code> and <code>onPostProcess</code>; dispatch from <code>ScriptSystem</code>.</li>
-<li>[ ] Dryad events: <code>caffeine_events_emit/on/off</code> over the <code>EventBus</code>.</li>
-<li>[ ] Lua <code>caffeine.world.hasComponent</code> through the reflection registry (it only knows four names today).</li>
-<li>[x] Entity lookup by name and hierarchy (<code>caffeine.entity</code>, <code>caffeine.hierarchy</code>); <code>findWith(component)</code> remains.</li>
+<li>[ ] <code>onCollision</code>, <code>onDestroy</code> and <code>onPostProcess</code> in Dryad, dispatched by the <code>ScriptSystem</code>.</li>
+<li>[ ] Events in Dryad: <code>caffeine_events_emit/on/off</code> over the <code>EventBus</code>.</li>
+<li>[x] Lookup by name and hierarchy (<code>caffeine.entity</code>, <code>caffeine.hierarchy</code>), in both languages.</li>
+<li>[ ] <code>caffeine.entity.findWith(component)</code>.</li>
 <li>[ ] Prefabs: <code>instantiate(prefab, position)</code>, <code>destroyAfter(entity, seconds)</code>.</li>
 </ul>
 <h3 id="phase-s2-structure-and-ergonomics">Phase S2 — Structure and ergonomics<a class="anchor" href="#phase-s2-structure-and-ergonomics" aria-label="Link to this section">#</a></h3>
 <ul>
-<li>[ ] Lua entity handle object (<code>local e = caffeine.entity(id)</code>, <code>e:position()</code>, <code>e:get(&quot;Light&quot;)</code>) over the
-same natives, plus <code>Vec3</code> and <code>Quat</code> userdata with operators, replacing plain tables.</li>
-<li>[ ] Timers and coroutines: <code>caffeine.timer.after/every/cancel</code>, <code>caffeine.wait(seconds)</code> inside a
-coroutine scheduler ticked by <code>ScriptSystem</code>; the Dryad equivalent as natives.</li>
-<li>[x] Per-entity exposed-variable overrides (<code>Properties</code>), Lua only; Dryad support remains.</li>
-<li>[ ] Module system for Dryad (<code>import</code>) resolved against the project root, as <code>caffeine.require</code> does.</li>
-<li>[ ] Error reporting: script name, line and a Console entry for every failure, never a silent no-op.</li>
+<li>[ ] An entity object in Lua (<code>local e = caffeine.entity(id)</code>, <code>e:position()</code>, <code>e:get(&quot;Light&quot;)</code>) over the same functions, plus <code>Vec3</code> and <code>Quat</code> userdata with operators.</li>
+<li>[ ] Timers and coroutines: <code>caffeine.timer.after/every/cancel</code> and <code>caffeine.wait(seconds)</code>, on a scheduler driven by the <code>ScriptSystem</code>; the Dryad equivalent as natives.</li>
+<li>[x] Per-entity values for the exposed variables (<code>Properties</code>), in Lua and Dryad.</li>
+<li>[ ] A module system for Dryad (<code>import</code>) resolved from the project root.</li>
 </ul>
 <h3 id="phase-s3-3d-gameplay-surface">Phase S3 — 3D gameplay surface<a class="anchor" href="#phase-s3-3d-gameplay-surface" aria-label="Link to this section">#</a></h3>
 <ul>
-<li>[ ] 3D physics: <code>raycast</code>, <code>overlapSphere</code>, <code>addForce</code>, <code>setVelocity</code>, collision and trigger callbacks.</li>
-<li>[ ] Camera and picking in 3D: <code>screenToRay</code>, <code>worldToScreen</code>, <code>pick3d</code>.</li>
-<li>[ ] Audio: <code>play</code>, <code>stop</code>, <code>setVolume</code>, 3D sources.</li>
+<li>[x] 3D physics: <code>raycast</code>, <code>addForce</code>, <code>addImpulse</code>, <code>setVelocity</code>, gravity.</li>
+<li>[ ] 3D physics: <code>onCollision3D</code> / <code>onTrigger3D</code> in scripts, <code>overlapSphere</code>.</li>
+<li>[ ] 3D camera and picking: <code>screenToRay</code>, <code>worldToScreen</code>.</li>
+<li>[x] Audio: <code>play</code>, <code>stop</code>, <code>pause</code>, <code>setVolume</code>, <code>setLoop</code>, listener.</li>
+<li>[ ] Audio: 3D sources.</li>
+<li>[x] Scenes: <code>load</code>, <code>reload</code>, <code>current</code> and the session across scenes.</li>
 <li>[ ] Animation, navigation and effects parity in Dryad.</li>
-<li>[ ] Scene control: <code>loadScene</code>, <code>reloadScene</code>, persistent values across scenes.</li>
 </ul>
-<h3 id="phase-s4-tooling">Phase S4 — Tooling<a class="anchor" href="#phase-s4-tooling" aria-label="Link to this section">#</a></h3>
+<h3 id="phase-s4-tools">Phase S4 — Tools<a class="anchor" href="#phase-s4-tools" aria-label="Link to this section">#</a></h3>
 <ul>
-<li>[x] API reference generated from one registry (<code>src/caffeine/script/api/*.json</code>), checked by a test; editor
-autocompletion and a generated parity matrix remain.</li>
-<li>[ ] Sandbox limits: instruction budget per frame, memory cap, a stuck-script watchdog.</li>
-<li>[ ] Hot reload that keeps script state where the exposed variables allow it.</li>
-<li>[ ] Debugging: breakpoints and a variable view in the script editor (Lua first).</li>
-<li>[ ] Show the script group tree in the Assets panel and the Add Component picker; group filter and search by tag.</li>
+<li>[x] API reference generated from the registry (<code>src/caffeine/script/api/*.json</code>), checked by a test.</li>
+<li>[x] Script editor assistance: hover cards, Ctrl+click to the definition and completion, from the same reference.</li>
+<li>[ ] Parity matrix generated from the registry.</li>
+<li>[ ] Sandbox limits: per-frame instruction budget, memory limit, watchdog for stuck scripts.</li>
+<li>[ ] Reload that keeps script state where the exposed variables allow it.</li>
+<li>[ ] Debugging: breakpoints and a variables view in the script editor (Lua first).</li>
+<li>[ ] Show the script group tree in the Assets panel and in <strong>Add Behaviour</strong>, with group filter and tag search.</li>
 </ul>
 
     </article>
     <div class="doc-foot"><a class="edit-link" href="https://github.com/devscafecommunity/caffeine-website/edit/main/content/en/docs/scripting/api-roadmap.md" rel="noopener">Edit this page</a></div>
-    <nav class="pager" aria-label="Pager"><a class="pager-prev" href="/en/docs/scripting/scripting/"><span>Previous</span><strong>Scripting</strong></a><a class="pager-next" href="/en/docs/scripting/api/"><span>Next</span><strong>Scripting API reference</strong></a></nav>
+    <nav class="pager" aria-label="Pager"><a class="pager-prev" href="/en/docs/scripting/native-modules/"><span>Previous</span><strong>Runtime native modules</strong></a><a class="pager-next" href="/en/docs/scripting/api/"><span>Next</span><strong>Scripting API reference</strong></a></nav>
   </main>
-  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li class="l2"><a href="#1-design-rules">1. Design rules</a></li><li class="l2"><a href="#2-parity-matrix">2. Parity matrix</a></li><li class="l2"><a href="#3-added-in-this-pass">3. Added in this pass</a></li><li class="l3"><a href="#dryad-natives">Dryad natives</a></li><li class="l3"><a href="#lua-math-caffeinemath">Lua math (caffeine.math)</a></li><li class="l2"><a href="#3b-the-script-component">3b. The Script component</a></li><li class="l3"><a href="#grouping-scripts">Grouping scripts</a></li><li class="l2"><a href="#3c-coverage-what-the-engine-has-and-scripts-cannot-reach">3c. Coverage: what the engine has and scripts cannot reach</a></li><li class="l2"><a href="#4-roadmap">4. Roadmap</a></li><li class="l3"><a href="#phase-s1-close-the-parity-gaps">Phase S1 — Close the parity gaps</a></li><li class="l3"><a href="#phase-s2-structure-and-ergonomics">Phase S2 — Structure and ergonomics</a></li><li class="l3"><a href="#phase-s3-3d-gameplay-surface">Phase S3 — 3D gameplay surface</a></li><li class="l3"><a href="#phase-s4-tooling">Phase S4 — Tooling</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li class="l2"><a href="#1-design-rules">1. Design rules</a></li><li class="l2"><a href="#2-parity-matrix">2. Parity matrix</a></li><li class="l2"><a href="#3-known-issues">3. Known issues</a></li><li class="l2"><a href="#4-the-script-component">4. The Script component</a></li><li class="l3"><a href="#grouping-scripts">Grouping scripts</a></li><li class="l2"><a href="#5-coverage-what-the-engine-has-and-scripts-cannot-reach">5. Coverage: what the engine has and scripts cannot reach</a></li><li class="l2"><a href="#6-roadmap">6. Roadmap</a></li><li class="l3"><a href="#phase-s0-fix-what-already-exists">Phase S0 — Fix what already exists</a></li><li class="l3"><a href="#phase-s1-close-the-parity-gaps">Phase S1 — Close the parity gaps</a></li><li class="l3"><a href="#phase-s2-structure-and-ergonomics">Phase S2 — Structure and ergonomics</a></li><li class="l3"><a href="#phase-s3-3d-gameplay-surface">Phase S3 — 3D gameplay surface</a></li><li class="l3"><a href="#phase-s4-tools">Phase S4 — Tools</a></li></ul></aside>
 </div>
 <footer class="site-footer"><div class="site-footer-inner">
   <span>Caffeine Engine and Doppio. Documentation is part of the open source project.</span>
@@ -342,6 +393,6 @@ autocompletion and a generated parity matrix remain.</li>
     <p class="search-tip">Type to search titles, headings and text.</p>
   </div>
 </div>
-<script>window.CAFFEINE={lang:"en",search:"/en/search.json?v=c88ed8e9"};</script>
-<script src="/assets/app.js?v=c88ed8e9" defer></script>
+<script>window.CAFFEINE={lang:"en",search:"/en/search.json?v=8ec8def2"};</script>
+<script src="/assets/app.js?v=8ec8def2" defer></script>
 </body></html>

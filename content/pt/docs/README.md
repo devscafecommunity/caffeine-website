@@ -72,7 +72,7 @@ o editor comunica através de <code>libcaffeine-capi</code>.</p>
     </tr>
     <tr>
       <td><strong>Scripting</strong></td>
-      <td><a href="scripting/scripting.md">Visão geral</a></td>
+      <td><a href="scripting/README.md">Visão geral</a></td>
       <td><a href="scripting/runtime-apis.md">APIs de runtime</a>, <a href="api/scripting-components.md">Acesso genérico a componentes</a>, <a href="scripting/native-modules.md">Módulos nativos</a></td>
     </tr>
     <tr>
