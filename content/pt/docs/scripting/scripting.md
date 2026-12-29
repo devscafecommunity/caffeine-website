@@ -89,7 +89,7 @@ Dryad é um script visual de nós (`.dyd`) interpretado por `DryadHost`. O separ
 os mesmos hooks de ciclo de vida. O catálogo de nós e o emitter vivem em
 `src/caffeine/script/nodes/`.
 
-Veja o [plano dos scripts Dryad](../plans/2026-10-19-dryad-node-scripts.md) para o
+Veja o [plano dos scripts Dryad](../plans/archive/2026-10-19-dryad-node-scripts.md) para o
 modelo do grafo e as notas do editor.
 
 ## Caminhos e hot reload
@@ -128,4 +128,4 @@ por acesso mais amplo; scripts de gameplay não devem depender disso.
 - [Acesso genérico a componentes](../api/scripting-components.md)
 - [Módulos nativos](native-modules.md)
 - [ECS core](../ecs/core.md)
-- [Plano dos scripts Dryad](../plans/2026-10-19-dryad-node-scripts.md)
+- [Plano dos scripts Dryad](../plans/archive/2026-10-19-dryad-node-scripts.md)

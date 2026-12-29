@@ -57,7 +57,7 @@ representation. Shaders are GLSL sources compiled to SPIR-V by <code>Render::Sha
 handedness in <code>.w</code>). The editor binds normal maps through
 <code>MeshFilterComponent::customNormalPath</code> in the forward PBR pass
 <a href="/en/docs/rendering/materials-phong/"><code>materials-phong.md</code></a>.</p>
-<p><strong>Smooth shading:</strong> meshes importadas sem normais recebem <code>computeSmoothNormals()</code> em <code>MeshLoader.cpp</code> . Primitivas GPU procedurais ( <code>GpuProceduralMeshes.cpp</code> ) use analytical normals** — not call <code>computeSmoothNormals()</code> in them (avoids seams in sphere/torus/capsule). See <a href="/en/docs/plans/2026-09-22-viewport-rendering-quality-session/"><code>plans/2026-09-22-viewport-rendering-quality-session.md</code></a>.</p>
+<p><strong>Smooth shading:</strong> meshes importadas sem normais recebem <code>computeSmoothNormals()</code> em <code>MeshLoader.cpp</code> . Primitivas GPU procedurais ( <code>GpuProceduralMeshes.cpp</code> ) use analytical normals** — not call <code>computeSmoothNormals()</code> in them (avoids seams in sphere/torus/capsule). See <a href="/en/docs/plans/archive/2026-09-22-viewport-rendering-quality-session/"><code>plans/archive/2026-09-22-viewport-rendering-quality-session.md</code></a>.</p>
 <p><strong>Alpha modes:</strong> glTF <code>alphaMode</code> (<code>OPAQUE</code>, <code>MASK</code>, <code>BLEND</code>) and <code>alphaCutoff</code> are imported into <code>MeshSurfaceMaterial</code>; the renderer applies them per submesh so one mesh can mix opaque and cutout materials.</p>
 <hr>
 <h2 id="api-implementada">API Implementada<a class="anchor" href="#api-implementada" aria-label="Link to this section">#</a></h2>
@@ -273,7 +273,7 @@ meshSystem.<span class="hljs-built_in">onUpdate</span>(world, <span class="hljs-
 <li><a href="/en/docs/architecture_specs/"><code>architecture_specs.md</code></a> — §15 Math Library</li>
 <li><a href="/en/docs/rendering/rhi/"><code>rendering/rhi.md</code></a> — Buffer/Shader creation</li>
 <li><a href="/en/docs/rendering/texture-quality-lod/"><code>rendering/texture-quality-lod.md</code></a> — LOD of textures in rendering GPU</li>
-<li><a href="/en/docs/plans/2026-09-22-viewport-rendering-quality-session/"><code>plans/2026-09-22-viewport-rendering-quality-session.md</code></a> — shading seams in primitive</li>
+<li><a href="/en/docs/plans/archive/2026-09-22-viewport-rendering-quality-session/"><code>plans/archive/2026-09-22-viewport-rendering-quality-session.md</code></a> — shading seams in primitive</li>
 </ul>
 
     </article>

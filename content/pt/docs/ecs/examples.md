@@ -612,7 +612,7 @@ Ammo: 31, Score: 1000
 
 ## Next Steps
 
-- Revê [ECS core](./core.md) para o resumo curto da API.
-- Lê a [referência do ECS](./README.md) para a API completa.
-- Vê [Scene manager](./scene.md) para hierarquia e serialização.
+- Revê [ECS core](core.md) para o resumo curto da API.
+- Lê a [referência do ECS](README.md) para a API completa.
+- Vê [Scene manager](scene.md) para hierarquia e serialização.
 - Faz profiling do teu game loop para encontrar oportunidades reais de otimização.

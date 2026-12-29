@@ -60,7 +60,7 @@ Verificado contra o `main` do motor (C ABI versão 27).
 
 | Peça | Onde | Estado |
 |---|---|---|
-| Ficheiros de receita, um por gerador | `Oak.generator.nature`, `Lake.generator.water`, ... (`uikit/recipe.rs`, [`generator-recipes.md`](generator-recipes.md)) | feito; `generator_version` em todos |
+| Ficheiros de receita, um por gerador | `Oak.generator.nature`, `Lake.generator.water`, ... (`uikit/recipe.rs`, [`generator-recipes.md`](generators/generator-recipes.md)) | feito; `generator_version` em todos |
 | Resolvedor de receitas e variantes | `uikit/recipe_ref.rs`: `nature_variants`, `bake_nature_variant(recipe, seed, quality, cache)` | feito, cache indexada por grafo + versão + seed + qualidade |
 | Hash inteiro | `core/Hash.hpp`: SplitMix64 `deriveSeed(parent, salt, x, z)`, `toUnit`; gémeo em Rust em `recipe_ref.rs`; testes golden | feito |
 | Máscaras do terreno | C ABI v15: `height`, `slope`, `curvature` (motor), `flow`, `wetness`, `wear`, `deposit` (grafo) | feito |
@@ -404,6 +404,6 @@ Cada passo é útil sozinho e testável em headless. `[x]` significa que já é 
 ## 10. Relacionado
 
 - [`photoreal-world-roadmap.md`](photoreal-world-roadmap.md): as fases de motor, renderização, streaming e qualidade sobre as quais isto assenta.
-- [`generator-recipes.md`](generator-recipes.md): ficheiros de receita, referências, variantes, o hash.
-- [`terrain-generator-guide.md`](terrain-generator-guide.md): máscaras, tabela de biomas, scatter.
-- [`nature-generator-guide.md`](nature-generator-guide.md), [`water-generator-guide.md`](water-generator-guide.md), [`material-pipeline.md`](material-pipeline.md).
+- [`generator-recipes.md`](generators/generator-recipes.md): ficheiros de receita, referências, variantes, o hash.
+- [`terrain-generator-guide.md`](generators/terrain-generator-guide.md): máscaras, tabela de biomas, scatter.
+- [`nature-generator-guide.md`](generators/nature-generator-guide.md), [`water-generator-guide.md`](generators/water-generator-guide.md), [`material-pipeline.md`](generators/material-pipeline.md).

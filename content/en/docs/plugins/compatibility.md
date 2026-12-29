@@ -74,6 +74,6 @@ not bundle its own copy of ImGui or the engine. Build against the same headers.
 
 ## Related
 
-- [Installing plugins](../plugins/installing-plugins.md)
+- [Installing plugins](installing-plugins.md)
 - [Plugin Manager](../editor/plugin-manager.md)
-- [Writing a plugin](../plugins/writing-a-plugin.md)
+- [Writing a plugin](writing-a-plugin.md)

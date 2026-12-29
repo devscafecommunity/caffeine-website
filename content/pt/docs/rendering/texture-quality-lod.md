@@ -191,6 +191,6 @@ flowchart TD
 ## Ver também
 
 - [Scene Viewport](../editor/scene-viewport.md) — visualizadores e `GpuSceneRenderOptions`
-- [Sessão 2026-09-22](../plans/2026-09-22-viewport-rendering-quality-session.md) — changelog completo
+- [Sessão 2026-09-22](../plans/archive/2026-09-22-viewport-rendering-quality-session.md) — changelog completo
 - [Asset Manager](../assets/asset-manager.md) — carregamento de imagens
 - [Mesh LOD](mesh-lod.md) — LOD de geometria, um caminho separado

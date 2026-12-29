@@ -252,7 +252,7 @@ No frame-rate target is asserted by the suite.
 
 ## Dependencies
 
-- **Upstream:** [Animation System](../animation/animation-2d.md), [3D Math](../math/vectors.md), [Mesh Loading](../assets/mesh-loading.md)
+- **Upstream:** [Animation System](animation-2d.md), [3D Math](../math/vectors.md), [Mesh Loading](../assets/mesh-loading.md)
 - **Downstream:** Doppio timeline, viewport joint overlay, runtime characters
 
 ---
@@ -268,7 +268,7 @@ authored glTF skins import their bones and clips directly.
 
 | Topic | Description |
 |--------|-----------|
-| [Animation System](../animation/animation-2d.md) | Sprite clips and the shared `Animator` graph |
+| [Animation System](animation-2d.md) | Sprite clips and the shared `Animator` graph |
 | [Mesh Loading](../assets/mesh-loading.md) | glTF import and the mesh cache |
 | [ECS Core](../ecs/core.md) | Components and queries |
 

@@ -122,5 +122,5 @@ meshes (`gpuOwnsSceneMeshes`).
 ## References
 
 - [`materials-phong.md`](materials-phong.md) — forward pass and sampler tables
-- [`../plans/2026-09-21-rendering-roadmap.md`](../plans/2026-09-21-rendering-roadmap.md) — phase P4
-- [`../plans/2026-09-22-phong-gpu-handles-session.md`](../plans/2026-09-22-phong-gpu-handles-session.md)
+- [`../plans/archive/2026-09-21-rendering-roadmap.md`](../plans/archive/2026-09-21-rendering-roadmap.md) — phase P4
+- [`../plans/archive/2026-09-22-phong-gpu-handles-session.md`](../plans/archive/2026-09-22-phong-gpu-handles-session.md)

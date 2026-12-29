@@ -89,7 +89,7 @@ Nodes** tab edits the graph and can round-trip it; the engine compiles and runs 
 the same lifecycle hooks. The node catalogue and emitter live in
 `src/caffeine/script/nodes/`.
 
-See the [Dryad node scripts plan](../plans/2026-10-19-dryad-node-scripts.md) for the
+See the [Dryad node scripts plan](../plans/archive/2026-10-19-dryad-node-scripts.md) for the
 graph model and the Doppio editor notes.
 
 ## Paths and hot reload
@@ -127,4 +127,4 @@ scripts should not depend on it.
 - [Generic component access](../api/scripting-components.md)
 - [Native modules](native-modules.md)
 - [ECS core](../ecs/core.md)
-- [Dryad node scripts plan](../plans/2026-10-19-dryad-node-scripts.md)
+- [Dryad node scripts plan](../plans/archive/2026-10-19-dryad-node-scripts.md)

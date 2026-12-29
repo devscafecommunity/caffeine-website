@@ -19,7 +19,7 @@ Carregamento de malhas 3D nos formatos `.obj` e `.gltf`, convertendo para o form
 
 **Normal mapping:** após import, `computeMeshTangents()` preenche `Vertex3D::tangent` (vec4 com handedness em `.w`). O editor liga normal maps via `MeshFilterComponent::customNormalPath` no passe forward PBR [`materials-phong.md`](../rendering/materials-phong.md).
 
-**Smooth shading:** meshes importadas sem normais recebem `computeSmoothNormals()` em `MeshLoader.cpp`. Primitivas GPU procedurais (`GpuProceduralMeshes.cpp`) usam **normais analíticas** — não chamar `computeSmoothNormals()` nelas (evita costuras em esfera/torus/cápsula). Ver [`plans/2026-09-22-viewport-rendering-quality-session.md`](../plans/2026-09-22-viewport-rendering-quality-session.md).
+**Smooth shading:** meshes importadas sem normais recebem `computeSmoothNormals()` em `MeshLoader.cpp`. Primitivas GPU procedurais (`GpuProceduralMeshes.cpp`) usam **normais analíticas** — não chamar `computeSmoothNormals()` nelas (evita costuras em esfera/torus/cápsula). Ver [`plans/archive/2026-09-22-viewport-rendering-quality-session.md`](../plans/archive/2026-09-22-viewport-rendering-quality-session.md).
 
 **Modos alpha:** o importador lê `alphaMode` (`OPAQUE`, `MASK`, `BLEND`) e `alphaCutoff` do glTF para `MeshSurfaceMaterial`; o renderer aplica-os por submesh, permitindo misturar materiais opacos e cutout na mesma mesh.
 
@@ -229,7 +229,7 @@ meshSystem.onUpdate(world, 0.016f);
 
 ## Dependências
 
-- **Upstream:** [Asset Manager](../assets/asset-manager.md), [Formato .caf](../assets/caf-format.md), [RHI](../rendering/rhi.md)
+- **Upstream:** [Asset Manager](asset-manager.md), [Formato .caf](caf-format.md), [RHI](../rendering/rhi.md)
 - **Downstream:** [Skeletal Animation](../animation/skeletal-animation.md), [Asset Pipeline](asset-pipeline.md)
 
 ---
@@ -246,4 +246,4 @@ meshSystem.onUpdate(world, 0.016f);
 - [`docs/architecture_specs.md`](../architecture_specs.md) — §15 Math Library
 - [`rendering/rhi.md`](../rendering/rhi.md) — Buffer/Shader creation
 - [`rendering/texture-quality-lod.md`](../rendering/texture-quality-lod.md) — LOD de texturas no render GPU
-- [`plans/2026-09-22-viewport-rendering-quality-session.md`](../plans/2026-09-22-viewport-rendering-quality-session.md) — costuras de shading em primitivas
+- [`plans/archive/2026-09-22-viewport-rendering-quality-session.md`](../plans/archive/2026-09-22-viewport-rendering-quality-session.md) — costuras de shading em primitivas

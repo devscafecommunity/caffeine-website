@@ -131,5 +131,5 @@ caracteres (o buffer reserva sempre espaço para `'\0'`).
 
 ### Módulos Relacionados
 - [Core Module](../core/types.md) - Tipos fundamentais
-- [Memory Module](../memory/allocators.md) - Allocators usados pelos contentores
+- [Memory Module](allocators.md) - Allocators usados pelos contentores
 - [Math Module](../math/vectors.md) - Tipos matemáticos

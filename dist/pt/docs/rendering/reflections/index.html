@@ -108,6 +108,11 @@ das forward features.</li>
 <ul>
 <li>Fonte: um <code>SkyboxComponent</code> activo ou <code>GpuSceneRenderOptions::environmentPath</code>.</li>
 <li>Especular: sempre que o skybox está ligado (metais). Difuso: só com IBL difuso activo.</li>
+<li>Difusa vinda de baixo: uma fotografia do céu também é azul abaixo do horizonte. <strong>Ground Bounce</strong> no Skybox (0 a 1,
+desligado por defeito) troca essa parte pela luz devolvida por um chão com a cor <strong>Ground Color</strong>, iluminado pelo céu e por parte do sol.</li>
+<li>Céu debaixo das árvores: <strong>Canopy Shade</strong> no Skybox (0 a 1, desligado por defeito) escurece a luz do céu debaixo das árvores
+plantadas com Terrain Vegetation, e <strong>Canopy Color</strong> é a que ainda passa. Acompanha as árvores que se plantam ou tiram.
+Só contam folhas (materiais recortados ou translúcidos, plantas acima de 2,5 m) e só a vegetação do terreno, não árvores postas como entidades.</li>
 </ul>
 <p>Onde o passe de probe/planar não tem geometria, o shader recorre ao céu.</p>
 <h2 id="material-editor">Material Editor<a class="anchor" href="#material-editor" aria-label="Link to this section">#</a></h2>

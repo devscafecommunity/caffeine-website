@@ -124,5 +124,5 @@ Com a GPU a deter a cena, `gatherSceneLighting` com shadow maps de CPU não corr
 ## Referências
 
 - [`materials-phong.md`](materials-phong.md) — passe forward e tabelas de samplers
-- [`../plans/2026-09-21-rendering-roadmap.md`](../plans/2026-09-21-rendering-roadmap.md) — fase P4
-- [`../plans/2026-09-22-phong-gpu-handles-session.md`](../plans/2026-09-22-phong-gpu-handles-session.md)
+- [`../plans/archive/2026-09-21-rendering-roadmap.md`](../plans/archive/2026-09-21-rendering-roadmap.md) — fase P4
+- [`../plans/archive/2026-09-22-phong-gpu-handles-session.md`](../plans/archive/2026-09-22-phong-gpu-handles-session.md)

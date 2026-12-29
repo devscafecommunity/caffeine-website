@@ -23,7 +23,7 @@ machine: clips, parameters, transitions with crossfades, layers and frame events
 - It fires `frameEvents` callbacks for the current frame.
 
 Entities with an `Animator` but no `Sprite` are treated as skeletal characters; the
-skeletal path is documented in [`animation/skeletal-animation.md`](../animation/skeletal-animation.md).
+skeletal path is documented in [`animation/skeletal-animation.md`](skeletal-animation.md).
 
 ---
 
@@ -306,7 +306,7 @@ The suite does not assert a fixed frame budget; profile your own animation count
 ## Dependencies
 
 - **Upstream:** [ECS Core](../ecs/core.md), [Asset Manager](../assets/asset-manager.md)
-- **Downstream:** [Skeletal Animation](../animation/skeletal-animation.md), sprite rendering
+- **Downstream:** [Skeletal Animation](skeletal-animation.md), sprite rendering
 
 ---
 
@@ -316,7 +316,7 @@ The suite does not assert a fixed frame budget; profile your own animation count
 |--------|-----------|
 | [ECS Core](../ecs/core.md) | `World`, `Entity` and queries used by the system |
 | [Rendering & Pipeline](../rendering/rhi.md) | How animated sprites reach the renderer |
-| [Skeletal Animation](../animation/skeletal-animation.md) | 3D bones, imported clips and skinning |
+| [Skeletal Animation](skeletal-animation.md) | 3D bones, imported clips and skinning |
 
 ## References
 

@@ -165,5 +165,5 @@ struct Scale3D    { Vec3 scale = Vec3(1.0f, 1.0f, 1.0f); };
 ## Referências
 
 - [`docs/architecture_specs.md`](../architecture_specs.md) — §15 Math Library
-- [`docs/math/vectors.md`](../math/vectors.md) — Documentação de Vec/Mat existentes
+- [`docs/math/vectors.md`](vectors.md) — Documentação de Vec/Mat existentes
 - [Índice de Tópicos Transversais]()

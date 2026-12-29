@@ -72,7 +72,7 @@ doppio/
   a maximise/restore button; open menus only close on a click outside, Escape
   or choosing an item (hover updates from widgets behind never dismiss them);
 - the **Performance** tab (`uikit/panels/performance.rs`, `windows/main/performance.rs`, View → Performance): where the render options live.
-- the **Terrain Brush** tab (`uikit/panels/terrain_brush.rs`, `windows/main/terraineditor.rs`, View → Terrain Brush): the brush library, the working brush and the sculpting tool; one stroke is one undo step that carries the engine's stroke record (`history.rs`), see [`terrain-editing-phase-1.md`](terrain-editing-phase-1.md).
+- the **Terrain Brush** tab (`uikit/panels/terrain_brush.rs`, `windows/main/terraineditor.rs`, View → Terrain Brush): the brush library, the working brush and the sculpting tool; one stroke is one undo step that carries the engine's stroke record (`history.rs`), see [`terrain-editing-phase-1.md`](terrain-editing/terrain-editing-phase-1.md).
   The scene's `Forward Render Features` component (instancing, occlusion culling, reflection probes and screen-space reflections, volumetric
   light, diffuse sky light and their numbers; **Add render features** puts it on a new entity) and the editor viewport's own render scale,
   anti-aliasing, light shadows and ground grid. Scene edits are undo steps; viewport options are the editor's and are not. The editor starts the
@@ -146,7 +146,7 @@ cd doppio
 cargo run -p doppio-ui -- ../assets/benchmarks/dense_outdoor.caf
 ```
 
-Materials, procedural library and real depth: [`materials-guide.md`](materials-guide.md). The current widget catalogue and screenshots are published as the [UI reference](https://github.com/devscafecommunity/caffeine/blob/main/caffeine-website/content/en/docs/editor/ui-reference.md).
+Materials, procedural library and real depth: [`materials-guide.md`](generators/materials-guide.md). The current widget catalogue and screenshots are published as the [UI reference](https://github.com/devscafecommunity/caffeine/blob/main/caffeine-website/content/en/docs/editor/ui-reference.md).
 
 Drive and inspect the UI without a window (any agent, CI or human; plain JSON
 over stdin/stdout, see [`headless-testing.md`](headless-testing.md)):
@@ -488,7 +488,7 @@ precedent.
   (palette → canvas → properties, typed ports, output node, live baked maps)
   without sharing its code, node definitions or assets.
 - The remaining material/texture/generator work is tracked in
-  [`material-pipeline.md`](material-pipeline.md): scene/geometry bakes,
+  [`material-pipeline.md`](generators/material-pipeline.md): scene/geometry bakes,
   MaterialCraft SBS import and TextureCraft-style texture sets/painting.
 
 ### Texture sets (TextureCraft-style foundation)
@@ -953,7 +953,7 @@ A test checks that every documented entry has a page in the website tree.
 Generators save `generator.*` recipe files next to what they bake and reopen them on double-click.
 Other generators reference recipes through `uikit/recipe_ref.rs` (slots, seeded cached variants, shared SplitMix64
 hashing with the engine's `core/Hash.hpp`); caf-pack skips recipes as editor-only sources.
-See [`generator-recipes.md`](generator-recipes.md). The generator headers have a **Reseed** button
+See [`generator-recipes.md`](generators/generator-recipes.md). The generator headers have a **Reseed** button
 (`generator.toolbar.reseed`, `texturegen.toolbar.reseed`): new seeds for every seeded node, one undo step.
 
 ## Script editor assistance

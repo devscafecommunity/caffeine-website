@@ -49,7 +49,7 @@
   "titles": {
     "getting-started": { "en": "Getting started", "pt": "Primeiros passos" },
     "editor": { "en": "Editor panels", "pt": "Painéis do editor" },
-    "doppio": { "en": "Generators & World Composer", "pt": "Geradores & World Composer" },
+    "doppio": { "en": "Doppio guides", "pt": "Guias do Doppio" },
     "assets": { "en": "Asset system", "pt": "Sistema de assets" },
     "plugins": { "en": "Plugins", "pt": "Plugins" },
     "scripting": { "en": "Scripting", "pt": "Scripting" },
@@ -74,6 +74,8 @@
     "plans": { "en": "Plans", "pt": "Planos" },
     "plans/milestones": { "en": "Milestones", "pt": "Marcos" },
     "plans/archive": { "en": "Archive", "pt": "Arquivo" },
+    "doppio/generators": { "en": "Generator guides", "pt": "Guias dos geradores" },
+    "doppio/terrain-editing": { "en": "Terrain editing", "pt": "Edição de terreno" },
     "analysis": { "en": "Analysis", "pt": "Análise" }
   },
   "githubDocsPath": "content"

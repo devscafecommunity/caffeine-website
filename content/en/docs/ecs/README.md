@@ -759,7 +759,7 @@ of a large batch.
 
 ## Next Steps
 
-- Read [ECS examples](./examples.md) for complete programs.
-- See [ECS core](./core.md) for the short API summary.
-- See [Scene manager](./scene.md) for the hierarchy and scene serializer built on top.
+- Read [ECS examples](examples.md) for complete programs.
+- See [ECS core](core.md) for the short API summary.
+- See [Scene manager](scene.md) for the hierarchy and scene serializer built on top.
 - Check `tests/test_phase2_3.cpp` for the correctness suite.

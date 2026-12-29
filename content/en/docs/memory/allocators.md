@@ -139,7 +139,7 @@ stack.freeToMarker(marker);
 ## See Also
 
 ### Related Documentation
-- [memory/memory-model.md](../memory/memory-model.md) - Detailed allocator specifications
+- [memory/memory-model.md](memory-model.md) - Detailed allocator specifications
 - [HISTORY.md](../HISTORY.md) - Phase 1 requirements and development rules
 - [architecture_specs.md](../architecture_specs.md) - Technical specifications
 - [API Reference](../api/README.md) - Complete API documentation
@@ -147,5 +147,5 @@ stack.freeToMarker(marker);
 
 ### Related Modules
 - [Core Module](../core/types.md) - Foundation types (used by Memory)
-- [Containers Module](../memory/containers.md) - Vector uses allocators
+- [Containers Module](containers.md) - Vector uses allocators
 - [Math Module](../math/vectors.md) - Mathematical types

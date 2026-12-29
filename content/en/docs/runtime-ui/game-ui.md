@@ -24,7 +24,7 @@ plus a widget-specific component (`UIButton`, `UILabel`, …). Every frame `UISy
 3. Hit-tests the mouse, fires hover/click callbacks and updates button state.
 
 This is the runtime game UI. The Doppio editor uses Rust/Iced components, not this
-system; the legacy ImGui host is documented in [ImGui host](../runtime-ui/editor-ui.md).
+system; the legacy ImGui host is documented in [ImGui host](editor-ui.md).
 
 ---
 
@@ -219,7 +219,7 @@ uiSys.onUpdate(world, dt);
 
 | Topic | Description |
 |--------|-----------|
-| [ImGui host](../runtime-ui/editor-ui.md) | The legacy immediate-mode host used by the runtime and old plugins |
+| [ImGui host](editor-ui.md) | The legacy immediate-mode host used by the runtime and old plugins |
 | [Workspace and theme](../editor/workspace-and-theme.md) | The Rust/Iced editor UI |
 | [ECS Core](../ecs/core.md) | Components and queries |
 

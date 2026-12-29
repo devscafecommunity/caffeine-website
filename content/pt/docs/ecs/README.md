@@ -759,7 +759,7 @@ sequencial de um lote grande.
 
 ## Next Steps
 
-- Lê [ECS examples](./examples.md) para programas completos.
-- Vê [ECS core](./core.md) para o resumo curto da API.
-- Vê [Scene manager](./scene.md) para a hierarquia e o serializador de cenas.
+- Lê [ECS examples](examples.md) para programas completos.
+- Vê [ECS core](core.md) para o resumo curto da API.
+- Vê [Scene manager](scene.md) para a hierarquia e o serializador de cenas.
 - Consulta `tests/test_phase2_3.cpp` para a suite de correção.

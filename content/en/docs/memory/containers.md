@@ -127,5 +127,5 @@ Provides `cStr()` / `data()` / `length()` / `size()` / `capacity()` (returns `N`
 
 ### Related Modules
 - [Core Module](../core/types.md) - Foundation types
-- [Memory Module](../memory/allocators.md) - Allocators used by containers
+- [Memory Module](allocators.md) - Allocators used by containers
 - [Math Module](../math/vectors.md) - Vector math types

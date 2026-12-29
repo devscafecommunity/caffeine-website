@@ -231,7 +231,7 @@ implicit conversion from `Camera3D` to `GpuSceneCamera`.
 ## Dependencies
 
 - **Upstream:** [Phase 1 — Matt4, Vec2](../math/vectors.md), [Phase 4 — ECS Entity](../ecs/core.md)
-- **Downstream:** [Batch Renderer](batch-renderer.md), [Phase 5 — Camera3D](../rendering/camera-3d.md)
+- **Downstream:** [Batch Renderer](batch-renderer.md), [Phase 5 — Camera3D](camera-3d.md)
 
 ---
 
