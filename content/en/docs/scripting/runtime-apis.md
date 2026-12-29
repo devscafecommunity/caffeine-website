@@ -2,7 +2,7 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Last updated: <time datetime="2026-11-18">2026-11-18</time></span>
+  <span>Last updated: <time datetime="2026-12-29">2026-12-29</time></span>
 </div>
 
 <p class="doc-lede">The caffeine Lua table: lifecycle, time, picking, 2D drawing, UI, assets, events, map, native, post-process and materials.</p>
@@ -10,7 +10,7 @@
 > **VM:** `Script::ScriptEngine` (sol2) 
 > **Systems:** `ScriptSystem` (play mode)
 
-Bindings are registered in `ScriptEngine::init()` . Doppio does not duplicate these APIs — editor plugins and game scripts share the same global `caffeine` table.
+Bindings are registered in `ScriptEngine::init()`. Doppio does not duplicate these APIs: editor plugins and game scripts share the same global `caffeine` table. For the complete list, with signatures and examples, see the [API reference](api/index.md).
 
 ---
 
@@ -21,11 +21,11 @@ Bindings are registered in `ScriptEngine::init()` . Doppio does not duplicate th
 | `onCreate(entityId)` | First frame after load |
 | `onUpdate(entityId, dt)` | Each play-mode frame (scaled; see `caffeine.time` ) |
 | `onFixedUpdate(entityId, dt)` | Fixed simulation step (default 60 Hz) |
-| `onDestroy(entityId)` | Entity destroyed |
+| `onDestroy(entityId)` | Not called yet (see the known issues in [api-roadmap.md](api-roadmap.md)) |
 | `onCollision(entityId, otherId)` | 2D physics collision |
 
 `loadScript(path)` resolves paths from the project search root ( `setSearchRoot` ). 
-`require("mod.name")` loads `scripts/mod/name.lua` .
+`require("mod.name")` runs `scripts/mod/name.lua` in its own environment and returns `nil`; to share functions, the module has to put them in a shared table such as `caffeine`.
 
 ---
 

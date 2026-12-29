@@ -835,7 +835,7 @@ M4 ─────────────────────────�
 - [`docs/editor/scene-editor.md`](../../editor/scene-editor.md) — Documentação atual do Scene Editor
 - [`docs/runtime-ui/editor-ui.md`](../../runtime-ui/editor-ui.md) — Embedded UI / ImGuiIntegration
 - [`docs/runtime-ui/game-ui.md`](../../runtime-ui/game-ui.md) — UI System (game HUD)
-- [`docs/scripting/scripting.md`](../../scripting/scripting.md) — Scripting (Lua)
+- [`docs/scripting/scripting.md`](../../scripting/README.md) — Scripting (Lua)
 - [`docs/assets/asset-pipeline.md`](../../assets/asset-pipeline.md) — Asset Pipeline CLI
 - [`docs/ecs/core.md`](../../ecs/core.md) — ECS Core
 - [`docs/ecs/scene.md`](../../ecs/scene.md) — Scene Manager / Serializer

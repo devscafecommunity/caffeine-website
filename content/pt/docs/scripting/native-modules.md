@@ -1,15 +1,15 @@
-# Runtime native modules
+# Módulos nativos de runtime
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Last updated: <time datetime="2026-11-18">2026-11-18</time></span>
+  <span>Última atualização: <time datetime="2026-12-29">2026-12-29</time></span>
 </div>
 
 <p class="doc-lede">Carregue módulos nativos pela C ABI estável e exponha-os a Lua e Dryad.</p>
 
-Caffeine can load **game simulation** libraries at play time. This is separate from **Doppio editor plugins** (`PluginAPI.hpp`).
+A Caffeine pode carregar bibliotecas de **simulação de jogo** durante o play. Isto é separado dos **plugins do editor Doppio** (`PluginAPI.hpp`).
 
-## Layout
+## Estrutura
 
 ```
 your-project/
@@ -18,19 +18,19 @@ your-project/
     my_sim.dll     # Windows
 ```
 
-Set the project search root via `ScriptEngine::setSearchRoot` (build output / project root).
+Defina a raiz de pesquisa do projeto com `ScriptEngine::setSearchRoot` (saída do build ou raiz do projeto).
 
-## ABI (version 1)
+## ABI (versão 1)
 
-Header: `include/caffeine/runtime/NativeModuleAPI.h`
+Cabeçalho: `include/caffeine/runtime/NativeModuleAPI.h`
 
-Required export:
+Export obrigatório:
 
 ```c
 CAFFEINE_NATIVE_EXPORT const CaffeineNativeModuleInfo* caffeine_native_module_info(void);
 ```
 
-Optional exports:
+Exports opcionais:
 
 ```c
 CAFFEINE_NATIVE_EXPORT void caffeine_native_on_load(void* host_opaque);
@@ -39,8 +39,8 @@ CAFFEINE_NATIVE_EXPORT int caffeine_native_call(const char* function, const char
                                                 char* out_buf, uint32_t out_capacity);
 ```
 
-- `caffeine_native_call` returns `0` on success; non-zero on error (message in `out_buf` when possible).
-- Arguments and results are UTF-8 JSON strings for portability.
+- `caffeine_native_call` devolve `0` em caso de sucesso e outro valor em caso de erro (com a mensagem em `out_buf`, quando possível).
+- Os argumentos e os resultados são strings JSON em UTF-8, para portabilidade.
 
 ## Lua
 
@@ -49,10 +49,10 @@ caffeine.native.load("my_sim")
 local result = caffeine.native.call("my_sim", "step", '{"dt":0.016}')
 ```
 
-## Threading
+## Threads
 
-Unless documented otherwise, native code runs on the **main thread** with the Lua VM and ECS. Do not call Lua from worker threads without synchronization.
+Salvo indicação em contrário, o código nativo corre na **thread principal**, com a VM Lua e o ECS. Não chame Lua a partir de threads de trabalho sem sincronização.
 
 ## CI
 
-Ship modules for each target platform; the engine does not cross-compile native code.
+Publique os módulos para cada plataforma alvo; o motor não faz compilação cruzada de código nativo.

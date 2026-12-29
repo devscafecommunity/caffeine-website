@@ -2,7 +2,7 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Last updated: <time datetime="2026-11-18">2026-11-18</time></span>
+  <span>Last updated: <time datetime="2026-12-29">2026-12-29</time></span>
 </div>
 
 <p class="doc-lede">Load native modules through the stable C ABI and expose them to Lua and Dryad.</p>

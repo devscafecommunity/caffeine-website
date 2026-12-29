@@ -278,7 +278,7 @@ flowchart LR
 
 **Nota:** Lua permanece suportado; C#/Python seria **camada adicional**, não substituição imediata.
 
-**Docs:** [`scripting/scripting.md`](../../scripting/scripting.md)
+**Docs:** [`scripting/scripting.md`](../../scripting/README.md)
 
 ---
 
