@@ -26,6 +26,7 @@ fazem rochas, árvores, água, terreno, texturas e materiais. O repositório do 
 |---|---|
 | [`generator-recipes.md`](generator-recipes.md) | Receitas `generator.*`, prefabs e como uma coisa gerada continua editável |
 | [`nature-generator-guide.md`](nature-generator-guide.md) | Rochas, árvores e plantas a partir de um grafo de nós, o nó Edit Library Material |
+| [`terrain-vegetation-guide.md`](terrain-vegetation-guide.md) | Pintar árvores, plantas e rochas num terreno: a paleta, o pincel, traços mistos, C ABI 39 |
 | [`terrain-generator-guide.md`](terrain-generator-guide.md) | Terrenos a partir de fontes de campo, modificadores, máscaras e erosão |
 | [`water-generator-guide.md`](water-generator-guide.md) | Superfícies de água a partir de fontes de ondas e modificadores |
 | [`texture-generator-guide.md`](texture-generator-guide.md) | Texturas, VFX e flipbooks a partir de um grafo de nós |

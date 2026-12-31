@@ -26,6 +26,7 @@ make rocks, trees, water, terrain, textures and materials. The engine repository
 |---|---|
 | [`generator-recipes.md`](generator-recipes.md) | `generator.*` recipes, prefabs and how a generated thing stays editable |
 | [`nature-generator-guide.md`](nature-generator-guide.md) | Rocks, trees and plants from a node graph, the Edit Library Material node |
+| [`terrain-vegetation-guide.md`](terrain-vegetation-guide.md) | Painting trees, plants and rocks on a terrain: the palette, the brush, mixed strokes, C ABI 39 |
 | [`terrain-generator-guide.md`](terrain-generator-guide.md) | Terrains from field sources, modifiers, masks and erosion |
 | [`water-generator-guide.md`](water-generator-guide.md) | Water surfaces from wave sources and modifiers |
 | [`texture-generator-guide.md`](texture-generator-guide.md) | Textures, VFX and flipbooks from a node graph |

@@ -348,6 +348,10 @@ when there is none:
 
 ## 5. Placing models in the scene
 
+A model reaches a scene in two ways. **Paint on terrain** adds it to the terrain's palette as a species and turns the vegetation
+brush on: you paint where it lives and the engine arranges the plants (see [Painting vegetation](terrain-vegetation-guide.md)).
+That is the way for anything that covers ground. **Place in scene** puts one model at the camera's focus, for a single tree or rock.
+
 **Export** writes `Models/Nature/<name>_<part>.obj` (one per part) and the editable recipe
 `Models/Nature/<name>.generator.nature` into the project's assets folder (see *Asset folders* below). **Place in scene** does that and builds the model as a **group entity** with one
 child per part:

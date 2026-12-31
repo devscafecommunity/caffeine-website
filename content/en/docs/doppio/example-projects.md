@@ -19,7 +19,7 @@ A finished example can be opened again from the tab. <em>Build a fresh copy</em>
 
 ## 2. Forest
 
-The forest benchmark as a project: 256 m of hills, a footpath, a clearing, thirteen species, a sun, a sky and four cameras.
+The forest benchmark as a project: 512 m of hills, a footpath, a clearing, fourteen species painted on the ground, a sun, a sky and five cameras.
 
 | Step | Tool |
 |---|---|
@@ -27,11 +27,13 @@ The forest benchmark as a project: 256 m of hills, a footpath, a clearing, thirt
 | Litter, footpath, grass and rock materials | Material Generator, then <em>Use selected material or picture</em> in Terrain Paint |
 | Clearing mask and ground rules | Terrain Paint |
 | Footpath | Terrain Path |
-| Eleven species | Nature Generator and Terrain Vegetation |
+| Fourteen species, each modelled and then painted: the wood in one set of strokes, grass and stones in another | Nature Generator, then **Paint area** in [Terrain Vegetation](terrain-vegetation-guide.md) |
 | Sun, sky and cameras | Create Entity, Inspector, <em>Align Selection with View</em> |
 | Shadows, and the look of the picture | Performance, Color Grading |
 
 To look through a camera, select it and choose <em>Scene > View from Selection</em>.
+
+The wood stops short of the east side, which was left open: <em>Camera · Edge</em> looks along the line where the brush stopped.
 
 ## 3. Light Room
 

@@ -348,6 +348,10 @@ quando não existe nenhuma:
 
 ## 5. Colocar modelos na cena
 
+Um modelo chega a uma cena de duas maneiras. **Paint on terrain** junta-o à paleta do terreno como espécie e liga o pincel de
+vegetação: pinta onde ele vive e o motor arruma as plantas (veja [Pintar vegetação](terrain-vegetation-guide.md)).
+É a maneira para tudo o que cobre chão. **Place in scene** põe um modelo no foco da câmara, para uma árvore ou rocha isolada.
+
 **Export** escreve `Models/Nature/<name>_<part>.obj` (um por parte) e a receita editável
 `Models/Nature/<name>.generator.nature` na pasta de assets do projeto (veja *Pastas de assets* abaixo). **Place in scene** faz isso e constrói o modelo como uma **entidade de grupo** com um
 filho por parte:

@@ -19,7 +19,7 @@ Um exemplo terminado pode ser reaberto no separador. <em>Build a fresh copy</em>
 
 ## 2. Forest
 
-O benchmark da floresta como projeto: 256 m de colinas, um trilho, uma clareira, treze espécies, um sol, um céu e quatro câmaras.
+O benchmark da floresta como projeto: 512 m de colinas, um trilho, uma clareira, catorze espécies pintadas no chão, um sol, um céu e cinco câmaras.
 
 | Passo | Ferramenta |
 |---|---|
@@ -27,11 +27,13 @@ O benchmark da floresta como projeto: 256 m de colinas, um trilho, uma clareira,
 | Materiais da folhada, do trilho, da relva e da rocha | Material Generator e depois <em>Use selected material or picture</em> no Terrain Paint |
 | Máscara da clareira e regras do chão | Terrain Paint |
 | Trilho | Terrain Path |
-| Onze espécies | Nature Generator e Terrain Vegetation |
+| Catorze espécies, cada uma modelada e depois pintada: o bosque num conjunto de traços, a erva e as pedras noutro | Nature Generator e depois **Paint area** no [Terrain Vegetation](terrain-vegetation-guide.md) |
 | Sol, céu e câmaras | Create Entity, Inspector, <em>Align Selection with View</em> |
 | Sombras, e o aspeto da imagem | Performance, Color Grading |
 
 Para ver por uma câmara, seleciona-a e escolhe <em>Scene > View from Selection</em>.
+
+O bosque não chega ao lado leste, que ficou aberto: a <em>Camera · Edge</em> olha ao longo da linha onde o pincel parou.
 
 ## 3. Light Room
 
