@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="pt" href="https://caffeine.devscafe.org/pt/">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <script>try{var t=localStorage.getItem('caffeine-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=c88ed8e9">
+<link rel="stylesheet" href="/assets/style.css?v=8ec8def2">
 </head>
 <body data-page="doc">
 <a class="skip" href="#content">Skip to content</a>
@@ -108,6 +108,11 @@ of the forward features.</li>
 <ul>
 <li>Source: an active <code>SkyboxComponent</code> or <code>GpuSceneRenderOptions::environmentPath</code>.</li>
 <li>Specular: whenever the skybox is on (metals). Diffuse: only with diffuse IBL enabled.</li>
+<li>Diffuse from below: a sky picture is blue under the horizon too. <strong>Ground Bounce</strong> on the Skybox (0 to 1, off by default)
+replaces that part by light sent up by a ground of <strong>Ground Color</strong>, lit by the sky and part of the sun.</li>
+<li>Sky under trees: <strong>Canopy Shade</strong> on the Skybox (0 to 1, off by default) dims the sky's light below the trees planted with
+Terrain Vegetation, and <strong>Canopy Color</strong> is what still gets through. It follows the trees as they are planted or removed.
+Only leaves count (cut-out or translucent materials, plants over 2.5 m), and only the terrain's vegetation, not trees placed as entities.</li>
 </ul>
 <p>Where a probe/planar pass has no geometry, the shader falls back to the sky.</p>
 <h2 id="material-editor">Material Editor<a class="anchor" href="#material-editor" aria-label="Link to this section">#</a></h2>
@@ -138,6 +143,6 @@ of the forward features.</li>
     <p class="search-tip">Type to search titles, headings and text.</p>
   </div>
 </div>
-<script>window.CAFFEINE={lang:"en",search:"/en/search.json?v=c88ed8e9"};</script>
-<script src="/assets/app.js?v=c88ed8e9" defer></script>
+<script>window.CAFFEINE={lang:"en",search:"/en/search.json?v=8ec8def2"};</script>
+<script src="/assets/app.js?v=8ec8def2" defer></script>
 </body></html>

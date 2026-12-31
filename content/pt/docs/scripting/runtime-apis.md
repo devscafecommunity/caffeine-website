@@ -1,35 +1,35 @@
-# Lua runtime APIs (core)
+# APIs de runtime Lua (núcleo)
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Last updated: <time datetime="2026-11-18">2026-11-18</time></span>
+  <span>Última atualização: <time datetime="2026-12-29">2026-12-29</time></span>
 </div>
 
 <p class="doc-lede">A tabela Lua caffeine: ciclo de vida, tempo, picking, desenho 2D, UI, assets, eventos, map, native, post-process e materiais.</p>
 
 > **VM:** `Script::ScriptEngine` (sol2)  
-> **Systems:** `ScriptSystem` (play mode)
+> **Sistemas:** `ScriptSystem` (play mode)
 
-Bindings are registered in `ScriptEngine::init()`. Doppio does not duplicate these APIs — editor plugins and game scripts share the same global `caffeine` table.
+Os bindings são registados em `ScriptEngine::init()`. O Doppio não duplica estas APIs: os plugins do editor e os scripts de jogo partilham a mesma tabela global `caffeine`. Para a lista completa, com assinaturas e exemplos, veja a [Referência da API](api/index.md).
 
 ---
 
-## Lifecycle (`ScriptComponent`)
+## Ciclo de vida (`ScriptComponent`)
 
-| Function | When |
+| Função | Quando |
 |----------|------|
-| `onCreate(entityId)` | First frame after load |
-| `onUpdate(entityId, dt)` | Each play-mode frame (scaled; see `caffeine.time`) |
-| `onFixedUpdate(entityId, dt)` | Fixed simulation step (default 60 Hz) |
-| `onDestroy(entityId)` | Entity destroyed |
-| `onCollision(entityId, otherId)` | 2D physics collision |
+| `onCreate(entityId)` | Primeiro frame depois de carregar |
+| `onUpdate(entityId, dt)` | Cada frame de play mode (com escala; ver `caffeine.time`) |
+| `onFixedUpdate(entityId, dt)` | Passo fixo de simulação (60 Hz por omissão) |
+| `onDestroy(entityId)` | Ainda não é chamado (ver os problemas conhecidos em [api-roadmap.md](api-roadmap.md)) |
+| `onCollision(entityId, otherId)` | Colisão de física 2D |
 
-`loadScript(path)` resolves paths from the project search root (`setSearchRoot`).  
-`require("mod.name")` loads `scripts/mod/name.lua`.
+`loadScript(path)` resolve caminhos a partir da raiz de pesquisa do projeto (`setSearchRoot`).  
+`require("mod.name")` corre `scripts/mod/name.lua` num ambiente próprio e devolve `nil`; para partilhar funções, o módulo tem de as pôr numa tabela partilhada, como `caffeine`.
 
 ---
 
-## Time (`caffeine.time`)
+## Tempo (`caffeine.time`)
 
 `delta`, `unscaledDelta`, `time`, `timeScale`, `setTimeScale`, `paused`, `setPaused`, `fixedDelta`, `frame`, `seed`, `setSeed`.
 
@@ -37,52 +37,52 @@ Bindings are registered in `ScriptEngine::init()`. Doppio does not duplicate the
 
 ## Picking (`caffeine.pick`)
 
-| API | Description |
+| API | Descrição |
 |-----|-------------|
-| `world(x, y)` | Entity id at world position (2D AABB) |
-| `screen(x, y)` | Entity id from screen pixels |
-| `atMouse()` | Entity id under cursor |
-| `screenToWorld(x, y)` | `{ x, y }` table |
-| `raycast(origin, dir)` | Closest entity id along 3D ray |
-| `register(fn)` | Custom picker; `fn(wx, wy)` returns custom id or false |
-| `unregister(handle)` | Remove custom picker |
+| `world(x, y)` | Id da entidade numa posição do mundo (AABB 2D) |
+| `screen(x, y)` | Id da entidade a partir de píxeis do ecrã |
+| `atMouse()` | Id da entidade sob o cursor |
+| `screenToWorld(x, y)` | Tabela `{ x, y }` |
+| `raycast(origin, dir)` | Id da entidade mais próxima ao longo de um raio 3D |
+| `register(fn)` | Seletor personalizado; `fn(wx, wy)` devolve um id próprio ou false |
+| `unregister(handle)` | Remove um seletor personalizado |
 | `query(wx, wy)` | `{ kind = "entity"\|"custom"\|"none", ... }` |
 
-Play mode sets `PlayRenderContext` from the active 2D camera / viewport.
+O play mode define o `PlayRenderContext` a partir da câmara 2D ativa e do viewport.
 
 ---
 
-## 2D drawing (`caffeine.draw2d`)
+## Desenho 2D (`caffeine.draw2d`)
 
-Record in `onUpdate` (buffer cleared each frame). Draw order: world → overlays → UI.
+Registe as formas em `onUpdate` (o buffer é limpo em cada frame). Ordem de desenho: mundo → sobreposições → UI.
 
-`line`, `circle`, `rect`, `poly` — color `{r,g,b,a}`, space `"world"` or `"screen"`.
+`line`, `circle`, `rect`, `poly`: cor `{r,g,b,a}`, espaço `"world"` ou `"screen"`.
 
-GPU path without ImGui: `Render::Overlay2D::buildRhiMesh` / `drawRhi` (see [overlay-2d-rhi.md](../rendering/overlay-2d-rhi.md)).
+Caminho GPU sem ImGui: `Render::Overlay2D::buildRhiMesh` / `drawRhi` (ver [overlay-2d-rhi.md](../rendering/overlay-2d-rhi.md)).
 
 ---
 
-## Runtime UI (`caffeine.ui`)
+## UI de runtime (`caffeine.ui`)
 
 `setLabel`, `setProgress`, `createCanvas`, `createLabel`, `createButton`, `hitTest`.
 
 ---
 
-## Text assets (`caffeine.assets`)
+## Assets de texto (`caffeine.assets`)
 
-`loadText(path)` — reads project-relative files with cache.
-
----
-
-## Game state helpers (`caffeine.gameState`)
-
-`push(id)`, `pop()`, `top()`, `pause()`, `resume()` — optional, domain-agnostic.
+`loadText(path)`: lê ficheiros relativos ao projeto, com cache.
 
 ---
 
-## Map surfaces (`caffeine.map`)
+## Estados de jogo (`caffeine.gameState`)
 
-Generic logical map layers (`MapSurface2DComponent`), not tied to real-world geo or HTTP.
+`push(id)`, `pop()`, `top()`, `pause()`, `resume()`: opcional e independente do tipo de jogo.
+
+---
+
+## Superfícies de mapa (`caffeine.map`)
+
+Camadas lógicas genéricas de mapa (`MapSurface2DComponent`), sem ligação a geografia real nem a HTTP.
 
 ```lua
 caffeine.map.onChunkRequest(function(payload)
@@ -90,30 +90,30 @@ caffeine.map.onChunkRequest(function(payload)
 end)
 ```
 
-Enable `enableChunkRequests` on the component in the editor. The engine emits `mapChunkRequest` when the camera view intersects new chunks.
+Ligue `enableChunkRequests` no componente, no editor. O motor emite `mapChunkRequest` quando a vista da câmara cruza chunks novos.
 
 ---
 
-## Native modules (`caffeine.native`)
+## Módulos nativos (`caffeine.native`)
 
-Play-mode libraries in `native/*.so` (see [native-modules.md](native-modules.md)).
+Bibliotecas de play mode em `native/*.so` (ver [native-modules.md](native-modules.md)).
 
-`load(name)`, `call(module, function, argsJson?)` → result string or error.
-
----
-
-## Post-processing (`caffeine.postprocess`)
-
-See [post-processing.md](../rendering/post-processing.md).
+`load(name)`, `call(module, function, argsJson?)` → texto do resultado ou erro.
 
 ---
 
-## Forward render (`caffeine.forwardrender`)
+## Pós-processamento (`caffeine.postprocess`)
 
-See [forward-render-features.md](../rendering/forward-render-features.md).
+Ver [post-processing.md](../rendering/post-processing.md).
 
 ---
 
-## Materials
+## Render forward (`caffeine.forwardrender`)
 
-Runtime materials use `MaterialCache` and mesh components; `.mat` editing is in the editor. See [materials-pbr.md](../rendering/materials-pbr.md).
+Ver [forward-render-features.md](../rendering/forward-render-features.md).
+
+---
+
+## Materiais
+
+Os materiais de runtime usam o `MaterialCache` e os componentes de malha; a edição de `.mat` faz-se no editor. Ver [materials-pbr.md](../rendering/materials-pbr.md).

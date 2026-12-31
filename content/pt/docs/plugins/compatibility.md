@@ -75,6 +75,6 @@ trazer a sua própria cópia de ImGui ou da engine. Compile contra os mesmos hea
 
 ## Relacionado
 
-- [Instalar plugins](../plugins/installing-plugins.md)
+- [Instalar plugins](installing-plugins.md)
 - [Plugin Manager](../editor/plugin-manager.md)
-- [Escrever um plugin](../plugins/writing-a-plugin.md)
+- [Escrever um plugin](writing-a-plugin.md)

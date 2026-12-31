@@ -72,7 +72,7 @@ doppio/
   um botão de maximizar/restaurar; os menus abertos só fecham com um clique fora, Escape
   ou ao escolher um item (as atualizações de hover de widgets por trás nunca os fecham);
 - o separador **Performance** (`uikit/panels/performance.rs`, `windows/main/performance.rs`, View → Performance): onde vivem as opções de renderização.
-- o separador **Terrain Brush** (`uikit/panels/terrain_brush.rs`, `windows/main/terraineditor.rs`, View → Terrain Brush): a biblioteca de pincéis, o pincel de trabalho e a ferramenta de escultura; um traço é um passo de desfazer que leva o registro de traço do motor (`history.rs`), veja [`terrain-editing-phase-1.md`](terrain-editing-phase-1.md).
+- o separador **Terrain Brush** (`uikit/panels/terrain_brush.rs`, `windows/main/terraineditor.rs`, View → Terrain Brush): a biblioteca de pincéis, o pincel de trabalho e a ferramenta de escultura; um traço é um passo de desfazer que leva o registro de traço do motor (`history.rs`), veja [`terrain-editing-phase-1.md`](terrain-editing/terrain-editing-phase-1.md).
   O componente `Forward Render Features` da cena (instancing, occlusion culling, sondas de reflexão e reflexões em espaço de ecrã, luz volumétrica,
   luz difusa do céu e os seus números; **Add render features** põe-no numa nova entidade) e a escala de renderização, o anti-aliasing, as sombras das luzes e a
   grelha do viewport do editor. As edições da cena são passos de undo; as opções do viewport são do editor e não são. O editor arranca o viewport com
@@ -146,7 +146,7 @@ cd doppio
 cargo run -p doppio-ui -- ../assets/benchmarks/dense_outdoor.caf
 ```
 
-Materiais, biblioteca procedimental e profundidade real: [`materials-guide.md`](materials-guide.md). O catálogo atual de widgets e as capturas de ecrã estão publicados como [UI reference](https://github.com/devscafecommunity/caffeine/blob/main/caffeine-website/content/en/docs/editor/ui-reference.md).
+Materiais, biblioteca procedimental e profundidade real: [`materials-guide.md`](generators/materials-guide.md). O catálogo atual de widgets e as capturas de ecrã estão publicados como [UI reference](https://github.com/devscafecommunity/caffeine/blob/main/caffeine-website/content/en/docs/editor/ui-reference.md).
 
 Controle e inspecione a UI sem janela (qualquer agente, CI ou pessoa; JSON simples
 por stdin/stdout, veja [`headless-testing.md`](headless-testing.md)):
@@ -488,7 +488,7 @@ do lado do motor.
   (paleta → canvas → propriedades, portas tipadas, nó de saída, mapas gerados em direto)
   sem partilhar o seu código, as suas definições de nós nem os seus assets.
 - O trabalho restante de materiais/texturas/geradores está registado em
-  [`material-pipeline.md`](material-pipeline.md): bakes de cena/geometria,
+  [`material-pipeline.md`](generators/material-pipeline.md): bakes de cena/geometria,
   importação SBS do MaterialCraft e texture sets/pintura ao estilo TextureCraft.
 
 ### Texture sets (base ao estilo TextureCraft)
@@ -953,7 +953,7 @@ Um teste verifica que cada entrada documentada tem uma página na árvore do web
 Os geradores gravam ficheiros de receita `generator.*` junto ao que fazem bake e reabrem-nos com duplo clique.
 Outros geradores referenciam receitas através de `uikit/recipe_ref.rs` (slots, variantes com seed em cache, hashing SplitMix64
 partilhado com o `core/Hash.hpp` do motor); o caf-pack ignora as receitas por serem fontes só do editor.
-Veja [`generator-recipes.md`](generator-recipes.md). Os cabeçalhos dos geradores têm um botão **Reseed**
+Veja [`generator-recipes.md`](generators/generator-recipes.md). Os cabeçalhos dos geradores têm um botão **Reseed**
 (`generator.toolbar.reseed`, `texturegen.toolbar.reseed`): novas seeds para todos os nós com seed, num único passo de undo.
 
 ## Assistência do editor de scripts

@@ -27,7 +27,7 @@ The forest benchmark as a project: 512 m of hills, a footpath, a clearing, fourt
 | Litter, footpath, grass and rock materials | Material Generator, then <em>Use selected material or picture</em> in Terrain Paint |
 | Clearing mask and ground rules | Terrain Paint |
 | Footpath | Terrain Path |
-| Fourteen species, each modelled and then painted: the wood in one set of strokes, grass and stones in another | Nature Generator, then **Paint area** in [Terrain Vegetation](terrain-vegetation-guide.md) |
+| Fourteen species, each modelled and then painted: the wood in one set of strokes, grass and stones in another | Nature Generator, then **Paint area** in [Terrain Vegetation](terrain-editing/terrain-vegetation-guide.md) |
 | Sun, sky and cameras | Create Entity, Inspector, <em>Align Selection with View</em> |
 | Shadows, and the look of the picture | Performance, Color Grading |
 

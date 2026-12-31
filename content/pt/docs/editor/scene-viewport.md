@@ -90,5 +90,5 @@ de captura do gizmo e marcadores.
 
 - [Toolbar do viewport](viewport-toolbar.md) — toolbar de ícones e projeções.
 - [Gizmos e marcadores](../doppio/gizmos-and-markers.md)
-- [Guia de materiais](../doppio/materials-guide.md)
+- [Guia de materiais](../doppio/generators/materials-guide.md)
 - [Performance](../performance/editor-viewport-performance.md)

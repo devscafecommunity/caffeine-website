@@ -81,7 +81,7 @@ arrastado fica amarelo. Cada arrasto é um passo de undo por handle.
 * Os valores são limitados a `0.01 .. 1000`.
 
 Para o lado da textura ao escalar (um quad com o dobro do tamanho já não estica o seu material), veja
-[a secção de escala UV do guia de materiais](materials-guide.md#6-escalar-um-objeto-manter-a-densidade-da-textura).
+[a secção de escala UV do guia de materiais](generators/materials-guide.md#6-escalar-um-objeto-manter-a-densidade-da-textura).
 
 ### Edições
 

@@ -142,7 +142,7 @@ stack.freeToMarker(marker);
 ## Ver Também
 
 ### Documentação Relacionada
-- [memory/memory-model.md](../memory/memory-model.md) - Especificação detalhada dos allocators
+- [memory/memory-model.md](memory-model.md) - Especificação detalhada dos allocators
 - [HISTORY.md](../HISTORY.md) - Requisitos e regras de desenvolvimento da Fase 1
 - [architecture_specs.md](../architecture_specs.md) - Especificações técnicas
 - [API Reference](../api/README.md) - Documentação completa da API
@@ -150,5 +150,5 @@ stack.freeToMarker(marker);
 
 ### Módulos Relacionados
 - [Core Module](../core/types.md) - Tipos fundamentais (usados pela Memory)
-- [Containers Module](../memory/containers.md) - `Vector` usa allocators
+- [Containers Module](containers.md) - `Vector` usa allocators
 - [Math Module](../math/vectors.md) - Tipos matemáticos

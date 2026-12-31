@@ -44,7 +44,7 @@ o antigo ponto de entrada “master” e resume a arquitetura atual.</p>
 | Materiais | [Editor de materiais](editor/material-editor.md) |
 | Pipeline de render | [RHI](rendering/rhi.md), [Materiais PBR](rendering/materials-pbr.md) |
 | ECS e cenas | [ECS core](ecs/core.md), [Scene manager](ecs/scene.md) |
-| Scripting | [Visão geral](scripting/scripting.md) |
+| Scripting | [Visão geral](scripting/README.md) |
 | C ABI e APIs | [Referência da API](api/README.md) |
 | Testes headless | [Referência do driver](doppio/headless-testing.md) |
 | História do projeto | [História](HISTORY.md) |

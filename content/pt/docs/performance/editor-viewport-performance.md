@@ -242,4 +242,4 @@ Scopes adicionados para diagnóstico no painel **Profiler**:
 - [Scene Viewport](../editor/scene-viewport.md)
 - [Shadow Mapping](../rendering/shadow-mapping.md)
 - [Texture Quality LOD](../rendering/texture-quality-lod.md)
-- [Sessão 2026-09-22 — Viewport](../plans/2026-09-22-viewport-rendering-quality-session.md)
+- [Sessão 2026-09-22 — Viewport](../plans/archive/2026-09-22-viewport-rendering-quality-session.md)

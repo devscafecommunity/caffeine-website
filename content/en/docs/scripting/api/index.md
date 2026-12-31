@@ -2,12 +2,12 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Last updated: <time datetime="2026-11-19">2026-11-19</time></span>
+  <span>Last updated: <time datetime="2026-12-29">2026-12-29</time></span>
 </div>
 
 <p class="doc-lede">Every function the engine exposes to scripts, grouped like a standard library. Lua names are shown as caffeine.&lt;namespace&gt;.&lt;function&gt;; the Dryad native is shown when one exists.</p>
 
-232 functions across 29 namespaces.
+246 functions across 29 namespaces.
 
 ## Core
 
@@ -18,7 +18,7 @@
 | [Debug](debug.md) | 3 | Logging to the engine console. |
 | [Entity](entity.md) | 5 | Names and lookup. Entities are plain numeric ids; a name is optional and need not be unique. |
 | [Hierarchy](hierarchy.md) | 6 | Parent and child links between entities. A child's transform is composed with its parent's. |
-| [Math](math.md) | 23 | Vector tables ({x, y[, z]}), scalar helpers and angle conversion. Also defines the constants caffeine.math.pi and caffeine.math.epsilon (1e-5). |
+| [Math](math.md) | 33 | Vector tables ({x, y[, z]}), scalar helpers and angle conversion. Also defines the constants caffeine.math.pi and caffeine.math.epsilon (1e-5). |
 | [Random](random.md) | 5 | A deterministic generator: the same seed always gives the same sequence, on every platform. |
 | [Time](time.md) | 11 | The play clock: scaled and unscaled frame time, the fixed step, pause and the deterministic random seed. |
 | [World](world.md) | 27 | Create and destroy entities, move them, and read or write transforms, 2D physics, sprites and particle emitters. Dryad adds position and scale natives. |
@@ -34,7 +34,7 @@
 
 | Namespace | Functions | Description |
 |---|---|---|
-| [Physics 3D](physics3d.md) | 7 | Ray queries and forces on the Bullet 3D world. Everything is a safe no-op (false or nil) when the host runs without 3D physics. Forces and velocity only affect dynamic bodies. |
+| [Physics 3D](physics3d.md) | 8 | Ray queries and forces on the Bullet 3D world. Everything is a safe no-op (false or nil) when the host runs without 3D physics. Forces and velocity only affect dynamic bodies. |
 
 ## Game
 
@@ -60,7 +60,7 @@
 
 | Namespace | Functions | Description |
 |---|---|---|
-| [Animation](animation.md) | 7 | Clip, state-machine, skinned-mesh and sprite-sheet animation control. |
+| [Animation](animation.md) | 10 | Clip, state-machine, skinned-mesh and sprite-sheet animation control. |
 | [Effects](effects.md) | 6 | Effect components on entities: particles, volumetric light, reflective surfaces, material shades and fog. |
 | [Forward render](forwardrender.md) | 6 | Per-entity forward renderer features: instancing, image-based lighting, occlusion, reflections and volumetrics. |
 | [Particles](particles.md) | 1 | Manual particle emission on entities that have a particle emitter. |

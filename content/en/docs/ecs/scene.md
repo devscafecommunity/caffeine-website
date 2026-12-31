@@ -312,7 +312,7 @@ those in your own project if they matter.
 
 ## Dependencies
 
-- **Upstream:** [ECS Core](./core.md), [CafTypes](../assets/caf-format.md), [Mat4](../math/vectors.md)
+- **Upstream:** [ECS Core](core.md), [CafTypes](../assets/caf-format.md), [Mat4](../math/vectors.md)
 - **Downstream:** Doppio scene I/O and the C ABI (`caffeine_session_save_scene` / `load_scene`)
 
 ---
@@ -321,8 +321,8 @@ those in your own project if they matter.
 
 | Topic | Description |
 |--------|-----------|
-| [ECS Core](./core.md) | Entities, components and queries used by the scene layer |
-| [ECS examples](./examples.md) | Programs that use the world API |
+| [ECS Core](core.md) | Entities, components and queries used by the scene layer |
+| [ECS examples](examples.md) | Programs that use the world API |
 | [Headless engine API](../api/headless-engine-api.md) | Saving and loading scenes through the C ABI |
 
 ## References

@@ -612,7 +612,7 @@ Ammo: 31, Score: 1000
 
 ## Next Steps
 
-- Review [ECS core](./core.md) for the short API summary.
-- Read the [ECS reference](./README.md) for the full API.
-- See [Scene manager](./scene.md) for hierarchy and serialization.
+- Review [ECS core](core.md) for the short API summary.
+- Read the [ECS reference](README.md) for the full API.
+- See [Scene manager](scene.md) for hierarchy and serialization.
 - Profile your game loop to find real optimization opportunities.

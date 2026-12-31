@@ -339,7 +339,7 @@ flowchart TD
 
 ## Ferramenta de Criação (Fase 6)
 
-Na Fase 6, o [Asset Pipeline](../assets/asset-pipeline.md) converterá formatos convencionais:
+Na Fase 6, o [Asset Pipeline](asset-pipeline.md) converterá formatos convencionais:
 
 ```mermaid
 flowchart TD
@@ -393,7 +393,7 @@ flowchart TD
 ## Dependências
 
 - **Upstream:** [Job System](../concurrency/job-system.md), [Memory — LinearAllocator](../memory/allocators.md)
-- **Downstream:** [Asset Manager](asset-manager.md), [Fase 4 — Scene Serialization](../ecs/scene.md), [Fase 5 — Mesh Loading](../assets/mesh-loading.md), [Fase 6 — Asset Pipeline](../assets/asset-pipeline.md)
+- **Downstream:** [Asset Manager](asset-manager.md), [Fase 4 — Scene Serialization](../ecs/scene.md), [Fase 5 — Mesh Loading](mesh-loading.md), [Fase 6 — Asset Pipeline](asset-pipeline.md)
 
 ---
 
@@ -408,5 +408,5 @@ flowchart TD
 - [`docs/architecture_specs.md`](../architecture_specs.md) — §5 Scene Serialization, §7 Asset Manager
 - [`docs/HISTORY.md`](../HISTORY.md) — §4.2 Sistema de Assets — O Formato .caf
 - [`assets/asset-manager.md`](asset-manager.md) — usa `BlobLoader` internamente
-- [`assets/asset-pipeline.md`](../assets/asset-pipeline.md) — produz arquivos `.caf`
+- [`assets/asset-pipeline.md`](asset-pipeline.md) — produz arquivos `.caf`
 - [Índice de Tópicos Transversais]()

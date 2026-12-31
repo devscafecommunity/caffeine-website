@@ -27,7 +27,7 @@ O benchmark da floresta como projeto: 512 m de colinas, um trilho, uma clareira,
 | Materiais da folhada, do trilho, da relva e da rocha | Material Generator e depois <em>Use selected material or picture</em> no Terrain Paint |
 | Máscara da clareira e regras do chão | Terrain Paint |
 | Trilho | Terrain Path |
-| Catorze espécies, cada uma modelada e depois pintada: o bosque num conjunto de traços, a erva e as pedras noutro | Nature Generator e depois **Paint area** no [Terrain Vegetation](terrain-vegetation-guide.md) |
+| Catorze espécies, cada uma modelada e depois pintada: o bosque num conjunto de traços, a erva e as pedras noutro | Nature Generator e depois **Paint area** no [Terrain Vegetation](terrain-editing/terrain-vegetation-guide.md) |
 | Sol, céu e câmaras | Create Entity, Inspector, <em>Align Selection with View</em> |
 | Sombras, e o aspeto da imagem | Performance, Color Grading |
 

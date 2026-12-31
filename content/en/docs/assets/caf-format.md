@@ -339,7 +339,7 @@ flowchart TD
 
 ## Creation Tool (Phase 6)
 
-In Phase 6, [Asset Pipeline](../assets/asset-pipeline.md) will convert conventional formats:
+In Phase 6, [Asset Pipeline](asset-pipeline.md) will convert conventional formats:
 
 ```mermaid
 flowchart TD
@@ -408,5 +408,5 @@ flowchart TD
 - [`architecture_specs.md`](../architecture_specs.md) — §5 Scene Serialization, §7 Asset Manager
 - [`HISTORY.md`](../HISTORY.md) — §4.2 Asset system — The .caf Format
 - [`assets/asset-manager.md`](asset-manager.md) — use `BlobLoader` internamente
-- [`assets/asset-pipeline.md`](../assets/asset-pipeline.md) — produces files `.caf`
+- [`assets/asset-pipeline.md`](asset-pipeline.md) — produces files `.caf`
 - [Transversal Topic Index]()

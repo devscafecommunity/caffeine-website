@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lua runtime APIs (core) · Caffeine</title>
+<title>APIs de runtime Lua (núcleo) · Caffeine</title>
 <meta name="description" content="A tabela Lua caffeine: ciclo de vida, tempo, picking, desenho 2D, UI, assets, eventos, map, native, post-process e materiais.">
 <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbf8f4" media="(prefers-color-scheme: light)">
-<meta property="og:title" content="Lua runtime APIs (core) · Caffeine">
+<meta property="og:title" content="APIs de runtime Lua (núcleo) · Caffeine">
 <meta property="og:description" content="A tabela Lua caffeine: ciclo de vida, tempo, picking, desenho 2D, UI, assets, eventos, map, native, post-process e materiais.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Caffeine">
@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="pt" href="https://caffeine.devscafe.org/pt/docs/scripting/runtime-apis/">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <script>try{var t=localStorage.getItem('caffeine-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=c88ed8e9">
+<link rel="stylesheet" href="/assets/style.css?v=8ec8def2">
 </head>
 <body data-page="doc">
 <a class="skip" href="#content">Saltar para o conteúdo</a>
@@ -35,57 +35,57 @@
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" id="sidebar" aria-label="Scripting"><div class="nav-title">Scripting</div><ul class="nav-root"><li class="nav-dir open top"><div class="nav-dir-row"><button class="nav-dir-label" type="button">Scripting</button><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/scripting/api-roadmap/">API de scripting: paridade e roadmap</a></li><li><a class="nav-link active" href="/pt/docs/scripting/runtime-apis/" aria-current="page">Lua runtime APIs (core)</a></li><li><a class="nav-link" href="/pt/docs/scripting/native-modules/">Runtime native modules</a></li><li><a class="nav-link" href="/pt/docs/scripting/scripting/">Scripting</a></li><li class="nav-dir"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/pt/docs/scripting/api/">Referência da API</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/scripting/api/random/">Aleatório</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/animation/">Animação</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/audio/">Áudio</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/scene/">Cena</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/component/">Componente</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/debug/">Depuração</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/draw2d/">Desenho 2D</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/effects/">Efeitos</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/entity/">Entidade</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/input/">Entrada</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/gameState/">Estado de jogo</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/events/">Eventos</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/physics3d/">Física 3D</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/hierarchy/">Hierarquia</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/ui/">Interface</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/map/">Mapa</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/math/">Matemática</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/native/">Módulos nativos</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/world/">Mundo</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/navigation/">Navegação</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/core/">Núcleo</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/particles/">Partículas</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/postprocess/">Pós-processamento</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/procedural/">Procedural</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/assets/">Recursos</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/forwardrender/">Render forward</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/pick/">Seleção</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/session/">Sessão</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/time/">Tempo</a></li></ul></li></ul></li><li class="nav-dir top"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/pt/docs/api/">API do motor</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/api/headless-engine-api/">API do motor sem editor: criar cenas e renderizar imagens</a></li><li><a class="nav-link" href="/pt/docs/api/scripting-components/">Scripting: acesso genérico a componentes</a></li></ul></li></ul></nav>
+  <nav class="sidebar" id="sidebar" aria-label="Scripting"><div class="nav-title">Scripting</div><ul class="nav-root"><li class="nav-dir open top"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/pt/docs/scripting/">Scripting</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/scripting/api-roadmap/">API de scripting: paridade e roadmap</a></li><li><a class="nav-link active" href="/pt/docs/scripting/runtime-apis/" aria-current="page">APIs de runtime Lua (núcleo)</a></li><li><a class="nav-link" href="/pt/docs/scripting/native-modules/">Módulos nativos de runtime</a></li><li><a class="nav-link" href="/pt/docs/scripting/first-script/">Primeiro script</a></li><li><a class="nav-link" href="/pt/docs/scripting/recipes/">Receitas</a></li><li><a class="nav-link" href="/pt/docs/scripting/dryad-scripts/">Scripts Dryad</a></li><li class="nav-dir"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/pt/docs/scripting/api/">Referência da API</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/scripting/api/random/">Aleatório</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/animation/">Animação</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/audio/">Áudio</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/scene/">Cena</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/component/">Componente</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/debug/">Depuração</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/draw2d/">Desenho 2D</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/effects/">Efeitos</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/entity/">Entidade</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/input/">Entrada</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/gameState/">Estado de jogo</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/events/">Eventos</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/physics3d/">Física 3D</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/hierarchy/">Hierarquia</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/ui/">Interface</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/map/">Mapa</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/math/">Matemática</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/native/">Módulos nativos</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/world/">Mundo</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/navigation/">Navegação</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/core/">Núcleo</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/particles/">Partículas</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/postprocess/">Pós-processamento</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/procedural/">Procedural</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/assets/">Recursos</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/forwardrender/">Render forward</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/pick/">Seleção</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/session/">Sessão</a></li><li><a class="nav-link" href="/pt/docs/scripting/api/time/">Tempo</a></li></ul></li></ul></li><li class="nav-dir top"><div class="nav-dir-row"><a class="nav-link nav-dir-link" href="/pt/docs/api/">API do motor</a><button class="nav-toggle" type="button" aria-label="Toggle" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul><li><a class="nav-link" href="/pt/docs/api/headless-engine-api/">API do motor sem editor: criar cenas e renderizar imagens</a></li><li><a class="nav-link" href="/pt/docs/api/scripting-components/">Scripting: acesso genérico a componentes</a></li></ul></li></ul></nav>
   <main class="main" id="content">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/pt/docs/">Documentação</a><span aria-hidden="true">/</span><a href="/pt/section/scripting/">Scripting</a></nav>
     <article class="doc">
-      <h1 class="doc-title">Lua runtime APIs (core)</h1>
+      <h1 class="doc-title">APIs de runtime Lua (núcleo)</h1>
       <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Last updated: <time datetime="2026-11-18">2026-11-18</time></span>
+  <span>Última atualização: <time datetime="2026-12-29">2026-12-29</time></span>
 </div>
 <p class="doc-lede">A tabela Lua caffeine: ciclo de vida, tempo, picking, desenho 2D, UI, assets, eventos, map, native, post-process e materiais.</p>
 <blockquote>
 <p><strong>VM:</strong> <code>Script::ScriptEngine</code> (sol2)<br>
-<strong>Systems:</strong> <code>ScriptSystem</code> (play mode)</p>
+<strong>Sistemas:</strong> <code>ScriptSystem</code> (play mode)</p>
 </blockquote>
-<p>Bindings are registered in <code>ScriptEngine::init()</code>. Doppio does not duplicate these APIs — editor plugins and game scripts share the same global <code>caffeine</code> table.</p>
+<p>Os bindings são registados em <code>ScriptEngine::init()</code>. O Doppio não duplica estas APIs: os plugins do editor e os scripts de jogo partilham a mesma tabela global <code>caffeine</code>. Para a lista completa, com assinaturas e exemplos, veja a <a href="/pt/docs/scripting/api/">Referência da API</a>.</p>
 <hr>
-<h2 id="lifecycle-scriptcomponent">Lifecycle (<code>ScriptComponent</code>)<a class="anchor" href="#lifecycle-scriptcomponent" aria-label="Link to this section">#</a></h2>
+<h2 id="ciclo-de-vida-scriptcomponent">Ciclo de vida (<code>ScriptComponent</code>)<a class="anchor" href="#ciclo-de-vida-scriptcomponent" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Function</th>
-<th>When</th>
+<th>Função</th>
+<th>Quando</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>onCreate(entityId)</code></td>
-<td>First frame after load</td>
+<td>Primeiro frame depois de carregar</td>
 </tr>
 <tr>
 <td><code>onUpdate(entityId, dt)</code></td>
-<td>Each play-mode frame (scaled; see <code>caffeine.time</code>)</td>
+<td>Cada frame de play mode (com escala; ver <code>caffeine.time</code>)</td>
 </tr>
 <tr>
 <td><code>onFixedUpdate(entityId, dt)</code></td>
-<td>Fixed simulation step (default 60 Hz)</td>
+<td>Passo fixo de simulação (60 Hz por omissão)</td>
 </tr>
 <tr>
 <td><code>onDestroy(entityId)</code></td>
-<td>Entity destroyed</td>
+<td>Ainda não é chamado (ver os problemas conhecidos em <a href="/pt/docs/scripting/api-roadmap/">api-roadmap.md</a>)</td>
 </tr>
 <tr>
 <td><code>onCollision(entityId, otherId)</code></td>
-<td>2D physics collision</td>
+<td>Colisão de física 2D</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>loadScript(path)</code> resolves paths from the project search root (<code>setSearchRoot</code>).<br>
-<code>require(&quot;mod.name&quot;)</code> loads <code>scripts/mod/name.lua</code>.</p>
+<p><code>loadScript(path)</code> resolve caminhos a partir da raiz de pesquisa do projeto (<code>setSearchRoot</code>).<br>
+<code>require(&quot;mod.name&quot;)</code> corre <code>scripts/mod/name.lua</code> num ambiente próprio e devolve <code>nil</code>; para partilhar funções, o módulo tem de as pôr numa tabela partilhada, como <code>caffeine</code>.</p>
 <hr>
-<h2 id="time-caffeinetime">Time (<code>caffeine.time</code>)<a class="anchor" href="#time-caffeinetime" aria-label="Link to this section">#</a></h2>
+<h2 id="tempo-caffeinetime">Tempo (<code>caffeine.time</code>)<a class="anchor" href="#tempo-caffeinetime" aria-label="Link to this section">#</a></h2>
 <p><code>delta</code>, <code>unscaledDelta</code>, <code>time</code>, <code>timeScale</code>, <code>setTimeScale</code>, <code>paused</code>, <code>setPaused</code>, <code>fixedDelta</code>, <code>frame</code>, <code>seed</code>, <code>setSeed</code>.</p>
 <hr>
 <h2 id="picking-caffeinepick">Picking (<code>caffeine.pick</code>)<a class="anchor" href="#picking-caffeinepick" aria-label="Link to this section">#</a></h2>
@@ -93,37 +93,37 @@
 <thead>
 <tr>
 <th>API</th>
-<th>Description</th>
+<th>Descrição</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>world(x, y)</code></td>
-<td>Entity id at world position (2D AABB)</td>
+<td>Id da entidade numa posição do mundo (AABB 2D)</td>
 </tr>
 <tr>
 <td><code>screen(x, y)</code></td>
-<td>Entity id from screen pixels</td>
+<td>Id da entidade a partir de píxeis do ecrã</td>
 </tr>
 <tr>
 <td><code>atMouse()</code></td>
-<td>Entity id under cursor</td>
+<td>Id da entidade sob o cursor</td>
 </tr>
 <tr>
 <td><code>screenToWorld(x, y)</code></td>
-<td><code>{ x, y }</code> table</td>
+<td>Tabela <code>{ x, y }</code></td>
 </tr>
 <tr>
 <td><code>raycast(origin, dir)</code></td>
-<td>Closest entity id along 3D ray</td>
+<td>Id da entidade mais próxima ao longo de um raio 3D</td>
 </tr>
 <tr>
 <td><code>register(fn)</code></td>
-<td>Custom picker; <code>fn(wx, wy)</code> returns custom id or false</td>
+<td>Seletor personalizado; <code>fn(wx, wy)</code> devolve um id próprio ou false</td>
 </tr>
 <tr>
 <td><code>unregister(handle)</code></td>
-<td>Remove custom picker</td>
+<td>Remove um seletor personalizado</td>
 </tr>
 <tr>
 <td><code>query(wx, wy)</code></td>
@@ -131,48 +131,48 @@
 </tr>
 </tbody>
 </table></div>
-<p>Play mode sets <code>PlayRenderContext</code> from the active 2D camera / viewport.</p>
+<p>O play mode define o <code>PlayRenderContext</code> a partir da câmara 2D ativa e do viewport.</p>
 <hr>
-<h2 id="2d-drawing-caffeinedraw2d">2D drawing (<code>caffeine.draw2d</code>)<a class="anchor" href="#2d-drawing-caffeinedraw2d" aria-label="Link to this section">#</a></h2>
-<p>Record in <code>onUpdate</code> (buffer cleared each frame). Draw order: world → overlays → UI.</p>
-<p><code>line</code>, <code>circle</code>, <code>rect</code>, <code>poly</code> — color <code>{r,g,b,a}</code>, space <code>&quot;world&quot;</code> or <code>&quot;screen&quot;</code>.</p>
-<p>GPU path without ImGui: <code>Render::Overlay2D::buildRhiMesh</code> / <code>drawRhi</code> (see <a href="/pt/docs/rendering/overlay-2d-rhi/">overlay-2d-rhi.md</a>).</p>
+<h2 id="desenho-2d-caffeinedraw2d">Desenho 2D (<code>caffeine.draw2d</code>)<a class="anchor" href="#desenho-2d-caffeinedraw2d" aria-label="Link to this section">#</a></h2>
+<p>Registe as formas em <code>onUpdate</code> (o buffer é limpo em cada frame). Ordem de desenho: mundo → sobreposições → UI.</p>
+<p><code>line</code>, <code>circle</code>, <code>rect</code>, <code>poly</code>: cor <code>{r,g,b,a}</code>, espaço <code>&quot;world&quot;</code> ou <code>&quot;screen&quot;</code>.</p>
+<p>Caminho GPU sem ImGui: <code>Render::Overlay2D::buildRhiMesh</code> / <code>drawRhi</code> (ver <a href="/pt/docs/rendering/overlay-2d-rhi/">overlay-2d-rhi.md</a>).</p>
 <hr>
-<h2 id="runtime-ui-caffeineui">Runtime UI (<code>caffeine.ui</code>)<a class="anchor" href="#runtime-ui-caffeineui" aria-label="Link to this section">#</a></h2>
+<h2 id="ui-de-runtime-caffeineui">UI de runtime (<code>caffeine.ui</code>)<a class="anchor" href="#ui-de-runtime-caffeineui" aria-label="Link to this section">#</a></h2>
 <p><code>setLabel</code>, <code>setProgress</code>, <code>createCanvas</code>, <code>createLabel</code>, <code>createButton</code>, <code>hitTest</code>.</p>
 <hr>
-<h2 id="text-assets-caffeineassets">Text assets (<code>caffeine.assets</code>)<a class="anchor" href="#text-assets-caffeineassets" aria-label="Link to this section">#</a></h2>
-<p><code>loadText(path)</code> — reads project-relative files with cache.</p>
+<h2 id="assets-de-texto-caffeineassets">Assets de texto (<code>caffeine.assets</code>)<a class="anchor" href="#assets-de-texto-caffeineassets" aria-label="Link to this section">#</a></h2>
+<p><code>loadText(path)</code>: lê ficheiros relativos ao projeto, com cache.</p>
 <hr>
-<h2 id="game-state-helpers-caffeinegamestate">Game state helpers (<code>caffeine.gameState</code>)<a class="anchor" href="#game-state-helpers-caffeinegamestate" aria-label="Link to this section">#</a></h2>
-<p><code>push(id)</code>, <code>pop()</code>, <code>top()</code>, <code>pause()</code>, <code>resume()</code> — optional, domain-agnostic.</p>
+<h2 id="estados-de-jogo-caffeinegamestate">Estados de jogo (<code>caffeine.gameState</code>)<a class="anchor" href="#estados-de-jogo-caffeinegamestate" aria-label="Link to this section">#</a></h2>
+<p><code>push(id)</code>, <code>pop()</code>, <code>top()</code>, <code>pause()</code>, <code>resume()</code>: opcional e independente do tipo de jogo.</p>
 <hr>
-<h2 id="map-surfaces-caffeinemap">Map surfaces (<code>caffeine.map</code>)<a class="anchor" href="#map-surfaces-caffeinemap" aria-label="Link to this section">#</a></h2>
-<p>Generic logical map layers (<code>MapSurface2DComponent</code>), not tied to real-world geo or HTTP.</p>
+<h2 id="superfícies-de-mapa-caffeinemap">Superfícies de mapa (<code>caffeine.map</code>)<a class="anchor" href="#superfícies-de-mapa-caffeinemap" aria-label="Link to this section">#</a></h2>
+<p>Camadas lógicas genéricas de mapa (<code>MapSurface2DComponent</code>), sem ligação a geografia real nem a HTTP.</p>
 <div class="code-block" data-lang="lua"><div class="code-head"><span class="code-lang">lua</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-lua">caffeine.map.onChunkRequest(<span class="hljs-function"><span class="hljs-keyword">function</span><span class="hljs-params">(payload)</span></span>
   <span class="hljs-comment">-- payload.surfaceEntityId, chunkX, chunkY, worldMinX, worldMinY, chunkSize</span>
 <span class="hljs-keyword">end</span>)
 </code></pre></div>
-<p>Enable <code>enableChunkRequests</code> on the component in the editor. The engine emits <code>mapChunkRequest</code> when the camera view intersects new chunks.</p>
+<p>Ligue <code>enableChunkRequests</code> no componente, no editor. O motor emite <code>mapChunkRequest</code> quando a vista da câmara cruza chunks novos.</p>
 <hr>
-<h2 id="native-modules-caffeinenative">Native modules (<code>caffeine.native</code>)<a class="anchor" href="#native-modules-caffeinenative" aria-label="Link to this section">#</a></h2>
-<p>Play-mode libraries in <code>native/*.so</code> (see <a href="/pt/docs/scripting/native-modules/">native-modules.md</a>).</p>
-<p><code>load(name)</code>, <code>call(module, function, argsJson?)</code> → result string or error.</p>
+<h2 id="módulos-nativos-caffeinenative">Módulos nativos (<code>caffeine.native</code>)<a class="anchor" href="#módulos-nativos-caffeinenative" aria-label="Link to this section">#</a></h2>
+<p>Bibliotecas de play mode em <code>native/*.so</code> (ver <a href="/pt/docs/scripting/native-modules/">native-modules.md</a>).</p>
+<p><code>load(name)</code>, <code>call(module, function, argsJson?)</code> → texto do resultado ou erro.</p>
 <hr>
-<h2 id="post-processing-caffeinepostprocess">Post-processing (<code>caffeine.postprocess</code>)<a class="anchor" href="#post-processing-caffeinepostprocess" aria-label="Link to this section">#</a></h2>
-<p>See <a href="/pt/docs/rendering/post-processing/">post-processing.md</a>.</p>
+<h2 id="pós-processamento-caffeinepostprocess">Pós-processamento (<code>caffeine.postprocess</code>)<a class="anchor" href="#pós-processamento-caffeinepostprocess" aria-label="Link to this section">#</a></h2>
+<p>Ver <a href="/pt/docs/rendering/post-processing/">post-processing.md</a>.</p>
 <hr>
-<h2 id="forward-render-caffeineforwardrender">Forward render (<code>caffeine.forwardrender</code>)<a class="anchor" href="#forward-render-caffeineforwardrender" aria-label="Link to this section">#</a></h2>
-<p>See <a href="/pt/docs/rendering/forward-render-features/">forward-render-features.md</a>.</p>
+<h2 id="render-forward-caffeineforwardrender">Render forward (<code>caffeine.forwardrender</code>)<a class="anchor" href="#render-forward-caffeineforwardrender" aria-label="Link to this section">#</a></h2>
+<p>Ver <a href="/pt/docs/rendering/forward-render-features/">forward-render-features.md</a>.</p>
 <hr>
-<h2 id="materials">Materials<a class="anchor" href="#materials" aria-label="Link to this section">#</a></h2>
-<p>Runtime materials use <code>MaterialCache</code> and mesh components; <code>.mat</code> editing is in the editor. See <a href="/pt/docs/rendering/materials-pbr/">materials-pbr.md</a>.</p>
+<h2 id="materiais">Materiais<a class="anchor" href="#materiais" aria-label="Link to this section">#</a></h2>
+<p>Os materiais de runtime usam o <code>MaterialCache</code> e os componentes de malha; a edição de <code>.mat</code> faz-se no editor. Ver <a href="/pt/docs/rendering/materials-pbr/">materials-pbr.md</a>.</p>
 
     </article>
     <div class="doc-foot"><a class="edit-link" href="https://github.com/devscafecommunity/caffeine-website/edit/main/content/pt/docs/scripting/runtime-apis.md" rel="noopener">Editar esta página</a></div>
-    <nav class="pager" aria-label="Pager"><a class="pager-prev" href="/pt/docs/scripting/api-roadmap/"><span>Anterior</span><strong>API de scripting: paridade e roadmap</strong></a><a class="pager-next" href="/pt/docs/scripting/native-modules/"><span>Seguinte</span><strong>Runtime native modules</strong></a></nav>
+    <nav class="pager" aria-label="Pager"><a class="pager-prev" href="/pt/docs/scripting/api-roadmap/"><span>Anterior</span><strong>API de scripting: paridade e roadmap</strong></a><a class="pager-next" href="/pt/docs/scripting/native-modules/"><span>Seguinte</span><strong>Módulos nativos de runtime</strong></a></nav>
   </main>
-  <aside class="toc" aria-label="Nesta página"><div class="toc-title">Nesta página</div><ul><li class="l2"><a href="#lifecycle-scriptcomponent">Lifecycle (ScriptComponent)</a></li><li class="l2"><a href="#time-caffeinetime">Time (caffeine.time)</a></li><li class="l2"><a href="#picking-caffeinepick">Picking (caffeine.pick)</a></li><li class="l2"><a href="#2d-drawing-caffeinedraw2d">2D drawing (caffeine.draw2d)</a></li><li class="l2"><a href="#runtime-ui-caffeineui">Runtime UI (caffeine.ui)</a></li><li class="l2"><a href="#text-assets-caffeineassets">Text assets (caffeine.assets)</a></li><li class="l2"><a href="#game-state-helpers-caffeinegamestate">Game state helpers (caffeine.gameState)</a></li><li class="l2"><a href="#map-surfaces-caffeinemap">Map surfaces (caffeine.map)</a></li><li class="l2"><a href="#native-modules-caffeinenative">Native modules (caffeine.native)</a></li><li class="l2"><a href="#post-processing-caffeinepostprocess">Post-processing (caffeine.postprocess)</a></li><li class="l2"><a href="#forward-render-caffeineforwardrender">Forward render (caffeine.forwardrender)</a></li><li class="l2"><a href="#materials">Materials</a></li></ul></aside>
+  <aside class="toc" aria-label="Nesta página"><div class="toc-title">Nesta página</div><ul><li class="l2"><a href="#ciclo-de-vida-scriptcomponent">Ciclo de vida (ScriptComponent)</a></li><li class="l2"><a href="#tempo-caffeinetime">Tempo (caffeine.time)</a></li><li class="l2"><a href="#picking-caffeinepick">Picking (caffeine.pick)</a></li><li class="l2"><a href="#desenho-2d-caffeinedraw2d">Desenho 2D (caffeine.draw2d)</a></li><li class="l2"><a href="#ui-de-runtime-caffeineui">UI de runtime (caffeine.ui)</a></li><li class="l2"><a href="#assets-de-texto-caffeineassets">Assets de texto (caffeine.assets)</a></li><li class="l2"><a href="#estados-de-jogo-caffeinegamestate">Estados de jogo (caffeine.gameState)</a></li><li class="l2"><a href="#superfícies-de-mapa-caffeinemap">Superfícies de mapa (caffeine.map)</a></li><li class="l2"><a href="#módulos-nativos-caffeinenative">Módulos nativos (caffeine.native)</a></li><li class="l2"><a href="#pós-processamento-caffeinepostprocess">Pós-processamento (caffeine.postprocess)</a></li><li class="l2"><a href="#render-forward-caffeineforwardrender">Render forward (caffeine.forwardrender)</a></li><li class="l2"><a href="#materiais">Materiais</a></li></ul></aside>
 </div>
 <footer class="site-footer"><div class="site-footer-inner">
   <span>Motor Caffeine e Doppio. A documentação faz parte do projeto open source.</span>
@@ -186,6 +186,6 @@
     <p class="search-tip">Escreva para pesquisar títulos, secções e texto.</p>
   </div>
 </div>
-<script>window.CAFFEINE={lang:"pt",search:"/pt/search.json?v=c88ed8e9"};</script>
-<script src="/assets/app.js?v=c88ed8e9" defer></script>
+<script>window.CAFFEINE={lang:"pt",search:"/pt/search.json?v=8ec8def2"};</script>
+<script src="/assets/app.js?v=8ec8def2" defer></script>
 </body></html>

@@ -25,7 +25,7 @@ events.</p>
 
 Entidades com `Animator` mas sem `Sprite` são tratadas como personagens esqueléticos; o
 percurso esquelético está documentado em
-[`animation/skeletal-animation.md`](../animation/skeletal-animation.md).
+[`animation/skeletal-animation.md`](skeletal-animation.md).
 
 ---
 
@@ -309,7 +309,7 @@ animações.
 ## Dependências
 
 - **Upstream:** [ECS Core](../ecs/core.md), [Asset Manager](../assets/asset-manager.md)
-- **Downstream:** [Skeletal Animation](../animation/skeletal-animation.md), rendering de sprites
+- **Downstream:** [Skeletal Animation](skeletal-animation.md), rendering de sprites
 
 ---
 
@@ -319,7 +319,7 @@ animações.
 |--------|-----------|
 | [ECS Core](../ecs/core.md) | `World`, `Entity` e queries usados pelo sistema |
 | [Rendering & Pipeline](../rendering/rhi.md) | Como os sprites animados chegam ao renderer |
-| [Skeletal Animation](../animation/skeletal-animation.md) | Bones 3D, clipes importados e skinning |
+| [Skeletal Animation](skeletal-animation.md) | Bones 3D, clipes importados e skinning |
 
 ## Referências
 

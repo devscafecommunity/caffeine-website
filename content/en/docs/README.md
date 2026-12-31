@@ -42,8 +42,8 @@ the editor talks to it through <code>libcaffeine-capi</code>.</p>
     </tr>
     <tr>
       <td><strong>Content tools</strong></td>
-      <td><a href="doppio/material-pipeline.md">Material pipeline</a></td>
-      <td><a href="doppio/materials-guide.md">Materials guide</a>, <a href="doppio/nature-generator-guide.md">Nature</a>, <a href="doppio/terrain-generator-guide.md">Terrain</a>, <a href="doppio/water-generator-guide.md">Water</a>, <a href="doppio/texture-generator-guide.md">Texture</a></td>
+      <td><a href="doppio/generators/material-pipeline.md">Material pipeline</a></td>
+      <td><a href="doppio/generators/materials-guide.md">Materials guide</a>, <a href="doppio/generators/nature-generator-guide.md">Nature</a>, <a href="doppio/generators/terrain-generator-guide.md">Terrain</a>, <a href="doppio/generators/water-generator-guide.md">Water</a>, <a href="doppio/generators/texture-generator-guide.md">Texture</a></td>
     </tr>
     <tr>
       <td><strong>Engine core</strong></td>
@@ -72,7 +72,7 @@ the editor talks to it through <code>libcaffeine-capi</code>.</p>
     </tr>
     <tr>
       <td><strong>Scripting</strong></td>
-      <td><a href="scripting/scripting.md">Scripting overview</a></td>
+      <td><a href="scripting/README.md">Scripting overview</a></td>
       <td><a href="scripting/runtime-apis.md">Runtime APIs</a>, <a href="api/scripting-components.md">Generic component access</a>, <a href="scripting/native-modules.md">Native modules</a></td>
     </tr>
     <tr>

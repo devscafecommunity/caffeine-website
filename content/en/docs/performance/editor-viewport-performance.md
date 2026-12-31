@@ -240,4 +240,4 @@ Scopes added for diagnosis in the panel **Profiler**:
 - [Scene Viewport](../editor/scene-viewport.md)
 - [Shadow Mapping](../rendering/shadow-mapping.md)
 - [Texture Quality LOD](../rendering/texture-quality-lod.md)
-- [Session 2026-09-22 — Viewport](../plans/2026-09-22-viewport-rendering-quality-session.md)
+- [Session 2026-09-22 — Viewport](../plans/archive/2026-09-22-viewport-rendering-quality-session.md)

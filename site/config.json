@@ -42,14 +42,14 @@
     {
       "id": "project",
       "title": { "en": "Project", "pt": "Projeto" },
-      "description": { "en": "Releases, roadmaps, history, design plans and the LaTeX books.", "pt": "Versões, roteiros, história, planos de design e os livros em LaTeX." },
-      "items": ["releases", "plans", "analysis", "HISTORY.md", "architecture_specs.md", "AUDIT_REPORT.md", "MASTER.md"]
+      "description": { "en": "The coverage map, releases, roadmaps, history, design plans and the LaTeX books.", "pt": "O mapa de cobertura, versões, roteiros, história, planos de design e os livros em LaTeX." },
+      "items": ["coverage", "releases", "plans", "analysis", "HISTORY.md", "architecture_specs.md", "AUDIT_REPORT.md", "MASTER.md"]
     }
   ],
   "titles": {
     "getting-started": { "en": "Getting started", "pt": "Primeiros passos" },
     "editor": { "en": "Editor panels", "pt": "Painéis do editor" },
-    "doppio": { "en": "Generators & World Composer", "pt": "Geradores & World Composer" },
+    "doppio": { "en": "Doppio guides", "pt": "Guias do Doppio" },
     "assets": { "en": "Asset system", "pt": "Sistema de assets" },
     "plugins": { "en": "Plugins", "pt": "Plugins" },
     "scripting": { "en": "Scripting", "pt": "Scripting" },
@@ -74,7 +74,10 @@
     "plans": { "en": "Plans", "pt": "Planos" },
     "plans/milestones": { "en": "Milestones", "pt": "Marcos" },
     "plans/archive": { "en": "Archive", "pt": "Arquivo" },
-    "analysis": { "en": "Analysis", "pt": "Análise" }
+    "doppio/generators": { "en": "Generator guides", "pt": "Guias dos geradores" },
+    "doppio/terrain-editing": { "en": "Terrain editing", "pt": "Edição de terreno" },
+    "analysis": { "en": "Analysis", "pt": "Análise" },
+    "coverage": { "en": "Coverage map", "pt": "Mapa de cobertura" }
   },
   "githubDocsPath": "content"
 }

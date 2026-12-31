@@ -25,7 +25,7 @@ A UI de jogo é **retained mode**: widgets são entidades ECS com um componente
 3. Faz hit-test do rato, dispara callbacks de hover/click e atualiza o estado dos botões.
 
 Esta é a UI de jogo em runtime. O editor Doppio usa componentes Rust/Iced, não este
-sistema; o host ImGui legado está documentado em [ImGui host](../runtime-ui/editor-ui.md).
+sistema; o host ImGui legado está documentado em [ImGui host](editor-ui.md).
 
 ---
 
@@ -221,7 +221,7 @@ uiSys.onUpdate(world, dt);
 
 | Tópico | Descrição |
 |--------|-----------|
-| [ImGui host](../runtime-ui/editor-ui.md) | O host immediate-mode legado usado pelo runtime e por plugins antigos |
+| [ImGui host](editor-ui.md) | O host immediate-mode legado usado pelo runtime e por plugins antigos |
 | [Workspace and theme](../editor/workspace-and-theme.md) | A UI do editor em Rust/Iced |
 | [ECS Core](../ecs/core.md) | Componentes e queries |
 

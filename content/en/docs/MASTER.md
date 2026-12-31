@@ -44,7 +44,7 @@ the old “master” entry point working and gives the current architecture at a
 | Materials | [Material editor](editor/material-editor.md) |
 | Render pipeline | [RHI](rendering/rhi.md), [PBR materials](rendering/materials-pbr.md) |
 | ECS and scenes | [ECS core](ecs/core.md), [Scene manager](ecs/scene.md) |
-| Scripting | [Scripting overview](scripting/scripting.md) |
+| Scripting | [Scripting overview](scripting/README.md) |
 | C ABI and APIs | [API reference](api/README.md) |
 | Headless testing | [Driver reference](doppio/headless-testing.md) |
 | Project history | [History](HISTORY.md) |

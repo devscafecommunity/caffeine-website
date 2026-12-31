@@ -311,7 +311,7 @@ leaks da pilha de cenas; mede isso no teu próprio projeto se for relevante.
 
 ## Dependências
 
-- **Upstream:** [ECS Core](./core.md), [CafTypes](../assets/caf-format.md), [Mat4](../math/vectors.md)
+- **Upstream:** [ECS Core](core.md), [CafTypes](../assets/caf-format.md), [Mat4](../math/vectors.md)
 - **Downstream:** I/O de cenas do Doppio e a C ABI (`caffeine_session_save_scene` / `load_scene`)
 
 ---
@@ -320,8 +320,8 @@ leaks da pilha de cenas; mede isso no teu próprio projeto se for relevante.
 
 | Tópico | Descrição |
 |--------|-----------|
-| [ECS Core](./core.md) | Entidades, componentes e queries usados pela camada de cena |
-| [ECS examples](./examples.md) | Programas que usam a API do world |
+| [ECS Core](core.md) | Entidades, componentes e queries usados pela camada de cena |
+| [ECS examples](examples.md) | Programas que usam a API do world |
 | [Headless engine API](../api/headless-engine-api.md) | Guardar e carregar cenas através da C ABI |
 
 ## Referências
