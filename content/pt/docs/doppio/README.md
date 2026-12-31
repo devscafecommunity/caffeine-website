@@ -28,6 +28,7 @@ repositório do motor guarda os mesmos ficheiros junto ao código.</p>
 |---|---|
 | [`generator-recipes.md`](generators/generator-recipes.md) | Receitas `generator.*`, prefabs e como uma coisa gerada continua editável |
 | [`nature-generator-guide.md`](generators/nature-generator-guide.md) | Rochas, árvores e plantas a partir de um grafo de nós, o nó Edit Library Material |
+| [`terrain-vegetation-guide.md`](terrain-editing/terrain-vegetation-guide.md) | Pintar árvores, plantas e rochas num terreno: a paleta, o pincel, traços mistos, C ABI 39 |
 | [`terrain-generator-guide.md`](generators/terrain-generator-guide.md) | Terrenos a partir de fontes de campo, modificadores, máscaras e erosão |
 | [`water-generator-guide.md`](generators/water-generator-guide.md) | Superfícies de água a partir de fontes de ondas e modificadores |
 | [`texture-generator-guide.md`](generators/texture-generator-guide.md) | Texturas, VFX e flipbooks a partir de um grafo de nós |

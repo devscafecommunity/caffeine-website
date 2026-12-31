@@ -26,6 +26,8 @@
 
 ## 2. Two sources that stack
 
+<div class="doc-callout doc-callout--note">Since C ABI 39 a species grows only where it was painted, and the panel no longer offers <em>Grows by itself</em>: see <a href="terrain-vegetation-guide.md">Painting vegetation</a>. What follows describes the two sources as they were delivered; both still exist in the engine.</div>
+
 - <strong>Procedural:</strong> every species with a density grows by itself. A chunk (32 m) is a pure function of the world seed, the chunk and the rules (<code>scatter/Scatter</code>), so any chunk can be made in any order, on any thread, and nothing is stored: the store holds only the palette, the seed and the edits.
 - <strong>Manual:</strong> plants placed by the brush or by baking, stored one by one (37 bytes each in the file).
 - Each species can switch its procedural source off without losing anything else (<em>Grows by itself</em>), and can be hidden (<em>Drawn</em>).

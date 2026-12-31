@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Doppio</span>
-  <span>Last updated: <time datetime="2026-11-20">2026-11-20</time></span>
+  <span>Last updated: <time datetime="2026-12-28">2026-12-28</time></span>
 </div>
 
 <p class="doc-lede">Bake one texture at a time — a leaf, a feather, a flame, a packed RGBA mask — with the Texture Generator node graph.</p>
@@ -19,7 +19,7 @@ flame, a shock ring, a packed RGBA mask. It is a tool of its own, next to the
 | Tiling | seamless | optional: an object sits in the image with a transparent margin |
 | Preview | engine sphere or plane with real lighting | checkerboard, plus single-channel views |
 | File | `<material>.generator.material` beside the `.mat` | `<name>.generator.texture` in `Textures/`, with the `.png` |
-| Library | 85 materials | 21 textures: foliage, organic, fire and smoke, effects, procedural, data |
+| Library | 88 materials | 25 textures: foliage, organic, fire and smoke, effects, procedural, data |
 | Accent colour | cyan | orange (title bar and the Texture Output node) |
 
 They can feed each other (bake a flame to a PNG and use it as an emissive map), but a texture
@@ -40,7 +40,7 @@ Both tools run on the same engine room, so every improvement to one helps the ot
 
 * the **node store and evaluator** (`generators::MaterialGraph` is only the container of nodes and
   links, evaluated lazily with a memo);
-* the **procedural library** in `uikit/procedural/` (139 ops: 129 for materials plus 10 new VFX &
+* the **procedural library** in `uikit/procedural/` (149 ops: 135 for materials plus 14 VFX &
   Shapes ops);
 * the **node canvas**, the **parameter editor** (sliders, colour pickers, dropdowns generated
   from each op's table row) and the **undo history**.
@@ -69,13 +69,17 @@ graph's result. Output goes to a PNG of **8 or 16 bits** with straight alpha.
 
 ## 3. VFX & Shapes nodes
 
-Ten ops, in `uikit/procedural/vfx.rs`. None is tileable: each draws an object. Colour outputs carry
+Fourteen ops, in `uikit/procedural/vfx.rs`. None is tileable: each draws an object. Colour outputs carry
 the object's mask in alpha, and the RGB is kept under the transparent area so mip-maps do not gain
 dark halos. Everything is deterministic for a seed.
 
 | Op | Makes | Outputs | Notable parameters |
 |---|---|---|---|
-| Leaf | silhouette from a width profile, midrib and curved side veins | Color, Mask, Veins, Height | half width, tip sharpness, base roundness, serration, teeth, bend, side veins, vein sweep, texture |
+| Leaf | silhouette from a width profile, midrib and curved side veins, three levels of veins, optional lobes | Color, Mask, Veins, Height, Surface | half width, tip sharpness, base roundness, serration, teeth, bend, side veins, vein sweep, texture, blemishes, lobes a side, lobe depth |
+| Fern Frond | lobed leaflets in alternate pairs along a rib; fills its card | Color, Mask, Veins, Height, Surface | leaflet pairs, lobes per leaflet, lobe depth, leaflet slope, bare stalk, blemishes |
+| Grass Blade | parallel veins, a keel, a pale base and a dry tip; fills its card | Color, Mask, Veins, Height, Surface | parallel veins, keel width, pale base, dry tip, streaks |
+| Needle Cluster | a fan of conifer needles | Color, Mask, Veins, Height | needles, length, fan angle, thickness, curve, length variation |
+| Compound Leaf | pairs of leaflets along a stalk | Color, Mask, Veins, Height | leaflet pairs, size, angle, taper to the tip, bend, serration |
 | Feather | vane with barbs, splits and a shaft | Color, Mask, Barbs | width, vane curve, barbs, slant, splits, bend |
 | Droplet | teardrop (smooth union of a circle and a tapered cone) | Color, Mask, Dome | radius, tail, join smoothing, highlight, tilt |
 | Shockwave Ring | distorted ring with an inner glow | Color, Value | radius, thickness, softness, distortion, noise scale |
@@ -85,6 +89,9 @@ dark halos. Everything is deterministic for a seed.
 | Radial Burst | rays with random lengths and a core | Color, Value | rays, sharpness, reach, length variation, core size |
 | Soft Glow | elliptical falloff | Color, Value | radius, falloff power, intensity, aspect |
 | Colour Ramp (LUT) | 1D gradient along X, Y or radially, four stops | Color, Position | direction, stops B and C, smooth blend |
+
+**Surface** packs the relief, the roughness and the light a leaf lets through. Exporting a texture made with it writes
+`<name>_n.png` and `<name>_orm.png` beside the picture, and the Nature Generator's *Your Texture* finds them by name.
 
 <figure class="doc-figure">
   <img src="../../images/doppio/texture/texture-gallery.png" alt="All presets over a checkerboard" loading="lazy">
@@ -104,12 +111,12 @@ Alpha port.
 
 ## 4. Library
 
-The **Library** dropdown replaces the graph with one of 21 presets (one undo step; your size is
+The **Library** dropdown replaces the graph with one of 25 presets (one undo step; your size is
 kept). They are normal graphs, so you can keep editing them.
 
 | Category | Presets |
 |---|---|
-| Foliage | Green Leaf, Autumn Leaf, Willow Leaf, Petal Pink / White / Yellow (the [Nature Generator](nature-generator-guide.md) uses them for flowers) |
+| Foliage | Green Leaf, Autumn Leaf, Willow Leaf, Fallen Oak Leaf, Fallen Beech Leaf, Fern Frond, Grass Blade, Petal Pink / White / Yellow (the [Nature Generator](nature-generator-guide.md) uses them for its plants) |
 | Organic | Blue Feather, Down Feather, Water Droplet |
 | Fire & Smoke | Torch Flame, Blue Flame, Smoke Puff, Dark Smoke |
 | Effects | Spark Shower, Shock Ring, Magic Glow, Explosion Burst |

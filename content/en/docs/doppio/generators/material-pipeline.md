@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Doppio</span>
-  <span>Last updated: <time datetime="2026-11-20">2026-11-20</time></span>
+  <span>Last updated: <time datetime="2026-12-28">2026-12-28</time></span>
   <span>Source: <a href="https://github.com/devscafecommunity/caffeine/blob/main/material-pipeline.md"><code>material-pipeline.md</code></a></span>
 </div>
 
@@ -255,9 +255,9 @@ depth.
 
 User guide with rendered images: [materials-guide.md](materials-guide.md).
 
-- [x] `uikit/procedural/`: ~123 data-driven, tileable, seeded, multi-threaded
+- [x] `uikit/procedural/`: 135 data-driven, tileable, seeded, multi-threaded
       ops (`NodeKind::Proc`) — Noise 16, Natural 17, Patterns 18, Shapes 8,
-      Math 25, Geometry 8, Height & PBR 14, **Realistic 17** (`realistic.rs`). Each op is one `OpDef` row (ports,
+      Math 25, Geometry 8, Height & PBR 14, Variation 6, **Realistic 23** (`realistic.rs`, `bark.rs`). Each op is one `OpDef` row (ports,
       `ParamSpec`s, colours, `eval`); the palette, properties panel, `.mgraph`
       (`proc <id> …`) and MaterialCraft (`doppio_proc`) are generated from it.
 - [x] Output node: Emissive / Opacity / Normal inputs appended after
@@ -265,7 +265,7 @@ User guide with rendered images: [materials-guide.md](materials-guide.md).
       unconnected), `normalize_height` and `height_contrast`, so height is never
       a flat plane. `BakedMaterial` gained `emissive(16)`, `has_emissive`,
       `opacity(16)`, `has_opacity`, `normal`.
-- [x] `uikit/material_library.rs`: 78 parameterisable presets (Stone, Brick,
+- [x] `uikit/material_library.rs`: 88 parameterisable presets (Stone, Brick,
       Concrete, Ground, Wood, Metal, Fabric, Organic, Sci-fi, Misc and the Realistic
       Rock/Water/Nature/Ground/Wood/Man-made families with optional accent layers
       and emissive wiring), picked from
@@ -354,8 +354,8 @@ World-scale plan (seed, scatter, streaming): [`photoreal-world-roadmap.md`](../p
 - [x] Its own pane, `.texgraph` file (`CAFTEXGRAPH1`), `Texture Output` node (Colour + alpha, or
       packed R/G/B/A), palette and presets; the material and texture loaders refuse each other's
       files, and the material palette hides the VFX & Shapes ops.
-- [x] 10 VFX & Shapes ops (leaf, feather, droplet, shockwave ring, flame, smoke puff, sparks,
-      radial burst, soft glow, colour ramp) and 16 presets.
+- [x] 14 VFX & Shapes ops (leaf, fern frond, grass blade, needle cluster, compound leaf, feather, droplet, shockwave ring, flame, smoke puff, sparks,
+      radial burst, soft glow, colour ramp) and 25 presets.
 - [x] Preview over a checkerboard with Colour / Alpha / R / G / B views.
 - [x] PNG export (8 and 16 bit, straight alpha) and flipbook sheets that loop every `phase`
       parameter; `doppio-material bake-texture`; agent query `texture_generator` and actions.
@@ -371,6 +371,8 @@ World-scale plan (seed, scatter, streaming): [`photoreal-world-roadmap.md`](../p
 - [x] Software 3D preview, `.obj` export (one file per part) and `.nature` recipes, **Place in scene** as a
       group with one entity per part and baked materials (library presets, Texture Generator cards).
 - [x] Engine fix: `propagateTransforms` no longer crashes on children without a world matrix.
+- [x] Trees in separate stages: space colonization with a growth curve, twigs, leaf sites, one leaf mesh, placed leaves, each part with its own
+      material; **Bake Card** turns a twig into the cards of a crown. Strata and Fracture for rocks, Meadow Patch and Fallen Leaves for the ground.
 - [x] Wind (vertex sway + leaf flutter, also in the shadow pass), leaf translucency, generated bark sets,
       leaf-card normal maps and crown-interior shading (see the guide, section 4c).
 - [x] **Run-time modifiers** (C ABI **10**): tint, wetness, snow, age on the material and on the Mesh Renderer, applied in

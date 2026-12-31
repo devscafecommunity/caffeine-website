@@ -26,6 +26,8 @@
 
 ## 2. Duas fontes que se empilham
 
+<div class="doc-callout doc-callout--note">Desde a C ABI 39 uma espécie só cresce onde foi pintada, e o painel já não oferece <em>Grows by itself</em>: veja <a href="terrain-vegetation-guide.md">Pintar vegetação</a>. O que se segue descreve as duas fontes tal como foram entregues; ambas continuam a existir no motor.</div>
+
 - <strong>Procedural:</strong> toda espécie com densidade nasce sozinha. Um chunk (32 m) é uma função pura da semente do mundo, do chunk e das regras (<code>scatter/Scatter</code>), então qualquer chunk pode ser feito em qualquer ordem, em qualquer thread, e nada é guardado: o armazém só tem a paleta, a semente e as edições.
 - <strong>Manual:</strong> plantas postas pelo pincel ou pelo bake, guardadas uma a uma (37 bytes cada no arquivo).
 - Cada espécie pode desligar a sua fonte procedural sem perder mais nada (<em>Grows by itself</em>), e pode ser escondida (<em>Drawn</em>).
