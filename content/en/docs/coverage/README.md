@@ -2,7 +2,7 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--generated">Generated</span>
-  <span>Generated: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Generated: <time datetime="2026-12-31">2026-12-31</time></span>
   <span>line coverage from commit <code>21f860d</code> (2026-12-29)</span>
 </div>
 
@@ -15,7 +15,7 @@
 </div>
 
 <div class="cov-map">
-<section class="cov-branch" style="--grow:86185">
+<section class="cov-branch" style="--grow:86462">
   <header class="cov-branch__head" style="--c:hsl(89 70% 42%)"><a href="#caffeine">Caffeine engine</a><span>74</span></header>
   <div class="cov-branch__areas">
     <div class="cov-area" style="--grow:3773">
@@ -124,10 +124,10 @@
         <a class="cov-tile cov-tile--planned" href="#caffeine-terrain-terrain-streaming" style="--c:hsl(24 70% 42%);--grow:150" title="Terrain tiling — 20&#10;Status: planned&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Terrain tiling</span><span class="cov-tile__score">20</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:3284">
-      <div class="cov-area__head" style="--c:hsl(93 70% 42%)"><a href="#caffeine-vegetation">Vegetation</a><span>77</span></div>
+    <div class="cov-area" style="--grow:3525">
+      <div class="cov-area__head" style="--c:hsl(93 70% 42%)"><a href="#caffeine-vegetation">Vegetation</a><span>78</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#caffeine-vegetation-vegetation-data" style="--c:hsl(102 70% 42%);--grow:1647" title="Terrain vegetation — 85&#10;Status: partial&#10;Tests: 29&#10;Line coverage: 97%&#10;Docs: 2"><span class="cov-tile__name">Terrain vegetation</span><span class="cov-tile__score">85</span></a>
+        <a class="cov-tile" href="#caffeine-vegetation-vegetation-data" style="--c:hsl(102 70% 42%);--grow:1888" title="Terrain vegetation — 85&#10;Status: partial&#10;Tests: 33&#10;Line coverage: 97%&#10;Docs: 2"><span class="cov-tile__name">Terrain vegetation</span><span class="cov-tile__score">85</span></a>
         <a class="cov-tile" href="#caffeine-vegetation-vegetation-gpu" style="--c:hsl(63 70% 42%);--grow:875" title="GPU vegetation draw — 52&#10;Status: partial&#10;Tests: 6&#10;Line coverage: 5%&#10;Docs: 2&#10;Open issues: 2"><span class="cov-tile__name">GPU vegetation draw</span><span class="cov-tile__score">52</span></a>
         <a class="cov-tile" href="#caffeine-vegetation-vegetation-lod" style="--c:hsl(119 70% 42%);--grow:420" title="Vegetation LOD — 99&#10;Status: done&#10;Tests: 4&#10;Line coverage: 97%&#10;Docs: 1"><span class="cov-tile__name">Vegetation LOD</span><span class="cov-tile__score">99</span></a>
         <a class="cov-tile" href="#caffeine-vegetation-scatter" style="--c:hsl(120 70% 42%);--grow:342" title="Scatter — 100&#10;Status: done&#10;Tests: 10&#10;Line coverage: 99%&#10;Docs: 2"><span class="cov-tile__name">Scatter</span><span class="cov-tile__score">100</span></a>
@@ -245,10 +245,10 @@
         <a class="cov-tile" href="#caffeine-runtime-audio-demo" style="--c:hsl(80 70% 42%);--grow:351" title="Audio demo — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Audio demo</span><span class="cov-tile__score">67</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:7199">
+    <div class="cov-area" style="--grow:7235">
       <div class="cov-area__head" style="--c:hsl(109 70% 42%)"><a href="#caffeine-capi-plugins">C API and plugins</a><span>90</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#caffeine-capi-plugins-engine-c-api" style="--c:hsl(111 70% 42%);--grow:6630" title="Engine C API — 93&#10;Status: done&#10;Tests: 44&#10;Line coverage: 71%&#10;Docs: 2"><span class="cov-tile__name">Engine C API</span><span class="cov-tile__score">93</span></a>
+        <a class="cov-tile" href="#caffeine-capi-plugins-engine-c-api" style="--c:hsl(111 70% 42%);--grow:6666" title="Engine C API — 93&#10;Status: done&#10;Tests: 45&#10;Line coverage: 71%&#10;Docs: 2"><span class="cov-tile__name">Engine C API</span><span class="cov-tile__score">93</span></a>
         <a class="cov-tile" href="#caffeine-capi-plugins-world-composer-api" style="--c:hsl(103 70% 42%);--grow:299" title="World Composer API — 86&#10;Status: done&#10;Tests: 1&#10;Line coverage: 95%&#10;Docs: 1"><span class="cov-tile__name">World Composer API</span><span class="cov-tile__score">86</span></a>
         <a class="cov-tile" href="#caffeine-capi-plugins-plugin-sdk" style="--c:hsl(52 70% 42%);--grow:232" title="Editor plugin SDK — 43&#10;Status: partial&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 4&#10;Open issues: 1"><span class="cov-tile__name">Editor plugin SDK</span><span class="cov-tile__score">43</span></a>
         <a class="cov-tile" href="#caffeine-capi-plugins-native-modules" style="--c:hsl(80 70% 42%);--grow:150" title="Native module ABI — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Native module ABI</span><span class="cov-tile__score">67</span></a>
@@ -267,13 +267,13 @@
     </div>
   </div>
 </section>
-<section class="cov-branch" style="--grow:145909">
+<section class="cov-branch" style="--grow:146514">
   <header class="cov-branch__head" style="--c:hsl(104 70% 42%)"><a href="#doppio">Doppio editor</a><span>87</span></header>
   <div class="cov-branch__areas">
-    <div class="cov-area" style="--grow:15615">
+    <div class="cov-area" style="--grow:15616">
       <div class="cov-area__head" style="--c:hsl(85 70% 42%)"><a href="#doppio-shell">Editor shell</a><span>71</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#doppio-shell-app" style="--c:hsl(81 70% 42%);--grow:11067" title="Editor app — 68&#10;Status: done&#10;Tests: 1&#10;Line coverage: no data&#10;Docs: 2"><span class="cov-tile__name">Editor app</span><span class="cov-tile__score">68</span></a>
+        <a class="cov-tile" href="#doppio-shell-app" style="--c:hsl(81 70% 42%);--grow:11068" title="Editor app — 68&#10;Status: done&#10;Tests: 1&#10;Line coverage: no data&#10;Docs: 2"><span class="cov-tile__name">Editor app</span><span class="cov-tile__score">68</span></a>
         <a class="cov-tile" href="#doppio-shell-undo-history" style="--c:hsl(120 70% 42%);--grow:337" title="Undo history — 100&#10;Status: done&#10;Tests: 9&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Undo history</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-shell-docking" style="--c:hsl(90 70% 42%);--grow:966" title="Docking and tabs — 75&#10;Status: done&#10;Tests: 1&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Docking and tabs</span><span class="cov-tile__score">75</span></a>
         <a class="cov-tile" href="#doppio-shell-theme" style="--c:hsl(80 70% 42%);--grow:917" title="Theme and icons — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Theme and icons</span><span class="cov-tile__score">67</span></a>
@@ -306,22 +306,22 @@
         <a class="cov-tile" href="#doppio-scene-settings-audio" style="--c:hsl(80 70% 42%);--grow:763" title="Audio — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Audio</span><span class="cov-tile__score">67</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:8029">
-      <div class="cov-area__head" style="--c:hsl(115 70% 42%)"><a href="#doppio-terrain-editing">Terrain editing</a><span>96</span></div>
+    <div class="cov-area" style="--grow:8117">
+      <div class="cov-area__head" style="--c:hsl(116 70% 42%)"><a href="#doppio-terrain-editing">Terrain editing</a><span>96</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-terrain-editing-sculpt" style="--c:hsl(120 70% 42%);--grow:1778" title="Terrain brush — 100&#10;Status: done&#10;Tests: 13&#10;Line coverage: no data&#10;Docs: 2"><span class="cov-tile__name">Terrain brush</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-terrain-editing-paint" style="--c:hsl(120 70% 42%);--grow:1879" title="Terrain paint — 100&#10;Status: done&#10;Tests: 7&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Terrain paint</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-terrain-editing-vegetation" style="--c:hsl(120 70% 42%);--grow:1956" title="Terrain vegetation — 100&#10;Status: done&#10;Tests: 8&#10;Line coverage: no data&#10;Docs: 3"><span class="cov-tile__name">Terrain vegetation</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-terrain-editing-vegetation" style="--c:hsl(120 70% 42%);--grow:2044" title="Terrain vegetation — 100&#10;Status: done&#10;Tests: 8&#10;Line coverage: no data&#10;Docs: 4"><span class="cov-tile__name">Terrain vegetation</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-terrain-editing-paths" style="--c:hsl(98 70% 42%);--grow:1614" title="Terrain paths — 81&#10;Status: partial&#10;Tests: 7&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Terrain paths</span><span class="cov-tile__score">81</span></a>
         <a class="cov-tile" href="#doppio-terrain-editing-scatter" style="--c:hsl(120 70% 42%);--grow:802" title="Scatter — 100&#10;Status: done&#10;Tests: 4&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Scatter</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:29534">
+    <div class="cov-area" style="--grow:29631">
       <div class="cov-area__head" style="--c:hsl(109 70% 42%)"><a href="#doppio-generators">Generators</a><span>91</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-generators-terrain-generator" style="--c:hsl(98 70% 42%);--grow:3483" title="Terrain generator — 81&#10;Status: partial&#10;Tests: 13&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Terrain generator</span><span class="cov-tile__score">81</span></a>
         <a class="cov-tile" href="#doppio-generators-water-generator" style="--c:hsl(120 70% 42%);--grow:2648" title="Water generator — 100&#10;Status: done&#10;Tests: 12&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Water generator</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-generators-nature-generator" style="--c:hsl(120 70% 42%);--grow:15791" title="Nature generator — 100&#10;Status: done&#10;Tests: 58&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Nature generator</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-generators-nature-generator" style="--c:hsl(120 70% 42%);--grow:15888" title="Nature generator — 100&#10;Status: done&#10;Tests: 58&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Nature generator</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-generators-texture-generator" style="--c:hsl(98 70% 42%);--grow:2063" title="Texture generator — 81&#10;Status: partial&#10;Tests: 7&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Texture generator</span><span class="cov-tile__score">81</span></a>
         <a class="cov-tile" href="#doppio-generators-recipes" style="--c:hsl(98 70% 42%);--grow:1154" title="Generator recipes — 81&#10;Status: partial&#10;Tests: 16&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Generator recipes</span><span class="cov-tile__score">81</span></a>
         <a class="cov-tile" href="#doppio-generators-world-composer" style="--c:hsl(84 70% 42%);--grow:4395" title="World Composer — 70&#10;Status: partial&#10;Tests: 10&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">World Composer</span><span class="cov-tile__score">70</span></a>
@@ -349,7 +349,7 @@
         <a class="cov-tile" href="#doppio-scripting-tools-dryad-nodes" style="--c:hsl(120 70% 42%);--grow:4610" title="Dryad nodes — 100&#10;Status: done&#10;Tests: 24&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Dryad nodes</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:7966">
+    <div class="cov-area" style="--grow:8070">
       <div class="cov-area__head" style="--c:hsl(117 70% 42%)"><a href="#doppio-assets-project">Assets and projects</a><span>97</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-assets-project-project-manager" style="--c:hsl(120 70% 42%);--grow:1302" title="Project manager — 100&#10;Status: done&#10;Tests: 6&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Project manager</span><span class="cov-tile__score">100</span></a>
@@ -357,22 +357,22 @@
         <a class="cov-tile" href="#doppio-assets-project-asset-picker" style="--c:hsl(80 70% 42%);--grow:652" title="Asset fields — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Asset fields</span><span class="cov-tile__score">67</span></a>
         <a class="cov-tile" href="#doppio-assets-project-asset-wizard" style="--c:hsl(120 70% 42%);--grow:829" title="Assets wizard — 100&#10;Status: done&#10;Tests: 7&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Assets wizard</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-assets-project-file-browser" style="--c:hsl(120 70% 42%);--grow:854" title="File browser — 100&#10;Status: done&#10;Tests: 11&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">File browser</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-assets-project-example-projects" style="--c:hsl(120 70% 42%);--grow:2651" title="Example projects — 100&#10;Status: done&#10;Tests: 17&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Example projects</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-assets-project-example-projects" style="--c:hsl(120 70% 42%);--grow:2755" title="Example projects — 100&#10;Status: done&#10;Tests: 18&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Example projects</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:32625">
+    <div class="cov-area" style="--grow:32826">
       <div class="cov-area__head" style="--c:hsl(109 70% 42%)"><a href="#doppio-automation">Automation</a><span>91</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-automation-headless-driver" style="--c:hsl(117 70% 42%);--grow:4114" title="Headless driver — 98&#10;Status: done&#10;Tests: 13&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Headless driver</span><span class="cov-tile__score">98</span></a>
-        <a class="cov-tile" href="#doppio-automation-agent-bridge" style="--c:hsl(80 70% 42%);--grow:4292" title="Agent bridge — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Agent bridge</span><span class="cov-tile__score">67</span></a>
-        <a class="cov-tile" href="#doppio-automation-ui-ids" style="--c:hsl(85 70% 42%);--grow:4944" title="Widget ids — 71&#10;Status: done&#10;Tests: 2&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Widget ids</span><span class="cov-tile__score">71</span></a>
-        <a class="cov-tile" href="#doppio-automation-ui-tests" style="--c:hsl(120 70% 42%);--grow:19275" title="UI test suite — 100&#10;Status: done&#10;Tests: 369&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">UI test suite</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-automation-agent-bridge" style="--c:hsl(80 70% 42%);--grow:4319" title="Agent bridge — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Agent bridge</span><span class="cov-tile__score">67</span></a>
+        <a class="cov-tile" href="#doppio-automation-ui-ids" style="--c:hsl(85 70% 42%);--grow:4959" title="Widget ids — 71&#10;Status: done&#10;Tests: 2&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Widget ids</span><span class="cov-tile__score">71</span></a>
+        <a class="cov-tile" href="#doppio-automation-ui-tests" style="--c:hsl(120 70% 42%);--grow:19434" title="UI test suite — 100&#10;Status: done&#10;Tests: 371&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">UI test suite</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:8846">
+    <div class="cov-area" style="--grow:8960">
       <div class="cov-area__head" style="--c:hsl(103 70% 42%)"><a href="#doppio-engine-bindings">Engine bindings</a><span>86</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#doppio-engine-bindings-capi-core" style="--c:hsl(99 70% 42%);--grow:6713" title="C ABI bindings — 83&#10;Status: done&#10;Tests: 11&#10;Line coverage: no data&#10;Docs: 2"><span class="cov-tile__name">C ABI bindings</span><span class="cov-tile__score">83</span></a>
+        <a class="cov-tile" href="#doppio-engine-bindings-capi-core" style="--c:hsl(99 70% 42%);--grow:6827" title="C ABI bindings — 83&#10;Status: done&#10;Tests: 11&#10;Line coverage: no data&#10;Docs: 2"><span class="cov-tile__name">C ABI bindings</span><span class="cov-tile__score">83</span></a>
         <a class="cov-tile" href="#doppio-engine-bindings-animation-bindings" style="--c:hsl(120 70% 42%);--grow:541" title="Animation bindings — 100&#10;Status: done&#10;Tests: 4&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Animation bindings</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-engine-bindings-material-bindings" style="--c:hsl(120 70% 42%);--grow:432" title="Material bindings — 100&#10;Status: done&#10;Tests: 8&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Material bindings</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-engine-bindings-terrain-water-bindings" style="--c:hsl(80 70% 42%);--grow:311" title="Terrain and water bindings — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 2"><span class="cov-tile__name">Terrain and water bindings</span><span class="cov-tile__score">67</span></a>
@@ -381,28 +381,28 @@
     </div>
   </div>
 </section>
-<section class="cov-branch" style="--grow:1103">
-  <header class="cov-branch__head" style="--c:hsl(70 70% 42%)"><a href="#cafpack">caf-pack</a><span>58</span></header>
+<section class="cov-branch" style="--grow:150">
+  <header class="cov-branch__head" style="--c:hsl(78 70% 42%)"><a href="#cafpack">caf-pack</a><span>65</span></header>
   <div class="cov-branch__areas">
-    <div class="cov-area" style="--grow:634">
-      <div class="cov-area__head" style="--c:hsl(73 70% 42%)"><a href="#cafpack-packing">Packing</a><span>61</span></div>
+    <div class="cov-area" style="--grow:150">
+      <div class="cov-area__head" style="--c:hsl(81 70% 42%)"><a href="#cafpack-packing">Packing</a><span>68</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#cafpack-packing-cli" style="--c:hsl(60 70% 42%);--grow:150" title="Command line — 50&#10;Status: done&#10;Tests: 0&#10;Line coverage: 0%&#10;Docs: 1"><span class="cov-tile__name">Command line</span><span class="cov-tile__score">50</span></a>
-        <a class="cov-tile" href="#cafpack-packing-packer" style="--c:hsl(113 70% 42%);--grow:174" title="Packer — 94&#10;Status: done&#10;Tests: 2&#10;Line coverage: 76%&#10;Docs: 2"><span class="cov-tile__name">Packer</span><span class="cov-tile__score">94</span></a>
-        <a class="cov-tile" href="#cafpack-packing-registry" style="--c:hsl(116 70% 42%);--grow:150" title="Processor registry — 97&#10;Status: done&#10;Tests: 2&#10;Line coverage: 88%&#10;Docs: 1"><span class="cov-tile__name">Processor registry</span><span class="cov-tile__score">97</span></a>
-        <a class="cov-tile" href="#cafpack-packing-reader" style="--c:hsl(37 70% 42%);--grow:150" title="Package reader — 31&#10;Status: partial&#10;Tests: 0&#10;Line coverage: 0%&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Package reader</span><span class="cov-tile__score">31</span></a>
+        <a class="cov-tile" href="#cafpack-packing-cli" style="--c:hsl(80 70% 42%);--grow:150" title="Command line — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Command line</span><span class="cov-tile__score">67</span></a>
+        <a class="cov-tile" href="#cafpack-packing-packer" style="--c:hsl(120 70% 42%);--grow:150" title="Packer — 100&#10;Status: done&#10;Tests: 2&#10;Line coverage: no data&#10;Docs: 2"><span class="cov-tile__name">Packer</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#cafpack-packing-registry" style="--c:hsl(120 70% 42%);--grow:150" title="Processor registry — 100&#10;Status: done&#10;Tests: 2&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Processor registry</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#cafpack-packing-reader" style="--c:hsl(52 70% 42%);--grow:150" title="Package reader — 43&#10;Status: partial&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Package reader</span><span class="cov-tile__score">43</span></a>
         <a class="cov-tile" href="#cafpack-packing-format-types" style="--c:hsl(92 70% 42%);--grow:150" title="Format types — 76&#10;Status: partial&#10;Tests: 11&#10;Line coverage: no data&#10;Docs: 2&#10;Open issues: 1"><span class="cov-tile__name">Format types</span><span class="cov-tile__score">76</span></a>
-        <a class="cov-tile" href="#cafpack-packing-header-generator" style="--c:hsl(60 70% 42%);--grow:150" title="ID header — 50&#10;Status: done&#10;Tests: 0&#10;Line coverage: 0%&#10;Docs: 1"><span class="cov-tile__name">ID header</span><span class="cov-tile__score">50</span></a>
+        <a class="cov-tile" href="#cafpack-packing-header-generator" style="--c:hsl(80 70% 42%);--grow:150" title="ID header — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">ID header</span><span class="cov-tile__score">67</span></a>
         <a class="cov-tile cov-tile--planned" href="#cafpack-packing-external-export" style="--c:hsl(24 70% 42%);--grow:150" title="External tool export — 20&#10;Status: planned&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">External tool export</span><span class="cov-tile__score">20</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:469">
-      <div class="cov-area__head" style="--c:hsl(66 70% 42%)"><a href="#cafpack-processors">Processors</a><span>55</span></div>
+    <div class="cov-area" style="--grow:150">
+      <div class="cov-area__head" style="--c:hsl(75 70% 42%)"><a href="#cafpack-processors">Processors</a><span>63</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#cafpack-processors-processor-interface" style="--c:hsl(68 70% 42%);--grow:150" title="Processor interface — 56&#10;Status: done&#10;Tests: 0&#10;Line coverage: 25%&#10;Docs: 1"><span class="cov-tile__name">Processor interface</span><span class="cov-tile__score">56</span></a>
-        <a class="cov-tile" href="#cafpack-processors-texture" style="--c:hsl(56 70% 42%);--grow:150" title="Texture processor — 46&#10;Status: done&#10;Tests: 0&#10;Line coverage: 6%&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Texture processor</span><span class="cov-tile__score">46</span></a>
-        <a class="cov-tile" href="#cafpack-processors-mesh" style="--c:hsl(77 70% 42%);--grow:226" title="Mesh processor — 64&#10;Status: done&#10;Tests: 0&#10;Line coverage: 77%&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Mesh processor</span><span class="cov-tile__score">64</span></a>
-        <a class="cov-tile" href="#cafpack-processors-audio" style="--c:hsl(56 70% 42%);--grow:150" title="Audio processor — 47&#10;Status: done&#10;Tests: 0&#10;Line coverage: 7%&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Audio processor</span><span class="cov-tile__score">47</span></a>
+        <a class="cov-tile" href="#cafpack-processors-processor-interface" style="--c:hsl(80 70% 42%);--grow:150" title="Processor interface — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Processor interface</span><span class="cov-tile__score">67</span></a>
+        <a class="cov-tile" href="#cafpack-processors-texture" style="--c:hsl(74 70% 42%);--grow:150" title="Texture processor — 62&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Texture processor</span><span class="cov-tile__score">62</span></a>
+        <a class="cov-tile" href="#cafpack-processors-mesh" style="--c:hsl(74 70% 42%);--grow:150" title="Mesh processor — 62&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Mesh processor</span><span class="cov-tile__score">62</span></a>
+        <a class="cov-tile" href="#cafpack-processors-audio" style="--c:hsl(74 70% 42%);--grow:150" title="Audio processor — 62&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Audio processor</span><span class="cov-tile__score">62</span></a>
       </div>
     </div>
   </div>
@@ -593,14 +593,14 @@ Heightfield terrain: storage and loading, mesh and LOD, sculpting, material pain
 </tbody>
 </table>
 
-<h3 id="caffeine-vegetation">Vegetation <span class="cov-score" style="--c:hsl(93 70% 42%)">77</span></h3>
+<h3 id="caffeine-vegetation">Vegetation <span class="cov-score" style="--c:hsl(93 70% 42%)">78</span></h3>
 
 Plants and rocks on terrain: deterministic scatter, painted and procedural vegetation, and its GPU-driven draw with levels of detail.
 
 <table class="cov-table">
 <thead><tr><th>Item</th><th>Score</th><th>Status</th><th>Tests</th><th>Line coverage</th><th>Docs</th><th>Files</th></tr></thead>
 <tbody>
-<tr id="caffeine-vegetation-vegetation-data"><td><strong>Terrain vegetation</strong><br><span class="cov-muted">Species palettes, painted and procedural placement per chunk, canopy maps and vegetation strokes stored as terrain data.</span></td><td><span class="cov-score" style="--c:hsl(102 70% 42%)">85</span></td><td>partial</td><td>29</td><td>97%</td><td><a href="../doppio/terrain-editing/terrain-editing-phase-3.md">terrain-editing-phase-3</a>, <a href="../doppio/terrain-editing/terrain-editing-phase-4.md">terrain-editing-phase-4</a></td><td>8</td></tr>
+<tr id="caffeine-vegetation-vegetation-data"><td><strong>Terrain vegetation</strong><br><span class="cov-muted">Species palettes, painted and procedural placement per chunk, canopy maps and vegetation strokes stored as terrain data.</span></td><td><span class="cov-score" style="--c:hsl(102 70% 42%)">85</span></td><td>partial</td><td>33</td><td>97%</td><td><a href="../doppio/terrain-editing/terrain-editing-phase-3.md">terrain-editing-phase-3</a>, <a href="../doppio/terrain-editing/terrain-editing-phase-4.md">terrain-editing-phase-4</a></td><td>8</td></tr>
 <tr id="caffeine-vegetation-vegetation-gpu"><td><strong>GPU vegetation draw</strong><br><span class="cov-muted">Pools plant instances per chunk and culls, picks LOD and draws them on the GPU, including the sun&#x27;s cascades.</span></td><td><span class="cov-score" style="--c:hsl(63 70% 42%)">52</span></td><td>partial</td><td>6</td><td>5%</td><td><a href="../doppio/terrain-editing/terrain-vegetation-gpu.md">terrain-vegetation-gpu</a>, <a href="../assets/vegetation-kit.md">vegetation-kit</a></td><td>2</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Open issues:</strong><ul><li>Spot and point lights cast no vegetation shadows.</li><li>Planar reflections do not draw vegetation.</li></ul></td></tr>
 <tr id="caffeine-vegetation-vegetation-lod"><td><strong>Vegetation LOD</strong><br><span class="cov-muted">Builds coarser copies of a species&#x27; mesh from its cluster hierarchy and thins loose leaves for distant plants.</span></td><td><span class="cov-score" style="--c:hsl(119 70% 42%)">99</span></td><td>done</td><td>4</td><td>97%</td><td><a href="../doppio/terrain-editing/terrain-vegetation-gpu.md">terrain-vegetation-gpu</a></td><td>2</td></tr>
@@ -799,7 +799,7 @@ Stable binary interfaces into the engine: the C ABI the Rust editor uses, the ed
 <table class="cov-table">
 <thead><tr><th>Item</th><th>Score</th><th>Status</th><th>Tests</th><th>Line coverage</th><th>Docs</th><th>Files</th></tr></thead>
 <tbody>
-<tr id="caffeine-capi-plugins-engine-c-api"><td><strong>Engine C API</strong><br><span class="cov-muted">Session-based C ABI to load, edit, render and save scenes, materials and assets from another language.</span></td><td><span class="cov-score" style="--c:hsl(111 70% 42%)">93</span></td><td>done</td><td>44</td><td>71%</td><td><a href="../api/headless-engine-api.md">headless-engine-api</a>, <a href="../api/README.md">api</a></td><td>2</td></tr>
+<tr id="caffeine-capi-plugins-engine-c-api"><td><strong>Engine C API</strong><br><span class="cov-muted">Session-based C ABI to load, edit, render and save scenes, materials and assets from another language.</span></td><td><span class="cov-score" style="--c:hsl(111 70% 42%)">93</span></td><td>done</td><td>45</td><td>71%</td><td><a href="../api/headless-engine-api.md">headless-engine-api</a>, <a href="../api/README.md">api</a></td><td>2</td></tr>
 <tr id="caffeine-capi-plugins-world-composer-api"><td><strong>World Composer API</strong><br><span class="cov-muted">Session-free C functions that build and query World Composer compositions.</span></td><td><span class="cov-score" style="--c:hsl(103 70% 42%)">86</span></td><td>done</td><td>1</td><td>95%</td><td><a href="../doppio/world-composition.md">world-composition</a></td><td>1</td></tr>
 <tr id="caffeine-capi-plugins-plugin-sdk"><td><strong>Editor plugin SDK</strong><br><span class="cov-muted">Public C++ headers editor plugins build against: plugin entry points, host services and the UI bridge.</span></td><td><span class="cov-score" style="--c:hsl(52 70% 42%)">43</span></td><td>partial</td><td>0</td><td>no data</td><td><a href="../plugins/README.md">plugins</a>, <a href="../plugins/writing-a-plugin.md">writing-a-plugin</a>, <a href="../plugins/service-registry.md">service-registry</a>, <a href="../editor/plugin-sdk.md">plugin-sdk</a></td><td>3</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Open issues:</strong><ul><li>Only the archived C++ editor loads these plugins; the Rust Doppio does not.</li></ul></td></tr>
@@ -881,7 +881,7 @@ Panes that edit how the scene looks, sounds and performs: environment, grading, 
 </tbody>
 </table>
 
-<h3 id="doppio-terrain-editing">Terrain editing <span class="cov-score" style="--c:hsl(115 70% 42%)">96</span></h3>
+<h3 id="doppio-terrain-editing">Terrain editing <span class="cov-score" style="--c:hsl(116 70% 42%)">96</span></h3>
 
 Tools that change a terrain in the scene: sculpting, painting, vegetation, paths and scatter.
 
@@ -890,7 +890,7 @@ Tools that change a terrain in the scene: sculpting, painting, vegetation, paths
 <tbody>
 <tr id="doppio-terrain-editing-sculpt"><td><strong>Terrain brush</strong><br><span class="cov-muted">The brush library, the sculpting tool, the ground cursor and the terrain data format.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>13</td><td>no data</td><td><a href="../doppio/terrain-editing/terrain-editing-phase-1.md">terrain-editing-phase-1</a>, <a href="../doppio/terrain-editing/terrain-editing-phase-0.md">terrain-editing-phase-0</a></td><td>6</td></tr>
 <tr id="doppio-terrain-editing-paint"><td><strong>Terrain paint</strong><br><span class="cov-muted">The material palette of a terrain, the paint brush and auto-layering.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>7</td><td>no data</td><td><a href="../doppio/terrain-editing/terrain-editing-phase-2.md">terrain-editing-phase-2</a></td><td>3</td></tr>
-<tr id="doppio-terrain-editing-vegetation"><td><strong>Terrain vegetation</strong><br><span class="cov-muted">The species palette, the vegetation brush and species made from nature recipes.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>8</td><td>no data</td><td><a href="../doppio/terrain-editing/terrain-editing-phase-3.md">terrain-editing-phase-3</a>, <a href="../doppio/terrain-editing/terrain-editing-phase-4.md">terrain-editing-phase-4</a>, <a href="../doppio/terrain-editing/terrain-vegetation-gpu.md">terrain-vegetation-gpu</a></td><td>3</td></tr>
+<tr id="doppio-terrain-editing-vegetation"><td><strong>Terrain vegetation</strong><br><span class="cov-muted">The species palette, the vegetation brush and species made from nature recipes.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>8</td><td>no data</td><td><a href="../doppio/terrain-editing/terrain-editing-phase-3.md">terrain-editing-phase-3</a>, <a href="../doppio/terrain-editing/terrain-editing-phase-4.md">terrain-editing-phase-4</a>, <a href="../doppio/terrain-editing/terrain-vegetation-gpu.md">terrain-vegetation-gpu</a>, <a href="../doppio/terrain-editing/terrain-vegetation-guide.md">terrain-vegetation-guide</a></td><td>3</td></tr>
 <tr id="doppio-terrain-editing-paths"><td><strong>Terrain paths</strong><br><span class="cov-muted">Roads and rivers drawn on a terrain, with their overlay in the viewport.</span></td><td><span class="cov-score" style="--c:hsl(98 70% 42%)">81</span></td><td>partial</td><td>7</td><td>no data</td><td><a href="../doppio/terrain-editing/terrain-editing-phase-5-paths.md">terrain-editing-phase-5-paths</a></td><td>3</td></tr>
 <tr id="doppio-terrain-editing-scatter"><td><strong>Scatter</strong><br><span class="cov-muted">Scatter plan files and the action that places them on a terrain.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>4</td><td>no data</td><td><a href="../doppio/photoreal-world-roadmap.md">photoreal-world-roadmap</a></td><td>2</td></tr>
 </tbody>
@@ -956,7 +956,7 @@ Projects, the asset browser, asset fields and picker, the import wizard, the fil
 <tr id="doppio-assets-project-asset-picker"><td><strong>Asset fields</strong><br><span class="cov-muted">Asset path fields, the shared asset picker overlay and resolving references through the engine.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>done</td><td>0</td><td>no data</td><td><a href="../assets/asset-manager.md">asset-manager</a></td><td>4</td></tr>
 <tr id="doppio-assets-project-asset-wizard"><td><strong>Assets wizard</strong><br><span class="cov-muted">Creating assets from templates, importing files and packing the raw tree with caf-pack.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>7</td><td>no data</td><td><a href="../assets/asset-pipeline.md">asset-pipeline</a></td><td>2</td></tr>
 <tr id="doppio-assets-project-file-browser"><td><strong>File browser</strong><br><span class="cov-muted">Doppio&#x27;s own picker for files and folders on the computer, used by the import queue.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>11</td><td>no data</td><td><a href="../doppio/rust-ui.md">rust-ui</a></td><td>3</td></tr>
-<tr id="doppio-assets-project-example-projects"><td><strong>Example projects</strong><br><span class="cov-muted">The example projects of the Project Manager, built by playing editor steps.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>17</td><td>no data</td><td><a href="../doppio/example-projects.md">example-projects</a></td><td>7</td></tr>
+<tr id="doppio-assets-project-example-projects"><td><strong>Example projects</strong><br><span class="cov-muted">The example projects of the Project Manager, built by playing editor steps.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>18</td><td>no data</td><td><a href="../doppio/example-projects.md">example-projects</a></td><td>7</td></tr>
 </tbody>
 </table>
 
@@ -970,7 +970,7 @@ Headless driving of the real editor, the MCP agent bridge, widget ids and the UI
 <tr id="doppio-automation-headless-driver"><td><strong>Headless driver</strong><br><span class="cov-muted">The doppio-headless CLI: scripted actions, state snapshots, annotated screenshots and recordings without a window.</span></td><td><span class="cov-score" style="--c:hsl(117 70% 42%)">98</span></td><td>done</td><td>13</td><td>no data</td><td><a href="../doppio/headless-testing.md">headless-testing</a></td><td>10</td></tr>
 <tr id="doppio-automation-agent-bridge"><td><strong>Agent bridge</strong><br><span class="cov-muted">The MCP bridge that exposes the widget tree and scene operations to an agent.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>done</td><td>0</td><td>no data</td><td><a href="../doppio/README.md">doppio</a></td><td>1</td></tr>
 <tr id="doppio-automation-ui-ids"><td><strong>Widget ids</strong><br><span class="cov-muted">The hierarchical group.subgroup.object ids every addressable widget uses.</span></td><td><span class="cov-score" style="--c:hsl(85 70% 42%)">71</span></td><td>done</td><td>2</td><td>no data</td><td><a href="../editor/ui-reference.md">ui-reference</a></td><td>1</td></tr>
-<tr id="doppio-automation-ui-tests"><td><strong>UI test suite</strong><br><span class="cov-muted">Playwright-style tests that click and type through the real widget tree.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>369</td><td>no data</td><td><a href="../editor/test-automation.md">test-automation</a></td><td>1</td></tr>
+<tr id="doppio-automation-ui-tests"><td><strong>UI test suite</strong><br><span class="cov-muted">Playwright-style tests that click and type through the real widget tree.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>371</td><td>no data</td><td><a href="../editor/test-automation.md">test-automation</a></td><td>1</td></tr>
 </tbody>
 </table>
 
@@ -989,42 +989,42 @@ The doppio-engine crate: safe Rust bindings to the Caffeine C ABI.
 </tbody>
 </table>
 
-<h2 id="cafpack">caf-pack <span class="cov-score" style="--c:hsl(70 70% 42%)">58</span></h2>
+<h2 id="cafpack">caf-pack <span class="cov-score" style="--c:hsl(78 70% 42%)">65</span></h2>
 
 The asset packer: turns textures, meshes and audio into .caf packages and generates the headers the game reads them with.
 
-<h3 id="cafpack-packing">Packing <span class="cov-score" style="--c:hsl(73 70% 42%)">61</span></h3>
+<h3 id="cafpack-packing">Packing <span class="cov-score" style="--c:hsl(81 70% 42%)">68</span></h3>
 
 The caf-pack CLI, the packer that writes .cap packages, the processor registry, the reader, the format types and the ID header generator.
 
 <table class="cov-table">
 <thead><tr><th>Item</th><th>Score</th><th>Status</th><th>Tests</th><th>Line coverage</th><th>Docs</th><th>Files</th></tr></thead>
 <tbody>
-<tr id="cafpack-packing-cli"><td><strong>Command line</strong><br><span class="cov-muted">The caf-pack command: input folder, output package, ID header and compression flags.</span></td><td><span class="cov-score" style="--c:hsl(60 70% 42%)">50</span></td><td>done</td><td>0</td><td>0%</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>1</td></tr>
-<tr id="cafpack-packing-packer"><td><strong>Packer</strong><br><span class="cov-muted">Walks the input tree, skips editor-only sources, processes each file and writes the .cap with optional zstd.</span></td><td><span class="cov-score" style="--c:hsl(113 70% 42%)">94</span></td><td>done</td><td>2</td><td>76%</td><td><a href="../architecture/cafpack.md">cafpack</a>, <a href="../assets/asset-pipeline.md">asset-pipeline</a></td><td>2</td></tr>
-<tr id="cafpack-packing-registry"><td><strong>Processor registry</strong><br><span class="cov-muted">Finds the processor for a file and decides which generator recipes and graph sidecars are editor-only.</span></td><td><span class="cov-score" style="--c:hsl(116 70% 42%)">97</span></td><td>done</td><td>2</td><td>88%</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>2</td></tr>
-<tr id="cafpack-packing-reader"><td><strong>Package reader</strong><br><span class="cov-muted">Reads the entries of a .cap package back.</span></td><td><span class="cov-score" style="--c:hsl(37 70% 42%)">31</span></td><td>partial</td><td>0</td><td>0%</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>2</td></tr>
+<tr id="cafpack-packing-cli"><td><strong>Command line</strong><br><span class="cov-muted">The caf-pack command: input folder, output package, ID header and compression flags.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>done</td><td>0</td><td>no data</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>0</td></tr>
+<tr id="cafpack-packing-packer"><td><strong>Packer</strong><br><span class="cov-muted">Walks the input tree, skips editor-only sources, processes each file and writes the .cap with optional zstd.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>2</td><td>no data</td><td><a href="../architecture/cafpack.md">cafpack</a>, <a href="../assets/asset-pipeline.md">asset-pipeline</a></td><td>0</td></tr>
+<tr id="cafpack-packing-registry"><td><strong>Processor registry</strong><br><span class="cov-muted">Finds the processor for a file and decides which generator recipes and graph sidecars are editor-only.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>2</td><td>no data</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>0</td></tr>
+<tr id="cafpack-packing-reader"><td><strong>Package reader</strong><br><span class="cov-muted">Reads the entries of a .cap package back.</span></td><td><span class="cov-score" style="--c:hsl(52 70% 42%)">43</span></td><td>partial</td><td>0</td><td>no data</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>0</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Open issues:</strong><ul><li>cafpack.md marks &#x27;CapLoader via Reader&#x27; as done, but no CapLoader exists and nothing outside caf-pack uses Reader.</li></ul></td></tr>
-<tr id="cafpack-packing-format-types"><td><strong>Format types</strong><br><span class="cov-muted">The .caf and .cap headers, entries and asset types shared with the engine.</span></td><td><span class="cov-score" style="--c:hsl(92 70% 42%)">76</span></td><td>partial</td><td>11</td><td>no data</td><td><a href="../assets/caf-format.md">caf-format</a>, <a href="../architecture/cafpack.md">cafpack</a></td><td>2</td></tr>
+<tr id="cafpack-packing-format-types"><td><strong>Format types</strong><br><span class="cov-muted">The .caf and .cap headers, entries and asset types shared with the engine.</span></td><td><span class="cov-score" style="--c:hsl(92 70% 42%)">76</span></td><td>partial</td><td>11</td><td>no data</td><td><a href="../assets/caf-format.md">caf-format</a>, <a href="../architecture/cafpack.md">cafpack</a></td><td>0</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Open issues:</strong><ul><li>The engine keeps its own copy in src/caffeine/core/io/CafTypes.hpp; unifying them is phase 2 of cafpack.md, still open.</li></ul></td></tr>
-<tr id="cafpack-packing-header-generator"><td><strong>ID header</strong><br><span class="cov-muted">Generates a C++ header with FNV-1a hashed asset IDs for the packed files.</span></td><td><span class="cov-score" style="--c:hsl(60 70% 42%)">50</span></td><td>done</td><td>0</td><td>0%</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>2</td></tr>
+<tr id="cafpack-packing-header-generator"><td><strong>ID header</strong><br><span class="cov-muted">Generates a C++ header with FNV-1a hashed asset IDs for the packed files.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>done</td><td>0</td><td>no data</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>0</td></tr>
 <tr id="cafpack-packing-external-export"><td><strong>External tool export</strong><br><span class="cov-muted">Exporting from external art tools straight to caf-pack, phase 4 of cafpack.md and not started.</span></td><td><span class="cov-score" style="--c:hsl(24 70% 42%)">20</span></td><td>planned</td><td>0</td><td>no data</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>0</td></tr>
 </tbody>
 </table>
 
-<h3 id="cafpack-processors">Processors <span class="cov-score" style="--c:hsl(66 70% 42%)">55</span></h3>
+<h3 id="cafpack-processors">Processors <span class="cov-score" style="--c:hsl(75 70% 42%)">63</span></h3>
 
 Converters that turn raw textures, meshes and audio into .caf payloads.
 
 <table class="cov-table">
 <thead><tr><th>Item</th><th>Score</th><th>Status</th><th>Tests</th><th>Line coverage</th><th>Docs</th><th>Files</th></tr></thead>
 <tbody>
-<tr id="cafpack-processors-processor-interface"><td><strong>Processor interface</strong><br><span class="cov-muted">The AssetProcessor base every converter implements.</span></td><td><span class="cov-score" style="--c:hsl(68 70% 42%)">56</span></td><td>done</td><td>0</td><td>25%</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>2</td></tr>
-<tr id="cafpack-processors-texture"><td><strong>Texture processor</strong><br><span class="cov-muted">Decodes PNG files with libpng into RGBA texture payloads.</span></td><td><span class="cov-score" style="--c:hsl(56 70% 42%)">46</span></td><td>done</td><td>0</td><td>6%</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>2</td></tr>
+<tr id="cafpack-processors-processor-interface"><td><strong>Processor interface</strong><br><span class="cov-muted">The AssetProcessor base every converter implements.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>done</td><td>0</td><td>no data</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>0</td></tr>
+<tr id="cafpack-processors-texture"><td><strong>Texture processor</strong><br><span class="cov-muted">Decodes PNG files with libpng into RGBA texture payloads.</span></td><td><span class="cov-score" style="--c:hsl(74 70% 42%)">62</span></td><td>done</td><td>0</td><td>no data</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>0</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Open issues:</strong><ul><li>canProcess compares the extension case-sensitively, so .PNG files are not packed.</li></ul></td></tr>
-<tr id="cafpack-processors-mesh"><td><strong>Mesh processor</strong><br><span class="cov-muted">Converts OBJ files into mesh payloads.</span></td><td><span class="cov-score" style="--c:hsl(77 70% 42%)">64</span></td><td>done</td><td>0</td><td>77%</td><td><a href="../assets/mesh-loading.md">mesh-loading</a></td><td>2</td></tr>
+<tr id="cafpack-processors-mesh"><td><strong>Mesh processor</strong><br><span class="cov-muted">Converts OBJ files into mesh payloads.</span></td><td><span class="cov-score" style="--c:hsl(74 70% 42%)">62</span></td><td>done</td><td>0</td><td>no data</td><td><a href="../assets/mesh-loading.md">mesh-loading</a></td><td>0</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Open issues:</strong><ul><li>canProcess compares the extension case-sensitively, so .OBJ files are not packed.</li></ul></td></tr>
-<tr id="cafpack-processors-audio"><td><strong>Audio processor</strong><br><span class="cov-muted">Reads WAV files into audio payloads.</span></td><td><span class="cov-score" style="--c:hsl(56 70% 42%)">47</span></td><td>done</td><td>0</td><td>7%</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>2</td></tr>
+<tr id="cafpack-processors-audio"><td><strong>Audio processor</strong><br><span class="cov-muted">Reads WAV files into audio payloads.</span></td><td><span class="cov-score" style="--c:hsl(74 70% 42%)">62</span></td><td>done</td><td>0</td><td>no data</td><td><a href="../architecture/cafpack.md">cafpack</a></td><td>0</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Open issues:</strong><ul><li>canProcess compares the extension case-sensitively, so .WAV files are not packed.</li></ul></td></tr>
 </tbody>
 </table>
