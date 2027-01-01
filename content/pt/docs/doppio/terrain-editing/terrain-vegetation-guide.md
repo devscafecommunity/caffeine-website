@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Estável</span>
   <span class="doc-badge">Doppio</span>
-  <span>Última atualização: <time datetime="2026-12-31">2026-12-31</time></span>
+  <span>Última atualização: <time datetime="2027-01-01">2027-01-01</time></span>
   <a href="https://github.com/devscafecommunity/caffeine/blob/main/doppio/crates/ui/src/uikit/panels/terrain_vegetation.rs">Código</a>
 </div>
 
@@ -39,7 +39,8 @@ Pintar outra vez o mesmo modelo seleciona a sua espécie e refaz as variantes; n
 
 ## 2. Pintar
 
-Ligue **Brush on**, selecione uma espécie e arraste no terreno. Um arrasto é um passo de undo.
+Ligue **Brush on**, selecione uma espécie e arraste no terreno. Um arrasto é um passo de undo. O espaço de trabalho **Nature**
+(<kbd>Ctrl</kbd>+<kbd>3</kbd>) põe o Nature Generator ao lado deste separador, e o **Terrain** (<kbd>Ctrl</kbd>+<kbd>2</kbd>) junta-o às outras ferramentas de terreno.
 
 | Ferramenta | O que faz |
 |---|---|
@@ -55,6 +56,8 @@ Ligue **Brush on**, selecione uma espécie e arraste no terreno. Um arrasto é u
 
 ## 3. O que decide onde fica cada planta
 
+- O separador mostra a paleta, o pincel e a espécie selecionada. *Where it grows*, *How the ground changes it*,
+  *Arrangement* e *Terrain* começam fechadas: clique num cabeçalho para abrir.
 - **Per hectare** é a densidade com a tinta cheia e **Room** a distância que duas plantas guardam. Nada se sobrepõe.
 - **Priority** decide quem fica com um lugar que duas espécies querem. Dê à planta maior a prioridade mais alta: com prioridades
   iguais, uma espécie densa como um feto fica com quase todo o espaço das árvores pintadas com ela.

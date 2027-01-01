@@ -53,8 +53,8 @@ O workspace é uma única janela Iced dividida em quatro regiões encaixadas:
 - **Assets + Console** na doca inferior.
 
 Os separadores podem ser arrastados entre painéis; o guia de docking mostra o centro e
-as arestas. Os botões maximizam e restauram. Os presets são `Ctrl+1` (Default) e
-`Ctrl+2` (Viewport).
+as arestas. Os botões maximizam e restauram. Os espaços de trabalho da barra de topo são `Ctrl+1` a `Ctrl+6`
+(veja [Espaço de trabalho e tema](workspace-and-theme.md)).
 
 ## Painéis
 

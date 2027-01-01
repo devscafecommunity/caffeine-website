@@ -53,8 +53,8 @@ foco quando nada está selecionado.
     <tr><td>Rotate Tool</td><td><code>2</code></td><td>Gizmo de rotação.</td></tr>
     <tr><td>Scale Tool</td><td><code>3</code></td><td>Gizmo de escala.</td></tr>
     <tr><td>Terrain / Water / Nature / Texture Generator</td><td>—</td><td>Abre o separador do gerador correspondente.</td></tr>
-    <tr><td>Default Layout</td><td><code>Ctrl+1</code></td><td>Restaura a disposição padrão dos painéis.</td></tr>
-    <tr><td>Viewport Layout</td><td><code>Ctrl+2</code></td><td>Maximiza a área do viewport.</td></tr>
+    <tr><td>Scene Workspace</td><td><code>Ctrl+1</code></td><td>Abre o espaço de trabalho Scene, como o editor arranca. <code>Ctrl+2</code> a <code>Ctrl+6</code> abrem Terrain, Nature, Materials, World e Code.</td></tr>
+    <tr><td>Large Viewport</td><td><code>Ctrl+7</code></td><td>O espaço Scene com a maior parte da janela para o viewport.</td></tr>
   </tbody>
 </table>
 

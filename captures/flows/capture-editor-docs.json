@@ -29,8 +29,7 @@
 
     { "action": "reset", "fixture": "material", "preset": "Red Brick", "size": [1600, 900] },
     { "action": "wait", "ms": 6000, "real_time": true, "label": "let the live preview bake" },
-    { "action": "click", "target": "id:editor.menu.view" },
-    { "action": "click", "target": "id:editor.layout.default", "label": "restore the default workspace" },
+    { "action": "click", "target": "id:editor.workspace.materials", "label": "open the Materials workspace" },
     { "action": "click", "target": "id:editor.pane.tab.generator" },
     { "action": "wait", "ms": 300 },
     { "action": "screenshot", "name": "material-generator" },

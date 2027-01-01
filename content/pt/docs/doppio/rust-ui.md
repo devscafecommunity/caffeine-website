@@ -61,11 +61,10 @@ doppio/
   `checkbox`, `pick_list`, `slider` ou `button` em `uikit/panels/`.
 - Os crates de UI nunca tocam em FFI diretamente: só o `doppio-engine` carrega a
   biblioteca partilhada.
-- um layout `PaneGrid` de quatro regiões: Hierarchy à esquerda; Viewport (+ Material,
-  Texture e outros geradores, Texture Set, Script, Dryad Nodes) ao centro;
-  Material, Nature, Water e Terrain são editores, por isso são separadores do espaço de trabalho central); Inspector
-  (+ Profiler, Photon, Environment, Audio) sozinho à direita, só o que fica aberto enquanto se trabalha; e uma doca inferior ao estilo Project
-  com **Assets** (árvore de pastas + grelha de ficheiros) junto à Console, alta o bastante para manter a Hierarchy curta (uma faixa de separadores mais larga do que o painel desliza para os lados e o painel larga o botão de dividir, por isso os separadores nunca se escondem);
+- um layout `PaneGrid` de quatro regiões definido por **espaços de trabalho** (`windows/main/layouts.rs`): Hierarchy à esquerda; o trabalho ao
+  centro (sempre com o Viewport); as suas definições à direita (sempre com o Inspector); e uma doca inferior ao estilo Project com
+  **Assets** (árvore de pastas + grelha de ficheiros) junto à Console. Seis espaços de trabalho (Scene, Terrain, Nature, Materials, World, Code) abrem
+  cada um só os painéis que um tipo de trabalho precisa; qualquer outro painel abre pelo menu View ou por `Ctrl+P` e fica junto do Viewport ou do Inspector (uma faixa de separadores mais larga do que o painel desliza para os lados e o painel larga o botão de dividir, por isso os separadores nunca se escondem);
 - **docking**: arrastar um separador para fora do seu cabeçalho mostra guias em todos os painéis
   (`uikit/components/dock_overlay.rs`): o centro adiciona o separador ao grupo desse painel,
   as guias dos bordos dividem o painel e fixam-no nesse lado. Os painéis têm também
@@ -670,7 +669,7 @@ ancora-se à entrada mais recente.
 | `W` / `A` / `S` / `D` | voar ao longo da vista / deslocar lateralmente |
 | `Q` / `E` | voar para baixo / para cima |
 | `Shift` | aumentar a velocidade de voo |
-| `Ctrl+1` / `Ctrl+2` | layout de painéis por omissão / de viewport |
+| `Ctrl+1` a `Ctrl+6` / `Ctrl+7` | os espaços de trabalho Scene, Terrain, Nature, Materials, World e Code / viewport grande |
 | clique direito numa linha da hierarchy | menu de contexto add / focus / delete |
 | duplo clique numa linha da hierarchy ou no viewport | focar a seleção |
 | arrastar à esquerda / arrastar à direita / roda | orbitar / pan / zoom |

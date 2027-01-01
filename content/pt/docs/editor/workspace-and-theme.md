@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Doppio</span>
-  <span>Verificado em: <time datetime="2026-11-18">2026-11-18</time></span>
+  <span>Verificado em: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Fonte: <a href="https://github.com/devscafecommunity/caffeine/blob/main/doppio/crates/ui/src/uikit/theme.rs"><code>uikit/theme.rs</code></a></span>
 </div>
 
@@ -51,22 +51,25 @@ Os painéis compõem componentes. `scripts/check-rust-ui.sh` rejeita widgets cru
 
 ## Layout e docking
 
-O `PaneGrid` padrão é construído a partir de quatro regiões:
+Seis **espaços de trabalho** decidem que painéis estão abertos. Cada um abre só o que um tipo de trabalho precisa, por isso
+nenhuma faixa de separadores fica comprida ao ponto de cortar os títulos; escolha um na barra de topo, ao lado dos menus, ou pelo atalho:
 
-1. **Hierarchy** à esquerda.
-2. Um **grupo central** com Viewport, Material Generator, Texture Generator, Texture
-   Set, Script e Dryad Nodes.
-3. Um **grupo direito** com Inspector, Material, Nature, Water e Terrain.
-4. Um **grupo inferior** com Assets e Console.
+| Espaço de trabalho | Atalho | Centro | Coluna da direita |
+|---|---|---|---|
+| **Scene** (no arranque) | `Ctrl+1` | Viewport, Gameplay, Camera | Inspector, Environment, Photon, Color Grading |
+| **Terrain** | `Ctrl+2` | Viewport, Terrain | Terrain Brush, Terrain Paint, Terrain Vegetation, Terrain Path, Inspector |
+| **Nature** | `Ctrl+3` | Nature, Viewport | Terrain Vegetation, Inspector |
+| **Materials** | `Ctrl+4` | Viewport, Material Generator, Texture Generator, Texture Set | Material, Inspector |
+| **World** | `Ctrl+5` | World, Viewport, Water | Inspector, Environment |
+| **Code** | `Ctrl+6` | Script, Dryad Nodes, Viewport | Inspector |
+
+Todos mantêm a **Hierarchy** à esquerda e os **Assets** junto à **Console** em baixo. Um painel que um espaço de trabalho
+não abre (Profiler, Performance, Audio, os separadores de animação...) está a uma entrada do menu View ou a uma pesquisa
+em <kbd>Ctrl</kbd>+<kbd>P</kbd>, e junta-se ao painel a que pertence. **Large Viewport** (`Ctrl+7`, menu View) é o espaço
+Scene com a maior parte da janela para a imagem. Abrir um espaço de trabalho substitui o que a doca tinha.
 
 Arraste um separador pelo cabeçalho para mostrar os guias de docking: o centro
-adiciona ao painel de destino, uma aresta divide o painel. Os botões maximizam e
-restauram. Os presets estão no menu View:
-
-| Preset | Atalho | Resultado |
-|---|---|---|
-| Default Layout | `Ctrl+1` | Hierarchy à esquerda, ferramentas ao centro/direita, Assets + Console em baixo |
-| Viewport Layout | `Ctrl+2` | Dá a maior parte da janela ao viewport |
+adiciona ao painel de destino, uma aresta divide o painel. Os botões maximizam e restauram.
 
 O layout Rust é estado de sessão; não é escrito em `workspace.json`. O
 `Caffeine::Workspace` legado em ImGui continua a persistir

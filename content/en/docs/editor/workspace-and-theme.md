@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Doppio</span>
-  <span>Last verified: <time datetime="2026-11-18">2026-11-18</time></span>
+  <span>Last verified: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Source: <a href="https://github.com/devscafecommunity/caffeine/blob/main/doppio/crates/ui/src/uikit/theme.rs"><code>uikit/theme.rs</code></a></span>
 </div>
 
@@ -52,22 +52,25 @@ Panels compose components. `scripts/check-rust-ui.sh` rejects raw widgets in
 
 ## Layout and docking
 
-The default `PaneGrid` is built from four regions:
+Six **workspaces** decide which panels are open. Each opens only what one kind of work needs, so no tab strip is long
+enough to cut its titles off; pick one in the top bar, beside the menus, or with its shortcut:
 
-1. **Hierarchy** on the left.
-2. A **centre group** with Viewport, Material Generator, Texture Generator, Texture
-   Set, Script and Dryad Nodes.
-3. A **right group** with Inspector, Material, Nature, Water and Terrain.
-4. A **bottom group** with Assets and Console.
+| Workspace | Shortcut | Centre | Right column |
+|---|---|---|---|
+| **Scene** (at start) | `Ctrl+1` | Viewport, Gameplay, Camera | Inspector, Environment, Photon, Color Grading |
+| **Terrain** | `Ctrl+2` | Viewport, Terrain | Terrain Brush, Terrain Paint, Terrain Vegetation, Terrain Path, Inspector |
+| **Nature** | `Ctrl+3` | Nature, Viewport | Terrain Vegetation, Inspector |
+| **Materials** | `Ctrl+4` | Viewport, Material Generator, Texture Generator, Texture Set | Material, Inspector |
+| **World** | `Ctrl+5` | World, Viewport, Water | Inspector, Environment |
+| **Code** | `Ctrl+6` | Script, Dryad Nodes, Viewport | Inspector |
+
+All of them keep the **Hierarchy** on the left and **Assets** next to the **Console** along the bottom. A panel that a
+workspace does not open (Profiler, Performance, Audio, the animation tabs...) is one entry of the View menu or one search
+in <kbd>Ctrl</kbd>+<kbd>P</kbd> away, and joins the pane it belongs with. **Large Viewport** (`Ctrl+7`, View menu) is the
+Scene workspace with most of the window for the picture. Opening a workspace replaces what the dock held.
 
 Drag a tab by its header to show docking guides: the centre adds it to the target
-pane, an edge splits the pane. Pane buttons maximise and restore. Layout presets are
-in the View menu:
-
-| Preset | Shortcut | Result |
-|---|---|---|
-| Default Layout | `Ctrl+1` | Hierarchy left, centre/right tools, Assets + Console bottom |
-| Viewport Layout | `Ctrl+2` | Gives the viewport most of the window |
+pane, an edge splits the pane. Pane buttons maximise and restore.
 
 The Rust layout is session state; it is not written to `workspace.json`. The legacy
 ImGui `Caffeine::Workspace` still persists `~/.config/caffeine/ui/workspace.json`

@@ -53,8 +53,8 @@ when nothing is selected.
     <tr><td>Rotate Tool</td><td><code>2</code></td><td>Rotate gizmo.</td></tr>
     <tr><td>Scale Tool</td><td><code>3</code></td><td>Scale gizmo.</td></tr>
     <tr><td>Terrain / Water / Nature / Texture Generator</td><td>—</td><td>Opens the matching generator tab.</td></tr>
-    <tr><td>Default Layout</td><td><code>Ctrl+1</code></td><td>Restores the standard pane arrangement.</td></tr>
-    <tr><td>Viewport Layout</td><td><code>Ctrl+2</code></td><td>Maximises the viewport area.</td></tr>
+    <tr><td>Scene Workspace</td><td><code>Ctrl+1</code></td><td>Opens the Scene workspace, as the editor starts. <code>Ctrl+2</code> to <code>Ctrl+6</code> open Terrain, Nature, Materials, World and Code.</td></tr>
+    <tr><td>Large Viewport</td><td><code>Ctrl+7</code></td><td>The Scene workspace with most of the window for the viewport.</td></tr>
   </tbody>
 </table>
 

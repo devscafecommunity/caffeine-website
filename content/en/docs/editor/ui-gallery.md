@@ -53,8 +53,8 @@ The workspace is a single Iced window split into four docked regions:
 - **Assets + Console** in the bottom dock.
 
 Tabs can be dragged between panes; the docking guide shows the centre and edge
-targets. Pane buttons maximise and restore. Layout presets are `Ctrl+1` (Default) and
-`Ctrl+2` (Viewport).
+targets. Pane buttons maximise and restore. The workspaces of the top bar are `Ctrl+1` to `Ctrl+6`
+(see [Workspace and theme](workspace-and-theme.md)).
 
 ## Panes
 

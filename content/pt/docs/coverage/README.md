@@ -2,7 +2,7 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--generated">Generated</span>
-  <span>Gerado em: <time datetime="2026-12-31">2026-12-31</time></span>
+  <span>Gerado em: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>cobertura de linhas do commit <code>21f860d</code> (2026-12-29)</span>
 </div>
 
@@ -267,15 +267,15 @@
     </div>
   </div>
 </section>
-<section class="cov-branch" style="--grow:146514">
+<section class="cov-branch" style="--grow:146958">
   <header class="cov-branch__head" style="--c:hsl(104 70% 42%)"><a href="#doppio">Editor Doppio</a><span>87</span></header>
   <div class="cov-branch__areas">
-    <div class="cov-area" style="--grow:15616">
+    <div class="cov-area" style="--grow:15767">
       <div class="cov-area__head" style="--c:hsl(85 70% 42%)"><a href="#doppio-shell">Estrutura do editor</a><span>71</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#doppio-shell-app" style="--c:hsl(81 70% 42%);--grow:11068" title="Aplicação do editor — 68&#10;Estado: feito&#10;Testes: 1&#10;Cobertura de linhas: sem dados&#10;Docs: 2"><span class="cov-tile__name">Aplicação do editor</span><span class="cov-tile__score">68</span></a>
+        <a class="cov-tile" href="#doppio-shell-app" style="--c:hsl(81 70% 42%);--grow:11023" title="Aplicação do editor — 68&#10;Estado: feito&#10;Testes: 1&#10;Cobertura de linhas: sem dados&#10;Docs: 2"><span class="cov-tile__name">Aplicação do editor</span><span class="cov-tile__score">68</span></a>
         <a class="cov-tile" href="#doppio-shell-undo-history" style="--c:hsl(120 70% 42%);--grow:337" title="Histórico de anulação — 100&#10;Estado: feito&#10;Testes: 9&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Histórico de anulação</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-shell-docking" style="--c:hsl(90 70% 42%);--grow:966" title="Ancoragem e separadores — 75&#10;Estado: feito&#10;Testes: 1&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Ancoragem e separadores</span><span class="cov-tile__score">75</span></a>
+        <a class="cov-tile" href="#doppio-shell-docking" style="--c:hsl(90 70% 42%);--grow:1162" title="Ancoragem e separadores — 75&#10;Estado: feito&#10;Testes: 1&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Ancoragem e separadores</span><span class="cov-tile__score">75</span></a>
         <a class="cov-tile" href="#doppio-shell-theme" style="--c:hsl(80 70% 42%);--grow:917" title="Tema e ícones — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Tema e ícones</span><span class="cov-tile__score">67</span></a>
         <a class="cov-tile" href="#doppio-shell-ui-kit" style="--c:hsl(88 70% 42%);--grow:1206" title="Kit de widgets — 73&#10;Estado: feito&#10;Testes: 1&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Kit de widgets</span><span class="cov-tile__score">73</span></a>
         <a class="cov-tile" href="#doppio-shell-node-canvas" style="--c:hsl(120 70% 42%);--grow:1002" title="Tela de nós — 100&#10;Estado: feito&#10;Testes: 5&#10;Cobertura de linhas: sem dados&#10;Docs: 2"><span class="cov-tile__name">Tela de nós</span><span class="cov-tile__score">100</span></a>
@@ -306,25 +306,25 @@
         <a class="cov-tile" href="#doppio-scene-settings-audio" style="--c:hsl(80 70% 42%);--grow:763" title="Áudio — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Áudio</span><span class="cov-tile__score">67</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:8117">
+    <div class="cov-area" style="--grow:8203">
       <div class="cov-area__head" style="--c:hsl(116 70% 42%)"><a href="#doppio-terrain-editing">Edição de terreno</a><span>96</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-terrain-editing-sculpt" style="--c:hsl(120 70% 42%);--grow:1778" title="Pincel de terreno — 100&#10;Estado: feito&#10;Testes: 13&#10;Cobertura de linhas: sem dados&#10;Docs: 2"><span class="cov-tile__name">Pincel de terreno</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-terrain-editing-paint" style="--c:hsl(120 70% 42%);--grow:1879" title="Pintura de terreno — 100&#10;Estado: feito&#10;Testes: 7&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Pintura de terreno</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-terrain-editing-vegetation" style="--c:hsl(120 70% 42%);--grow:2044" title="Vegetação do terreno — 100&#10;Estado: feito&#10;Testes: 8&#10;Cobertura de linhas: sem dados&#10;Docs: 4"><span class="cov-tile__name">Vegetação do terreno</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-terrain-editing-vegetation" style="--c:hsl(120 70% 42%);--grow:2130" title="Vegetação do terreno — 100&#10;Estado: feito&#10;Testes: 8&#10;Cobertura de linhas: sem dados&#10;Docs: 4"><span class="cov-tile__name">Vegetação do terreno</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-terrain-editing-paths" style="--c:hsl(98 70% 42%);--grow:1614" title="Caminhos no terreno — 81&#10;Estado: parcial&#10;Testes: 7&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Caminhos no terreno</span><span class="cov-tile__score">81</span></a>
         <a class="cov-tile" href="#doppio-terrain-editing-scatter" style="--c:hsl(120 70% 42%);--grow:802" title="Dispersão — 100&#10;Estado: feito&#10;Testes: 4&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Dispersão</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:29631">
+    <div class="cov-area" style="--grow:29648">
       <div class="cov-area__head" style="--c:hsl(109 70% 42%)"><a href="#doppio-generators">Geradores</a><span>91</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-generators-terrain-generator" style="--c:hsl(98 70% 42%);--grow:3483" title="Gerador de terreno — 81&#10;Estado: parcial&#10;Testes: 13&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gerador de terreno</span><span class="cov-tile__score">81</span></a>
         <a class="cov-tile" href="#doppio-generators-water-generator" style="--c:hsl(120 70% 42%);--grow:2648" title="Gerador de água — 100&#10;Estado: feito&#10;Testes: 12&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gerador de água</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-generators-nature-generator" style="--c:hsl(120 70% 42%);--grow:15888" title="Gerador de natureza — 100&#10;Estado: feito&#10;Testes: 58&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gerador de natureza</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-generators-nature-generator" style="--c:hsl(120 70% 42%);--grow:15866" title="Gerador de natureza — 100&#10;Estado: feito&#10;Testes: 58&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gerador de natureza</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-generators-texture-generator" style="--c:hsl(98 70% 42%);--grow:2063" title="Gerador de texturas — 81&#10;Estado: parcial&#10;Testes: 7&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gerador de texturas</span><span class="cov-tile__score">81</span></a>
         <a class="cov-tile" href="#doppio-generators-recipes" style="--c:hsl(98 70% 42%);--grow:1154" title="Receitas de geradores — 81&#10;Estado: parcial&#10;Testes: 16&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Receitas de geradores</span><span class="cov-tile__score">81</span></a>
-        <a class="cov-tile" href="#doppio-generators-world-composer" style="--c:hsl(84 70% 42%);--grow:4395" title="World Composer — 70&#10;Estado: parcial&#10;Testes: 10&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">World Composer</span><span class="cov-tile__score">70</span></a>
+        <a class="cov-tile" href="#doppio-generators-world-composer" style="--c:hsl(84 70% 42%);--grow:4434" title="World Composer — 70&#10;Estado: parcial&#10;Testes: 10&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">World Composer</span><span class="cov-tile__score">70</span></a>
         <a class="cov-tile cov-tile--planned" href="#doppio-generators-nature-expose-control" style="--c:hsl(24 70% 42%);--grow:150" title="Controlo de expor parâmetro — 20&#10;Estado: planeado&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Controlo de expor parâmetro</span><span class="cov-tile__score">20</span></a>
       </div>
     </div>
@@ -340,12 +340,12 @@
         <a class="cov-tile" href="#doppio-materials-mesh-material-import" style="--c:hsl(98 70% 42%);--grow:402" title="Importar materiais de malhas — 81&#10;Estado: parcial&#10;Testes: 2&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Importar materiais de malhas</span><span class="cov-tile__score">81</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:7064">
+    <div class="cov-area" style="--grow:7066">
       <div class="cov-area__head" style="--c:hsl(120 70% 42%)"><a href="#doppio-scripting-tools">Ferramentas de scripting</a><span>100</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-scripting-tools-script-editor" style="--c:hsl(120 70% 42%);--grow:1035" title="Editor de scripts — 100&#10;Estado: feito&#10;Testes: 16&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Editor de scripts</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-scripting-tools-script-assist" style="--c:hsl(120 70% 42%);--grow:175" title="Assistência de scripts — 100&#10;Estado: feito&#10;Testes: 3&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Assistência de scripts</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-scripting-tools-script-reference" style="--c:hsl(120 70% 42%);--grow:1244" title="Referência da API — 100&#10;Estado: feito&#10;Testes: 6&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Referência da API</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-scripting-tools-script-reference" style="--c:hsl(120 70% 42%);--grow:1246" title="Referência da API — 100&#10;Estado: feito&#10;Testes: 6&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Referência da API</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-scripting-tools-dryad-nodes" style="--c:hsl(120 70% 42%);--grow:4610" title="Nós Dryad — 100&#10;Estado: feito&#10;Testes: 24&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Nós Dryad</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
@@ -360,13 +360,13 @@
         <a class="cov-tile" href="#doppio-assets-project-example-projects" style="--c:hsl(120 70% 42%);--grow:2755" title="Projetos de exemplo — 100&#10;Estado: feito&#10;Testes: 18&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Projetos de exemplo</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:32826">
+    <div class="cov-area" style="--grow:33014">
       <div class="cov-area__head" style="--c:hsl(109 70% 42%)"><a href="#doppio-automation">Automação</a><span>91</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-automation-headless-driver" style="--c:hsl(117 70% 42%);--grow:4114" title="Driver headless — 98&#10;Estado: feito&#10;Testes: 13&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Driver headless</span><span class="cov-tile__score">98</span></a>
         <a class="cov-tile" href="#doppio-automation-agent-bridge" style="--c:hsl(80 70% 42%);--grow:4319" title="Ponte para agentes — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Ponte para agentes</span><span class="cov-tile__score">67</span></a>
-        <a class="cov-tile" href="#doppio-automation-ui-ids" style="--c:hsl(85 70% 42%);--grow:4959" title="Ids de widgets — 71&#10;Estado: feito&#10;Testes: 2&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Ids de widgets</span><span class="cov-tile__score">71</span></a>
-        <a class="cov-tile" href="#doppio-automation-ui-tests" style="--c:hsl(120 70% 42%);--grow:19434" title="Testes da interface — 100&#10;Estado: feito&#10;Testes: 371&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Testes da interface</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-automation-ui-ids" style="--c:hsl(85 70% 42%);--grow:5013" title="Ids de widgets — 71&#10;Estado: feito&#10;Testes: 2&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Ids de widgets</span><span class="cov-tile__score">71</span></a>
+        <a class="cov-tile" href="#doppio-automation-ui-tests" style="--c:hsl(120 70% 42%);--grow:19568" title="Testes da interface — 100&#10;Estado: feito&#10;Testes: 374&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Testes da interface</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
     <div class="cov-area" style="--grow:8960">
@@ -838,7 +838,7 @@ A aplicação Iced, a disposição dos painéis, o tema, o histórico de anulaç
 <tbody>
 <tr id="doppio-shell-app"><td><strong>Aplicação do editor</strong><br><span class="cov-muted">O estado App, o ciclo de mensagens, os menus e os tipos de painel onde todos os painéis se ligam.</span></td><td><span class="cov-score" style="--c:hsl(81 70% 42%)">68</span></td><td>feito</td><td>1</td><td>sem dados</td><td><a href="../doppio/rust-ui.md">rust-ui</a>, <a href="../doppio/README.md">doppio</a></td><td>5</td></tr>
 <tr id="doppio-shell-undo-history"><td><strong>Histórico de anulação</strong><br><span class="cov-muted">A linha temporal de anular e refazer das edições do editor.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>9</td><td>sem dados</td><td><a href="../editor/scene-editor.md">scene-editor</a></td><td>1</td></tr>
-<tr id="doppio-shell-docking"><td><strong>Ancoragem e separadores</strong><br><span class="cov-muted">Barras de separadores, guias de ancoragem ao arrastar, janelas de painéis destacados e a lista Ir para painel.</span></td><td><span class="cov-score" style="--c:hsl(90 70% 42%)">75</span></td><td>feito</td><td>1</td><td>sem dados</td><td><a href="../editor/workspace-and-theme.md">workspace-and-theme</a></td><td>5</td></tr>
+<tr id="doppio-shell-docking"><td><strong>Ancoragem e separadores</strong><br><span class="cov-muted">Espaços de trabalho, barras de separadores, guias de ancoragem ao arrastar, janelas de painéis destacados e a lista Ir para painel.</span></td><td><span class="cov-score" style="--c:hsl(90 70% 42%)">75</span></td><td>feito</td><td>1</td><td>sem dados</td><td><a href="../editor/workspace-and-theme.md">workspace-and-theme</a></td><td>6</td></tr>
 <tr id="doppio-shell-theme"><td><strong>Tema e ícones</strong><br><span class="cov-muted">Os tokens visuais da área de trabalho e os pequenos ícones das árvores.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>feito</td><td>0</td><td>sem dados</td><td><a href="../editor/workspace-and-theme.md">workspace-and-theme</a></td><td>2</td></tr>
 <tr id="doppio-shell-ui-kit"><td><strong>Kit de widgets</strong><br><span class="cov-muted">Botões, campos, sliders, menus, secções, scroll e os restantes componentes básicos com que os painéis são feitos.</span></td><td><span class="cov-score" style="--c:hsl(88 70% 42%)">73</span></td><td>feito</td><td>1</td><td>sem dados</td><td><a href="../editor/ui-gallery.md">ui-gallery</a></td><td>20</td></tr>
 <tr id="doppio-shell-node-canvas"><td><strong>Tela de nós</strong><br><span class="cov-muted">O widget reutilizável de grafo de nós com pan, zoom, cartões, portas tipadas e ligações usado por todos os geradores.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>5</td><td>sem dados</td><td><a href="../editor/ui-gallery.md">ui-gallery</a>, <a href="../doppio/generators/material-pipeline.md">material-pipeline</a></td><td>1</td></tr>
@@ -970,7 +970,7 @@ Condução headless do editor real, a ponte MCP para agentes, os ids de widgets 
 <tr id="doppio-automation-headless-driver"><td><strong>Driver headless</strong><br><span class="cov-muted">A CLI doppio-headless: ações em script, estado em JSON, capturas anotadas e gravações sem janela.</span></td><td><span class="cov-score" style="--c:hsl(117 70% 42%)">98</span></td><td>feito</td><td>13</td><td>sem dados</td><td><a href="../doppio/headless-testing.md">headless-testing</a></td><td>10</td></tr>
 <tr id="doppio-automation-agent-bridge"><td><strong>Ponte para agentes</strong><br><span class="cov-muted">A ponte MCP que expõe a árvore de widgets e as operações da cena a um agente.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>feito</td><td>0</td><td>sem dados</td><td><a href="../doppio/README.md">doppio</a></td><td>1</td></tr>
 <tr id="doppio-automation-ui-ids"><td><strong>Ids de widgets</strong><br><span class="cov-muted">Os ids hierárquicos grupo.subgrupo.objeto que todos os widgets endereçáveis usam.</span></td><td><span class="cov-score" style="--c:hsl(85 70% 42%)">71</span></td><td>feito</td><td>2</td><td>sem dados</td><td><a href="../editor/ui-reference.md">ui-reference</a></td><td>1</td></tr>
-<tr id="doppio-automation-ui-tests"><td><strong>Testes da interface</strong><br><span class="cov-muted">Testes ao estilo Playwright que clicam e escrevem na árvore de widgets real.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>371</td><td>sem dados</td><td><a href="../editor/test-automation.md">test-automation</a></td><td>1</td></tr>
+<tr id="doppio-automation-ui-tests"><td><strong>Testes da interface</strong><br><span class="cov-muted">Testes ao estilo Playwright que clicam e escrevem na árvore de widgets real.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>374</td><td>sem dados</td><td><a href="../editor/test-automation.md">test-automation</a></td><td>1</td></tr>
 </tbody>
 </table>
 

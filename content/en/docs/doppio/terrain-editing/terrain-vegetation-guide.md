@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Doppio</span>
-  <span>Last updated: <time datetime="2026-12-31">2026-12-31</time></span>
+  <span>Last updated: <time datetime="2027-01-01">2027-01-01</time></span>
   <a href="https://github.com/devscafecommunity/caffeine/blob/main/doppio/crates/ui/src/uikit/panels/terrain_vegetation.rs">Source</a>
 </div>
 
@@ -39,7 +39,8 @@ Painting the same model again selects its species and bakes it anew; it does not
 
 ## 2. Painting
 
-Turn on **Brush on**, select a species and drag on the terrain. One drag is one undo step.
+Turn on **Brush on**, select a species and drag on the terrain. One drag is one undo step. The **Nature** workspace
+(<kbd>Ctrl</kbd>+<kbd>3</kbd>) puts the Nature Generator beside this tab, and **Terrain** (<kbd>Ctrl</kbd>+<kbd>2</kbd>) puts it with the other terrain tools.
 
 | Tool | What it does |
 |---|---|
@@ -55,6 +56,8 @@ Turn on **Brush on**, select a species and drag on the terrain. One drag is one 
 
 ## 3. What decides where each plant stands
 
+- The tab shows the palette, the brush and the selected species. *Where it grows*, *How the ground changes it*,
+  *Arrangement* and *Terrain* start closed: click a header to open it.
 - **Per hectare** is the density at full paint and **Room** the distance two plants keep. Nothing overlaps.
 - **Priority** decides who gets a spot that two species want. Give the bigger plant the higher one: with equal priorities
   a dense species such as a fern takes most of the room of the trees painted with it.

@@ -61,11 +61,10 @@ doppio/
   `checkbox`, `pick_list`, `slider` or `button` calls in `uikit/panels/`.
 - The UI crates never touch FFI directly: only `doppio-engine` loads the
   shared library.
-- a four-region `PaneGrid` layout: Hierarchy on the left; Viewport (+ Material,
-  Texture and other generators, Texture Set, Script, Dryad Nodes) in the centre;
-  Material, Nature, Water and Terrain are editors, so they are tabs of the centre workspace); Inspector
-  (+ Profiler, Photon, Environment, Audio) alone on the right, only what stays open while working; and a Project-style
-  bottom dock with **Assets** (folder tree + file grid) next to the Console, tall enough to keep the Hierarchy short (a tab strip wider than its pane scrolls sideways and the pane drops its split button, so tabs are never hidden);
+- a four-region `PaneGrid` layout set by **workspaces** (`windows/main/layouts.rs`): Hierarchy on the left; the work in the
+  centre (always with the Viewport); its settings on the right (always with the Inspector); and a Project-style bottom dock with
+  **Assets** (folder tree + file grid) next to the Console. Six workspaces (Scene, Terrain, Nature, Materials, World, Code) each open
+  only the panels one kind of work needs; any other panel opens from the View menu or `Ctrl+P` and docks beside the Viewport or the Inspector (a tab strip wider than its pane scrolls sideways and the pane drops its split button, so tabs are never hidden);
 - **docking**: dragging a tab away from its header shows guides on every pane
   (`uikit/components/dock_overlay.rs`): the centre adds the tab to that pane's
   group, the edge guides split the pane and dock on that side. Panes also have
@@ -670,7 +669,7 @@ anchors to the newest entry.
 | `W` / `A` / `S` / `D` | fly along the view / strafe |
 | `Q` / `E` | fly down / up |
 | `Shift` | boost flight speed |
-| `Ctrl+1` / `Ctrl+2` | default / viewport panel layout |
+| `Ctrl+1` to `Ctrl+6` / `Ctrl+7` | the Scene, Terrain, Nature, Materials, World and Code workspaces / large viewport |
 | right-click hierarchy row | add / focus / delete context menu |
 | double-click hierarchy row or viewport | focus selection |
 | left drag / right drag / wheel | orbit / pan / zoom |
