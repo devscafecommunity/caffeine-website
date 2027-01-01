@@ -267,8 +267,8 @@
     </div>
   </div>
 </section>
-<section class="cov-branch" style="--grow:147513">
-  <header class="cov-branch__head" style="--c:hsl(104 70% 42%)"><a href="#doppio">Editor Doppio</a><span>87</span></header>
+<section class="cov-branch" style="--grow:147949">
+  <header class="cov-branch__head" style="--c:hsl(105 70% 42%)"><a href="#doppio">Editor Doppio</a><span>87</span></header>
   <div class="cov-branch__areas">
     <div class="cov-area" style="--grow:15773">
       <div class="cov-area__head" style="--c:hsl(85 70% 42%)"><a href="#doppio-shell">Estrutura do editor</a><span>71</span></div>
@@ -349,7 +349,7 @@
         <a class="cov-tile" href="#doppio-scripting-tools-dryad-nodes" style="--c:hsl(120 70% 42%);--grow:4610" title="Nós Dryad — 100&#10;Estado: feito&#10;Testes: 24&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Nós Dryad</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:8122">
+    <div class="cov-area" style="--grow:8558">
       <div class="cov-area__head" style="--c:hsl(117 70% 42%)"><a href="#doppio-assets-project">Assets e projetos</a><span>97</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-assets-project-project-manager" style="--c:hsl(120 70% 42%);--grow:1302" title="Gestor de projetos — 100&#10;Estado: feito&#10;Testes: 6&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gestor de projetos</span><span class="cov-tile__score">100</span></a>
@@ -357,7 +357,7 @@
         <a class="cov-tile" href="#doppio-assets-project-asset-picker" style="--c:hsl(80 70% 42%);--grow:652" title="Campos de assets — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Campos de assets</span><span class="cov-tile__score">67</span></a>
         <a class="cov-tile" href="#doppio-assets-project-asset-wizard" style="--c:hsl(120 70% 42%);--grow:829" title="Assistente de assets — 100&#10;Estado: feito&#10;Testes: 7&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Assistente de assets</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-assets-project-file-browser" style="--c:hsl(120 70% 42%);--grow:854" title="Navegador de ficheiros — 100&#10;Estado: feito&#10;Testes: 11&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Navegador de ficheiros</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-assets-project-example-projects" style="--c:hsl(120 70% 42%);--grow:2807" title="Projetos de exemplo — 100&#10;Estado: feito&#10;Testes: 18&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Projetos de exemplo</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-assets-project-example-projects" style="--c:hsl(120 70% 42%);--grow:3243" title="Projetos de exemplo — 100&#10;Estado: feito&#10;Testes: 18&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Projetos de exemplo</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
     <div class="cov-area" style="--grow:33200">
@@ -825,7 +825,7 @@ Diagnóstico do motor que não precisa de interface: registo, perfilador por blo
 </tbody>
 </table>
 
-<h2 id="doppio">Editor Doppio <span class="cov-score" style="--c:hsl(104 70% 42%)">87</span></h2>
+<h2 id="doppio">Editor Doppio <span class="cov-score" style="--c:hsl(105 70% 42%)">87</span></h2>
 
 O editor nativo em Rust e Iced: painéis, geradores, editores de scripts e de nós, e os bindings que conduzem o motor.
 
@@ -956,7 +956,7 @@ Projetos, o navegador de assets, os campos e o seletor de assets, o assistente d
 <tr id="doppio-assets-project-asset-picker"><td><strong>Campos de assets</strong><br><span class="cov-muted">Campos de caminho de assets, a sobreposição partilhada do seletor de assets e a resolução de referências pelo motor.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>feito</td><td>0</td><td>sem dados</td><td><a href="../assets/asset-manager.md">asset-manager</a></td><td>4</td></tr>
 <tr id="doppio-assets-project-asset-wizard"><td><strong>Assistente de assets</strong><br><span class="cov-muted">Criar assets a partir de modelos, importar ficheiros e empacotar a árvore bruta com o caf-pack.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>7</td><td>sem dados</td><td><a href="../assets/asset-pipeline.md">asset-pipeline</a></td><td>2</td></tr>
 <tr id="doppio-assets-project-file-browser"><td><strong>Navegador de ficheiros</strong><br><span class="cov-muted">O seletor próprio do Doppio para ficheiros e pastas do computador, usado pela fila de importação.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>11</td><td>sem dados</td><td><a href="../doppio/rust-ui.md">rust-ui</a></td><td>3</td></tr>
-<tr id="doppio-assets-project-example-projects"><td><strong>Projetos de exemplo</strong><br><span class="cov-muted">Os projetos de exemplo do Gestor de projetos, construídos reproduzindo passos do editor.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>18</td><td>sem dados</td><td><a href="../doppio/example-projects.md">example-projects</a></td><td>7</td></tr>
+<tr id="doppio-assets-project-example-projects"><td><strong>Projetos de exemplo</strong><br><span class="cov-muted">Os projetos de exemplo do Gestor de projetos, construídos reproduzindo passos do editor.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>18</td><td>sem dados</td><td><a href="../doppio/example-projects.md">example-projects</a></td><td>8</td></tr>
 </tbody>
 </table>
 

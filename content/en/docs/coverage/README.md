@@ -267,8 +267,8 @@
     </div>
   </div>
 </section>
-<section class="cov-branch" style="--grow:147513">
-  <header class="cov-branch__head" style="--c:hsl(104 70% 42%)"><a href="#doppio">Doppio editor</a><span>87</span></header>
+<section class="cov-branch" style="--grow:147949">
+  <header class="cov-branch__head" style="--c:hsl(105 70% 42%)"><a href="#doppio">Doppio editor</a><span>87</span></header>
   <div class="cov-branch__areas">
     <div class="cov-area" style="--grow:15773">
       <div class="cov-area__head" style="--c:hsl(85 70% 42%)"><a href="#doppio-shell">Editor shell</a><span>71</span></div>
@@ -349,7 +349,7 @@
         <a class="cov-tile" href="#doppio-scripting-tools-dryad-nodes" style="--c:hsl(120 70% 42%);--grow:4610" title="Dryad nodes — 100&#10;Status: done&#10;Tests: 24&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Dryad nodes</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:8122">
+    <div class="cov-area" style="--grow:8558">
       <div class="cov-area__head" style="--c:hsl(117 70% 42%)"><a href="#doppio-assets-project">Assets and projects</a><span>97</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-assets-project-project-manager" style="--c:hsl(120 70% 42%);--grow:1302" title="Project manager — 100&#10;Status: done&#10;Tests: 6&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Project manager</span><span class="cov-tile__score">100</span></a>
@@ -357,7 +357,7 @@
         <a class="cov-tile" href="#doppio-assets-project-asset-picker" style="--c:hsl(80 70% 42%);--grow:652" title="Asset fields — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Asset fields</span><span class="cov-tile__score">67</span></a>
         <a class="cov-tile" href="#doppio-assets-project-asset-wizard" style="--c:hsl(120 70% 42%);--grow:829" title="Assets wizard — 100&#10;Status: done&#10;Tests: 7&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Assets wizard</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-assets-project-file-browser" style="--c:hsl(120 70% 42%);--grow:854" title="File browser — 100&#10;Status: done&#10;Tests: 11&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">File browser</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-assets-project-example-projects" style="--c:hsl(120 70% 42%);--grow:2807" title="Example projects — 100&#10;Status: done&#10;Tests: 18&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Example projects</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-assets-project-example-projects" style="--c:hsl(120 70% 42%);--grow:3243" title="Example projects — 100&#10;Status: done&#10;Tests: 18&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Example projects</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
     <div class="cov-area" style="--grow:33200">
@@ -825,7 +825,7 @@ Engine diagnostics that need no frontend: logging, the scope profiler, system me
 </tbody>
 </table>
 
-<h2 id="doppio">Doppio editor <span class="cov-score" style="--c:hsl(104 70% 42%)">87</span></h2>
+<h2 id="doppio">Doppio editor <span class="cov-score" style="--c:hsl(105 70% 42%)">87</span></h2>
 
 The native editor in Rust and Iced: panels, generators, script and node editors, and the bindings that drive the engine.
 
@@ -956,7 +956,7 @@ Projects, the asset browser, asset fields and picker, the import wizard, the fil
 <tr id="doppio-assets-project-asset-picker"><td><strong>Asset fields</strong><br><span class="cov-muted">Asset path fields, the shared asset picker overlay and resolving references through the engine.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>done</td><td>0</td><td>no data</td><td><a href="../assets/asset-manager.md">asset-manager</a></td><td>4</td></tr>
 <tr id="doppio-assets-project-asset-wizard"><td><strong>Assets wizard</strong><br><span class="cov-muted">Creating assets from templates, importing files and packing the raw tree with caf-pack.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>7</td><td>no data</td><td><a href="../assets/asset-pipeline.md">asset-pipeline</a></td><td>2</td></tr>
 <tr id="doppio-assets-project-file-browser"><td><strong>File browser</strong><br><span class="cov-muted">Doppio&#x27;s own picker for files and folders on the computer, used by the import queue.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>11</td><td>no data</td><td><a href="../doppio/rust-ui.md">rust-ui</a></td><td>3</td></tr>
-<tr id="doppio-assets-project-example-projects"><td><strong>Example projects</strong><br><span class="cov-muted">The example projects of the Project Manager, built by playing editor steps.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>18</td><td>no data</td><td><a href="../doppio/example-projects.md">example-projects</a></td><td>7</td></tr>
+<tr id="doppio-assets-project-example-projects"><td><strong>Example projects</strong><br><span class="cov-muted">The example projects of the Project Manager, built by playing editor steps.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>18</td><td>no data</td><td><a href="../doppio/example-projects.md">example-projects</a></td><td>8</td></tr>
 </tbody>
 </table>
 
