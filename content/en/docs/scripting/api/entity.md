@@ -3,8 +3,8 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Core</span>
-  <span>Last updated: <time datetime="2026-11-19">2026-11-19</time></span>
-  <span>Lua 5 · Dryad 4</span>
+  <span>Last updated: <time datetime="2027-01-01">2027-01-01</time></span>
+  <span>Lua 5 · Dryad 5</span>
 </div>
 
 <p class="doc-lede">Names and lookup. Entities are plain numeric ids; a name is optional and need not be unique.</p>
@@ -26,7 +26,7 @@ Reads the editor name of an entity.
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>The entity id.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>The entity id.</td></tr>
 </tbody>
 </table>
 
@@ -51,7 +51,7 @@ Names an entity so it can be found later.
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>The entity id.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>The entity id.</td></tr>
 <tr><td><code>name</code></td><td>string</td><td>New name, at most 63 characters.</td></tr>
 </tbody>
 </table>
@@ -69,7 +69,7 @@ caffeine.entity.setName(eid, "Boss")
 Lua: `caffeine.entity.find` · Dryad: `caffeine_entity_find`
 
 ```
-find(name) -> number
+find(name) -> entity
 ```
 
 Finds an entity by name.
@@ -81,7 +81,7 @@ Finds an entity by name.
 </tbody>
 </table>
 
-**Returns:** `number`. The lowest matching entity id, or 0 when none.
+**Returns:** `entity`. The lowest matching entity id, or 0 when none.
 
 **Example**
 
@@ -94,7 +94,7 @@ local boss = caffeine.entity.find("Boss")
 Lua: `caffeine.entity.findAll` · Dryad: `caffeine_entity_find_all`
 
 ```
-findAll(name) -> table
+findAll(name) -> entities
 ```
 
 Finds every entity with a name.
@@ -106,7 +106,7 @@ Finds every entity with a name.
 </tbody>
 </table>
 
-**Returns:** `table`. Array of matching entity ids, ascending (empty when none).
+**Returns:** `entities`. Array of matching entity ids, ascending (empty when none).
 
 **Example**
 
@@ -116,18 +116,18 @@ for _, id in ipairs(caffeine.entity.findAll("Coin")) do caffeine.world.destroy(i
 
 ## isAlive
 
-Lua: `caffeine.entity.isAlive`
+Lua: `caffeine.entity.isAlive` · Dryad: `caffeine_entity_is_alive`
 
 ```
 isAlive(entity) -> boolean
 ```
 
-Tells whether an id still refers to a live entity. Dryad: use caffeine_world_is_alive.
+Tells whether an id still refers to a live entity.
 
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>The entity id.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>The entity id.</td></tr>
 </tbody>
 </table>
 

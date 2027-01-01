@@ -4,7 +4,7 @@
   <span class="doc-badge doc-badge--stable">Guide</span>
   <span class="doc-badge">Engine</span>
   <span class="doc-badge">Doppio</span>
-  <span>Verificado em: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Verificado em: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Fonte: <a href="https://github.com/devscafecommunity/caffeine/blob/main/src/caffeine/script/DryadHost.hpp"><code>script/DryadHost.hpp</code></a></span>
 </div>
 
@@ -15,7 +15,7 @@
 ```dryad
 let speed = 4;
 
-function onCreate(entity) {
+function onCreate(entity, dt) {
   caffeine_log("pronto: " + caffeine_entity_name(entity));
 }
 
@@ -30,6 +30,8 @@ Faz o mesmo que o exemplo Lua do [Primeiro script](first-script.md). As diferen�
 
 - As funções do motor são **natives globais** `caffeine_<área>_<verbo>`, sem tabela: `caffeine_input_axis`, `caffeine_audio_play`, `caffeine_scene_load`.
 - `let` declara variáveis; os blocos usam chavetas; as instruções acabam em `;`.
+- Todos os hooks recebem dois parâmetros, `(entity, dt)`, incluindo o `onCreate`: escrito com um, a chamada falha ([roadmap](api-roadmap.md)).
+- Uma função que devolve uma lista, como `caffeine_entity_find_all`, devolve um array Dryad: `lista[0]` é o primeiro item e `__runtime_array_length(lista)` conta-os.
 - As globais de topo com número, booleano ou texto (`let speed = 4;`) são variáveis expostas: o campo `Properties` do componente muda-as por entidade, como em Lua.
 
 ## Hooks
@@ -45,7 +47,7 @@ Cada ficheiro `.dyd` tem **um interpretador**, partilhado por todas as entidades
 
 ## O que a API cobre
 
-O Dryad tem 111 das 246 funções da API. A [referência](api/index.md) mostra o native Dryad de cada função quando existe.
+O Dryad tem 119 das 246 funções da API. A [referência](api/index.md) mostra o native Dryad de cada função quando existe.
 
 | Área | Natives |
 |---|---|
@@ -56,7 +58,7 @@ O Dryad tem 111 das 246 funções da API. A [referência](api/index.md) mostra o
 | Entidades e hierarquia | `caffeine_entity_*`, `caffeine_hierarchy_*` |
 | Matemática e aleatório | `caffeine_math_*` (20 funções), `caffeine_random_*` |
 | Física 3D | `caffeine_physics3d_*` (raios, forças, velocidade, gravidade) |
-| Jogo | `caffeine_audio_*`, `caffeine_scene_*`, `caffeine_session_*`, `caffeine_log` |
+| Jogo | `caffeine_audio_*`, `caffeine_scene_*`, `caffeine_session_*`, `caffeine_game_state_*`, `caffeine_log` |
 
 Ficam de fora, por agora: eventos, UI, desenho 2D, picking, animação, efeitos, navegação, post-process e procedural. O [roadmap](api-roadmap.md) diz por que ordem vão entrar.
 

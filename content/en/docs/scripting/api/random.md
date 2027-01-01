@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Core</span>
-  <span>Last updated: <time datetime="2026-11-19">2026-11-19</time></span>
+  <span>Last updated: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Lua 5 · Dryad 5</span>
 </div>
 
@@ -26,7 +26,7 @@ Restarts the sequence.
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>seed</code></td><td>number</td><td>Any whole number; 0 is replaced by a fixed value.</td></tr>
+<tr><td><code>seed</code></td><td>integer</td><td>Any whole number; 0 is replaced by a fixed value.</td></tr>
 </tbody>
 </table>
 
@@ -87,7 +87,7 @@ local x = caffeine.random.range(-5, 5)
 Lua: `caffeine.random.int` · Dryad: `caffeine_random_int`
 
 ```
-int(min, max) -> number
+int(min, max) -> integer
 ```
 
 A random whole number, both ends included.
@@ -95,12 +95,12 @@ A random whole number, both ends included.
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>min</code></td><td>number</td><td>Lower bound (inclusive).</td></tr>
-<tr><td><code>max</code></td><td>number</td><td>Upper bound (inclusive); reversed bounds are swapped.</td></tr>
+<tr><td><code>min</code></td><td>integer</td><td>Lower bound (inclusive).</td></tr>
+<tr><td><code>max</code></td><td>integer</td><td>Upper bound (inclusive); reversed bounds are swapped.</td></tr>
 </tbody>
 </table>
 
-**Returns:** `number`. A whole number in [min, max].
+**Returns:** `integer`. A whole number in [min, max].
 
 **Example**
 

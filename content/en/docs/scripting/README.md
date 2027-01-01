@@ -4,7 +4,7 @@
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Engine</span>
   <span class="doc-badge">Doppio</span>
-  <span>Verified: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Verified: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Source: <a href="https://github.com/devscafecommunity/caffeine/tree/main/src/caffeine/script"><code>src/caffeine/script</code></a></span>
 </div>
 
@@ -24,11 +24,13 @@
 
 Both languages call the same C++ implementation, so a function does the same thing in both. Names are parallel: `caffeine.input.isKeyDown` in Lua is `caffeine_input_key_down` in Dryad.
 
+The functions are moving into one table, where each is declared once and reaches Lua and Dryad with the same arguments: `entity`, `hierarchy`, `random`, `time` and `gameState` are there already. The [roadmap](api-roadmap.md) says what is still written once per language.
+
 | | Lua | Dryad |
 |---|---|---|
 | File | `.lua` | `.dyd` (plus a `.node.json` when edited as nodes) |
 | Hooks | `onCreate`, `onUpdate`, `onFixedUpdate`, `onCollision`, `onPostProcess` | `onCreate`, `onUpdate`, `onFixedUpdate` |
-| API | The whole reference (246 functions) | Time, input, world, components, math, 3D physics, audio, scenes, session, entities, hierarchy, random |
+| API | 217 of the reference's 246 functions | 119 of them: time, input, world, components, math, 3D physics, audio, scenes, session, entities, hierarchy, random, game states |
 | Events, UI, 2D drawing, picking | yes | no |
 | Reload while the game runs | no: changes apply on the next Play | yes: the file is recompiled when it changes |
 | Visual editor | no | **Dryad Nodes** tab |
@@ -73,8 +75,9 @@ Game scripts run in a restricted environment. They have `math`, `string`, `table
 | `ScriptEngine.hpp` / `.cpp` | Lua VM (sol2), environments, sandbox, loading and hook calls |
 | `ScriptSystem.hpp` / `.cpp` | Runs Lua, Dryad, native, C++ and post-process scripts every frame |
 | `DryadHost.hpp` / `.cpp` | One Dryad interpreter per `.dyd` file, with the `caffeine_*` natives |
-| `*Bindings.cpp` | One family of functions per file (world, audio, 3D physics, animation…) |
-| `api/*.json` | API registry: generates the reference, and a test fails when a binding is missing |
+| `api/*.json` | API registry: each function is declared here once. It generates the reference, the table below and the help of Doppio's script editor; a test fails when a binding is missing |
+| `ScriptApi.hpp`, `ScriptApi*.cpp` | The table of scripted functions: one implementation per function, bound to Lua and to Dryad by one adapter each (`scripts/gen-script-api.py` writes it from the registry) |
+| `*Bindings.cpp` | Hand-written bindings of the namespaces that are not in the table yet, one family of functions per file (world, audio, 3D physics, animation…) |
 | `ScriptTypes.hpp` | `ScriptComponent`, `NativeScriptComponent`, `CppScriptComponent` |
 | `ScriptProperties.hpp` | Parsing of the `Properties` field |
 | `ScriptCatalog.hpp` | Script groups and tags (`@group`, `@tags`) |

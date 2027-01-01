@@ -3,8 +3,8 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Core</span>
-  <span>Última atualização: <time datetime="2026-11-19">2026-11-19</time></span>
-  <span>Lua 11 · Dryad 9</span>
+  <span>Última atualização: <time datetime="2027-01-01">2027-01-01</time></span>
+  <span>Lua 11 · Dryad 11</span>
 </div>
 
 <p class="doc-lede">O relógio de jogo: tempo de frame com e sem escala, o passo fixo, pausa e a semente aleatória determinística.</p>
@@ -180,12 +180,12 @@ caffeine.time.setPaused(true)
 Lua: `caffeine.time.frame` · Dryad: `caffeine_time_frame`
 
 ```
-frame() -> number
+frame() -> integer
 ```
 
 Devolve o número de frames avançados pelo relógio de jogo.
 
-**Devolve:** `number`. Contador de frames do relógio de jogo.
+**Devolve:** `integer`. Contador de frames do relógio de jogo.
 
 **Exemplo**
 
@@ -195,7 +195,7 @@ local n = caffeine.time.frame()
 
 ## seed
 
-Lua: `caffeine.time.seed`
+Lua: `caffeine.time.seed` · Dryad: `caffeine_time_seed`
 
 ```
 seed() -> integer
@@ -213,7 +213,7 @@ local s = caffeine.time.seed()
 
 ## setSeed
 
-Lua: `caffeine.time.setSeed`
+Lua: `caffeine.time.setSeed` · Dryad: `caffeine_time_set_seed`
 
 ```
 setSeed(seed)

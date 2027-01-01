@@ -15,7 +15,7 @@
 </div>
 
 <div class="cov-map">
-<section class="cov-branch" style="--grow:86547">
+<section class="cov-branch" style="--grow:86950">
   <header class="cov-branch__head" style="--c:hsl(89 70% 42%)"><a href="#caffeine">Caffeine engine</a><span>74</span></header>
   <div class="cov-branch__areas">
     <div class="cov-area" style="--grow:3773">
@@ -202,12 +202,12 @@
         <a class="cov-tile" href="#caffeine-navigation-nav-agents" style="--c:hsl(80 70% 42%);--grow:165" title="Navigation agents — 67&#10;Status: partial&#10;Tests: 2&#10;Line coverage: 44%&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Navigation agents</span><span class="cov-tile__score">67</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:5753">
-      <div class="cov-area__head" style="--c:hsl(75 70% 42%)"><a href="#caffeine-scripting">Scripting</a><span>63</span></div>
+    <div class="cov-area" style="--grow:6156">
+      <div class="cov-area__head" style="--c:hsl(76 70% 42%)"><a href="#caffeine-scripting">Scripting</a><span>64</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#caffeine-scripting-lua-runtime" style="--c:hsl(70 70% 42%);--grow:1420" title="Lua runtime — 58&#10;Status: partial&#10;Tests: 34&#10;Line coverage: 50%&#10;Docs: 4&#10;Open issues: 3"><span class="cov-tile__name">Lua runtime</span><span class="cov-tile__score">58</span></a>
-        <a class="cov-tile" href="#caffeine-scripting-dryad-host" style="--c:hsl(85 70% 42%);--grow:1078" title="Dryad host — 71&#10;Status: partial&#10;Tests: 11&#10;Line coverage: 59%&#10;Docs: 2&#10;Open issues: 1"><span class="cov-tile__name">Dryad host</span><span class="cov-tile__score">71</span></a>
-        <a class="cov-tile" href="#caffeine-scripting-api-bindings" style="--c:hsl(108 70% 42%);--grow:1052" title="API bindings — 90&#10;Status: done&#10;Tests: 7&#10;Line coverage: 59%&#10;Docs: 2"><span class="cov-tile__name">API bindings</span><span class="cov-tile__score">90</span></a>
+        <a class="cov-tile" href="#caffeine-scripting-lua-runtime" style="--c:hsl(70 70% 42%);--grow:1404" title="Lua runtime — 58&#10;Status: partial&#10;Tests: 34&#10;Line coverage: 50%&#10;Docs: 4&#10;Open issues: 3"><span class="cov-tile__name">Lua runtime</span><span class="cov-tile__score">58</span></a>
+        <a class="cov-tile" href="#caffeine-scripting-dryad-host" style="--c:hsl(85 70% 42%);--grow:1021" title="Dryad host — 70&#10;Status: partial&#10;Tests: 11&#10;Line coverage: 58%&#10;Docs: 2&#10;Open issues: 1"><span class="cov-tile__name">Dryad host</span><span class="cov-tile__score">70</span></a>
+        <a class="cov-tile" href="#caffeine-scripting-api-bindings" style="--c:hsl(103 70% 42%);--grow:1528" title="API bindings — 86&#10;Status: done&#10;Tests: 13&#10;Line coverage: 44%&#10;Docs: 3"><span class="cov-tile__name">API bindings</span><span class="cov-tile__score">86</span></a>
         <a class="cov-tile" href="#caffeine-scripting-script-system" style="--c:hsl(73 70% 42%);--grow:470" title="Script component — 61&#10;Status: partial&#10;Tests: 7&#10;Line coverage: 59%&#10;Docs: 2&#10;Open issues: 3"><span class="cov-tile__name">Script component</span><span class="cov-tile__score">61</span></a>
         <a class="cov-tile" href="#caffeine-scripting-script-catalog" style="--c:hsl(82 70% 42%);--grow:152" title="Script groups — 68&#10;Status: partial&#10;Tests: 1&#10;Line coverage: 99%&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Script groups</span><span class="cov-tile__score">68</span></a>
         <a class="cov-tile" href="#caffeine-scripting-dryad-nodes" style="--c:hsl(91 70% 42%);--grow:1273" title="Dryad node graph — 76&#10;Status: partial&#10;Tests: 13&#10;Line coverage: 80%&#10;Docs: 1&#10;Open issues: 1"><span class="cov-tile__name">Dryad node graph</span><span class="cov-tile__score">76</span></a>
@@ -267,17 +267,17 @@
     </div>
   </div>
 </section>
-<section class="cov-branch" style="--grow:147949">
-  <header class="cov-branch__head" style="--c:hsl(105 70% 42%)"><a href="#doppio">Doppio editor</a><span>87</span></header>
+<section class="cov-branch" style="--grow:147492">
+  <header class="cov-branch__head" style="--c:hsl(104 70% 42%)"><a href="#doppio">Doppio editor</a><span>87</span></header>
   <div class="cov-branch__areas">
-    <div class="cov-area" style="--grow:15773">
+    <div class="cov-area" style="--grow:15774">
       <div class="cov-area__head" style="--c:hsl(85 70% 42%)"><a href="#doppio-shell">Editor shell</a><span>71</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-shell-app" style="--c:hsl(81 70% 42%);--grow:11029" title="Editor app — 68&#10;Status: done&#10;Tests: 1&#10;Line coverage: no data&#10;Docs: 2"><span class="cov-tile__name">Editor app</span><span class="cov-tile__score">68</span></a>
         <a class="cov-tile" href="#doppio-shell-undo-history" style="--c:hsl(120 70% 42%);--grow:337" title="Undo history — 100&#10;Status: done&#10;Tests: 9&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Undo history</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-shell-docking" style="--c:hsl(90 70% 42%);--grow:1162" title="Docking and tabs — 75&#10;Status: done&#10;Tests: 1&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Docking and tabs</span><span class="cov-tile__score">75</span></a>
         <a class="cov-tile" href="#doppio-shell-theme" style="--c:hsl(80 70% 42%);--grow:917" title="Theme and icons — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Theme and icons</span><span class="cov-tile__score">67</span></a>
-        <a class="cov-tile" href="#doppio-shell-ui-kit" style="--c:hsl(88 70% 42%);--grow:1206" title="Widget kit — 73&#10;Status: done&#10;Tests: 1&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Widget kit</span><span class="cov-tile__score">73</span></a>
+        <a class="cov-tile" href="#doppio-shell-ui-kit" style="--c:hsl(88 70% 42%);--grow:1207" title="Widget kit — 73&#10;Status: done&#10;Tests: 1&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Widget kit</span><span class="cov-tile__score">73</span></a>
         <a class="cov-tile" href="#doppio-shell-node-canvas" style="--c:hsl(120 70% 42%);--grow:1002" title="Node canvas — 100&#10;Status: done&#10;Tests: 5&#10;Line coverage: no data&#10;Docs: 2"><span class="cov-tile__name">Node canvas</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-shell-console" style="--c:hsl(80 70% 42%);--grow:150" title="Console — 67&#10;Status: done&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Console</span><span class="cov-tile__score">67</span></a>
         <a class="cov-tile cov-tile--planned" href="#doppio-shell-plugin-host" style="--c:hsl(24 70% 42%);--grow:150" title="Plugin host — 20&#10;Status: planned&#10;Tests: 0&#10;Line coverage: no data&#10;Docs: 2"><span class="cov-tile__name">Plugin host</span><span class="cov-tile__score">20</span></a>
@@ -340,12 +340,12 @@
         <a class="cov-tile" href="#doppio-materials-mesh-material-import" style="--c:hsl(98 70% 42%);--grow:402" title="Mesh material import — 81&#10;Status: partial&#10;Tests: 2&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Mesh material import</span><span class="cov-tile__score">81</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:7066">
+    <div class="cov-area" style="--grow:6608">
       <div class="cov-area__head" style="--c:hsl(120 70% 42%)"><a href="#doppio-scripting-tools">Scripting tools</a><span>100</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-scripting-tools-script-editor" style="--c:hsl(120 70% 42%);--grow:1035" title="Script editor — 100&#10;Status: done&#10;Tests: 16&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Script editor</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-scripting-tools-script-assist" style="--c:hsl(120 70% 42%);--grow:175" title="Script assist — 100&#10;Status: done&#10;Tests: 3&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Script assist</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-scripting-tools-script-reference" style="--c:hsl(120 70% 42%);--grow:1246" title="API hover reference — 100&#10;Status: done&#10;Tests: 6&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">API hover reference</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-scripting-tools-script-reference" style="--c:hsl(120 70% 42%);--grow:788" title="API hover reference — 100&#10;Status: done&#10;Tests: 10&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">API hover reference</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-scripting-tools-dryad-nodes" style="--c:hsl(120 70% 42%);--grow:4610" title="Dryad nodes — 100&#10;Status: done&#10;Tests: 24&#10;Line coverage: no data&#10;Docs: 1"><span class="cov-tile__name">Dryad nodes</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
@@ -720,7 +720,7 @@ Grid navigation for 2D and 3D agents: a blocked-cell volume, A* paths and agents
 </tbody>
 </table>
 
-<h3 id="caffeine-scripting">Scripting <span class="cov-score" style="--c:hsl(75 70% 42%)">63</span></h3>
+<h3 id="caffeine-scripting">Scripting <span class="cov-score" style="--c:hsl(76 70% 42%)">64</span></h3>
 
 Lua and Dryad scripts on entities: the runtimes, the shared caffeine API, the Script component, the Dryad node graph and native modules.
 
@@ -729,9 +729,9 @@ Lua and Dryad scripts on entities: the runtimes, the shared caffeine API, the Sc
 <tbody>
 <tr id="caffeine-scripting-lua-runtime"><td><strong>Lua runtime</strong><br><span class="cov-muted">Runs .lua scripts in a sandboxed sol2 state with per-script environments, the lifecycle hooks and the runtime tables (time, game state, pick, assets, native, require).</span></td><td><span class="cov-score" style="--c:hsl(70 70% 42%)">58</span></td><td>partial</td><td>34</td><td>50%</td><td><a href="../scripting/README.md">scripting</a>, <a href="../scripting/first-script.md">first-script</a>, <a href="../scripting/runtime-apis.md">runtime-apis</a>, <a href="../scripting/recipes.md">recipes</a></td><td>6</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Open issues:</strong><ul><li>onDestroy is never called: ScriptEngine::callOnDestroy has no callers.</li><li>require runs the module in its own environment, returns nil and re-runs it on every call.</li><li>caffeine.world.hasComponent only knows Transform, Sprite, RigidBody2D and Collider2D.</li></ul></td></tr>
-<tr id="caffeine-scripting-dryad-host"><td><strong>Dryad host</strong><br><span class="cov-muted">Compiles and runs .dyd scripts and registers the caffeine_* natives that mirror the Lua API.</span></td><td><span class="cov-score" style="--c:hsl(85 70% 42%)">71</span></td><td>partial</td><td>11</td><td>59%</td><td><a href="../scripting/dryad-scripts.md">dryad-scripts</a>, <a href="../scripting/api/index.md">api</a></td><td>8</td></tr>
+<tr id="caffeine-scripting-dryad-host"><td><strong>Dryad host</strong><br><span class="cov-muted">Compiles and runs .dyd scripts and registers the caffeine_* natives that mirror the Lua API.</span></td><td><span class="cov-score" style="--c:hsl(85 70% 42%)">70</span></td><td>partial</td><td>11</td><td>58%</td><td><a href="../scripting/dryad-scripts.md">dryad-scripts</a>, <a href="../scripting/api/index.md">api</a></td><td>7</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Open issues:</strong><ul><li>onCollision never reaches Dryad: GameSimulation calls the Lua engine&#x27;s callOnCollision even for .dyd scripts.</li></ul></td></tr>
-<tr id="caffeine-scripting-api-bindings"><td><strong>API bindings</strong><br><span class="cov-muted">The Lua caffeine.* namespaces (component, world, entity, audio, physics3d, animation, effects, navigation, post-process, forward render) and the language-independent helpers behind them, checked against the api/*.json registry.</span></td><td><span class="cov-score" style="--c:hsl(108 70% 42%)">90</span></td><td>done</td><td>7</td><td>59%</td><td><a href="../scripting/api/index.md">api</a>, <a href="../scripting/runtime-apis.md">runtime-apis</a></td><td>11</td></tr>
+<tr id="caffeine-scripting-api-bindings"><td><strong>API bindings</strong><br><span class="cov-muted">The table of scripted functions (each declared once in the api/*.json registry and bound to Lua and Dryad alike: entity, hierarchy, random, time, gameState) and the hand-written Lua caffeine.* namespaces that are not in it yet (component, world, audio, physics3d, animation, effects, navigation, post-process, forward render), checked against the registry.</span></td><td><span class="cov-score" style="--c:hsl(103 70% 42%)">86</span></td><td>done</td><td>13</td><td>44%</td><td><a href="../scripting/api/index.md">api</a>, <a href="../scripting/api-roadmap.md">api-roadmap</a>, <a href="../scripting/runtime-apis.md">runtime-apis</a></td><td>18</td></tr>
 <tr id="caffeine-scripting-script-system"><td><strong>Script component</strong><br><span class="cov-muted">The ScriptComponent fields (path, enabled, order, properties, isolated) and the ScriptSystem that calls each entity&#x27;s hooks every frame.</span></td><td><span class="cov-score" style="--c:hsl(73 70% 42%)">61</span></td><td>partial</td><td>7</td><td>59%</td><td><a href="../api/scripting-components.md">scripting-components</a>, <a href="../scripting/README.md">scripting</a></td><td>5</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Open issues:</strong><ul><li>onFixedUpdate only reaches the first scripted entity per frame: consumeFixedSteps() is called inside the entity loop.</li><li>OnCollision3D and OnTrigger3D events are not delivered to scripts.</li><li>Isolated per-entity Lua copies (path#id) are never freed.</li></ul></td></tr>
 <tr id="caffeine-scripting-script-catalog"><td><strong>Script groups</strong><br><span class="cov-muted">Reads @group, @name, @description and @tags headers (or the folder) to sort project scripts into a group tree.</span></td><td><span class="cov-score" style="--c:hsl(82 70% 42%)">68</span></td><td>partial</td><td>1</td><td>99%</td><td><a href="../scripting/api-roadmap.md">api-roadmap</a></td><td>1</td></tr>
@@ -825,7 +825,7 @@ Engine diagnostics that need no frontend: logging, the scope profiler, system me
 </tbody>
 </table>
 
-<h2 id="doppio">Doppio editor <span class="cov-score" style="--c:hsl(105 70% 42%)">87</span></h2>
+<h2 id="doppio">Doppio editor <span class="cov-score" style="--c:hsl(104 70% 42%)">87</span></h2>
 
 The native editor in Rust and Iced: panels, generators, script and node editors, and the bindings that drive the engine.
 
@@ -939,7 +939,7 @@ The script editor, its completion and API reference, and the Dryad node editor.
 <tbody>
 <tr id="doppio-scripting-tools-script-editor"><td><strong>Script editor</strong><br><span class="cov-muted">The script pane, its file model and the canvas code editor.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>16</td><td>no data</td><td><a href="../scripting/first-script.md">first-script</a></td><td>3</td></tr>
 <tr id="doppio-scripting-tools-script-assist"><td><strong>Script assist</strong><br><span class="cov-muted">Symbols, completion and go-to-definition in a script without a language server.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>3</td><td>no data</td><td><a href="../scripting/first-script.md">first-script</a></td><td>1</td></tr>
-<tr id="doppio-scripting-tools-script-reference"><td><strong>API hover reference</strong><br><span class="cov-muted">The scripting API reference shown in the code editor&#x27;s hover tooltip.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>6</td><td>no data</td><td><a href="../scripting/README.md">scripting</a></td><td>1</td></tr>
+<tr id="doppio-scripting-tools-script-reference"><td><strong>API hover reference</strong><br><span class="cov-muted">The scripting API reference shown in the code editor&#x27;s hover tooltip and used by completion, built from the engine&#x27;s api/*.json registry.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>10</td><td>no data</td><td><a href="../scripting/README.md">scripting</a></td><td>2</td></tr>
 <tr id="doppio-scripting-tools-dryad-nodes"><td><strong>Dryad nodes</strong><br><span class="cov-muted">The Dryad node graph model, its catalog, the emitter to script text and the node editor pane.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>done</td><td>24</td><td>no data</td><td><a href="../scripting/dryad-scripts.md">dryad-scripts</a></td><td>2</td></tr>
 </tbody>
 </table>

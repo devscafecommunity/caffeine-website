@@ -3,8 +3,8 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Core</span>
-  <span>Last updated: <time datetime="2026-11-19">2026-11-19</time></span>
-  <span>Lua 11 · Dryad 9</span>
+  <span>Last updated: <time datetime="2027-01-01">2027-01-01</time></span>
+  <span>Lua 11 · Dryad 11</span>
 </div>
 
 <p class="doc-lede">The play clock: scaled and unscaled frame time, the fixed step, pause and the deterministic random seed.</p>
@@ -180,12 +180,12 @@ caffeine.time.setPaused(true)
 Lua: `caffeine.time.frame` · Dryad: `caffeine_time_frame`
 
 ```
-frame() -> number
+frame() -> integer
 ```
 
 Returns the number of frames advanced by the play clock.
 
-**Returns:** `number`. Frame counter of the play clock.
+**Returns:** `integer`. Frame counter of the play clock.
 
 **Example**
 
@@ -195,7 +195,7 @@ local n = caffeine.time.frame()
 
 ## seed
 
-Lua: `caffeine.time.seed`
+Lua: `caffeine.time.seed` · Dryad: `caffeine_time_seed`
 
 ```
 seed() -> integer
@@ -213,7 +213,7 @@ local s = caffeine.time.seed()
 
 ## setSeed
 
-Lua: `caffeine.time.setSeed`
+Lua: `caffeine.time.setSeed` · Dryad: `caffeine_time_set_seed`
 
 ```
 setSeed(seed)

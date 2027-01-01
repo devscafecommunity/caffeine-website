@@ -3,19 +3,19 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Game</span>
-  <span>Last updated: <time datetime="2026-11-19">2026-11-19</time></span>
-  <span>Lua 5 · Dryad 0</span>
+  <span>Last updated: <time datetime="2027-01-01">2027-01-01</time></span>
+  <span>Lua 5 · Dryad 5</span>
 </div>
 
 <p class="doc-lede">An optional push/pop stack of named game states.</p>
 
 [All namespaces](index.md)
 
-Namespace: `caffeine.gameState`
+Namespace: `caffeine.gameState` · Dryad prefix: `caffeine_game_state_`
 
 ## push
 
-Lua: `caffeine.gameState.push`
+Lua: `caffeine.gameState.push` · Dryad: `caffeine_game_state_push`
 
 ```
 push(id)
@@ -40,7 +40,7 @@ caffeine.gameState.push('pause_menu')
 
 ## pop
 
-Lua: `caffeine.gameState.pop`
+Lua: `caffeine.gameState.pop` · Dryad: `caffeine_game_state_pop`
 
 ```
 pop() -> boolean
@@ -58,7 +58,7 @@ caffeine.gameState.pop()
 
 ## top
 
-Lua: `caffeine.gameState.top`
+Lua: `caffeine.gameState.top` · Dryad: `caffeine_game_state_top`
 
 ```
 top() -> string
@@ -76,7 +76,7 @@ local id = caffeine.gameState.top()
 
 ## pause
 
-Lua: `caffeine.gameState.pause`
+Lua: `caffeine.gameState.pause` · Dryad: `caffeine_game_state_pause`
 
 ```
 pause() -> boolean
@@ -94,7 +94,7 @@ caffeine.gameState.pause()
 
 ## resume
 
-Lua: `caffeine.gameState.resume`
+Lua: `caffeine.gameState.resume` · Dryad: `caffeine_game_state_resume`
 
 ```
 resume() -> boolean

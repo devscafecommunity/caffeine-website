@@ -2,7 +2,7 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Last updated: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Last updated: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Source: <a href="https://github.com/devscafecommunity/caffeine/tree/main/src/caffeine/script"><code>src/caffeine/script</code></a></span>
 </div>
 
@@ -11,10 +11,11 @@
 ## 1. Design rules
 
 1. **One name, one meaning.** Every capability exists in both languages with parallel names: Lua `caffeine.<area>.<verb>`, Dryad `caffeine_<area>_<verb>`. Name tables (keys, axes and actions) are shared C++ (`ScriptInputNames.hpp`), so both accept the same strings.
-2. **Thin bindings.** Logic lives in engine modules (`ScriptWorldApi.hpp` and friends); a binding validates arguments, calls it and logs errors. Natives never crash on an invalid id, a missing world or an unknown name.
-3. **Reflection first.** Component data goes through `caffeine.component` / `caffeine_component_*`, driven by the reflection registry, so a new component is reachable from scripts without new bindings.
-4. **Messages remain the editor's only mutation path.** Scripts act on the game world, not on editor state.
-5. **A feature is done when it is tested in both languages** (`tests/test_script.cpp`, `tests/test_dryad_host.cpp`) and has an entry in the `src/caffeine/script/api/*.json` registry, which generates the [reference](api/index.md).
+2. **One declaration.** A function is declared once, in `src/caffeine/script/api/<namespace>.json` (names, typed parameters, result, text), and implemented once, as `Api::Impl::<namespace>_<name>`. `python3 scripts/gen-script-api.py` writes the table that binds it to Lua and to Dryad with the same arguments, and refuses a function that is not in both. No new function gets a hand-written binding; the namespaces that still have them move into the table one by one.
+3. **Thin bindings.** Logic lives in engine modules (`ScriptWorldApi.hpp` and friends); an implementation calls it. A function never crashes on an invalid id, a missing world or an unknown name: in the table, a wrong or missing argument reads as the neutral value of its type (0, false, empty).
+4. **Reflection first.** Component data goes through `caffeine.component` / `caffeine_component_*`, driven by the reflection registry, so a new component is reachable from scripts without new bindings.
+5. **Messages remain the editor's only mutation path.** Scripts act on the game world, not on editor state.
+6. **A feature is done when it is tested in both languages** (`tests/test_script_api.cpp`, `tests/test_script.cpp`, `tests/test_dryad_host.cpp`) and declared in the `src/caffeine/script/api/*.json` registry, which generates the [reference](api/index.md).
 
 ## 2. Parity matrix
 
@@ -34,17 +35,18 @@
 | Deterministic random | yes | yes |
 | 3D physics: rays, forces, velocity, gravity | yes | yes |
 | Audio, scenes, session | yes | yes |
+| Game states (`caffeine.gameState`) | yes | yes |
 | Exposed variables (`Properties`) | yes | yes |
 | Isolated copy per entity (`Isolated`) | yes | no |
 | Reload while the game runs | no | yes |
 | Events, UI, 2D drawing, picking, assets, native modules | yes | no |
 | Animation, effects, navigation, post-process, procedural | yes | no |
 
-In total, 246 functions across 29 namespaces: Lua has 217 and Dryad has 111 (many exist in both).
+In total, 246 functions across 29 namespaces: Lua has 217 and Dryad has 119. 90 exist in both, 32 of them from the table; 127 are still Lua only and 29 Dryad only.
 
 ## 3. Known issues
 
-Current behaviour that contradicts what a script expects. Checked against the code on 2026-12-29; they are the first thing to fix (phase S0).
+Current behaviour that contradicts what a script expects. Checked against the code on 2026-12-29, the last two rows on 2027-01-01; they are the first thing to fix (phase S0).
 
 | Issue | Where | Effect |
 |---|---|---|
@@ -56,6 +58,8 @@ Current behaviour that contradicts what a script expects. Checked against the co
 | 3D collisions do not reach scripts | The `OnCollision3D` / `OnTrigger3D` events exist, but no subscriber calls scripts | There is no way to react to 3D contacts or triggers |
 | `caffeine.world.hasComponent` knows four names | `ScriptEngine.cpp`: only `Transform`, `Sprite`, `RigidBody2D`, `Collider2D` | For the others, use `caffeine.component.has` |
 | Isolated copies are not freed | `ScriptSystem.cpp`: the `path#id` environment stays in memory | With many entities created and destroyed, memory grows |
+| A Dryad hook has to take two parameters | `DryadHost::call` always passes `(entity, dt)` | `function onCreate(entity)` fails with "Function expects between 1 and 1 arguments, got 2"; write `onCreate(entity, dt)` |
+| Dryad has no plain way to measure a list | A Dryad array has no `length`; only the built-in `__runtime_array_length(list)` counts it | A script needs that name to walk what `caffeine_entity_find_all` or `caffeine_hierarchy_children` give |
 
 ## 4. The Script component
 
@@ -100,6 +104,15 @@ Scripts are sorted into groups and subgroups in two ways (`ScriptCatalog.hpp`):
 
 Each step ships with tests in both languages, a registry entry and a page in this section.
 
+### Phase T — One table for both languages and the nodes
+
+- [x] The table: declared in the registry, implemented once, bound to Lua and Dryad by `ScriptApiLua.cpp` and `ScriptApiDryad.cpp`; whole numbers reach Lua as integers.
+- [x] `entity`, `hierarchy`, `random`, `time` and `gameState` come from the table. Dryad gained `caffeine_entity_is_alive`, `caffeine_time_seed`, `caffeine_time_set_seed` and the five `caffeine_game_state_*` natives.
+- [x] Doppio's script editor (hover cards, completion, Ctrl+click) reads the registry: every function of both languages, with its parameter types.
+- [ ] The node editor offers one node per function of the table.
+- [ ] Move the hand-written namespaces into the table: the 58 functions bound twice, the 127 that are Lua only and the 29 that are Dryad only.
+- [ ] A result with named fields (a ray hit, a transform), for the functions that give a Lua table today.
+
 ### Phase S0 — Fix what already exists
 
 - [ ] `onFixedUpdate` on every entity: consume the fixed steps once per frame, before the loop, for Lua and Dryad.
@@ -108,6 +121,8 @@ Each step ships with tests in both languages, a registry entry and a page in thi
 - [ ] Reload Lua scripts during Play with `ScriptWatcher`, as Dryad already does.
 - [ ] `caffeine.world.hasComponent` through the reflection registry.
 - [ ] Error reports: script name, line and one Console entry per failure.
+- [ ] Dryad hooks that take fewer parameters than the engine passes (`onCreate(entity)`).
+- [ ] A length for lists in Dryad.
 
 ### Phase S1 — Close the parity gaps
 

@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Core</span>
-  <span>Última atualização: <time datetime="2026-11-19">2026-11-19</time></span>
+  <span>Última atualização: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Lua 5 · Dryad 5</span>
 </div>
 
@@ -26,7 +26,7 @@ Reinicia a sequência.
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>seed</code></td><td>number</td><td>Qualquer inteiro; 0 é substituído por um valor fixo.</td></tr>
+<tr><td><code>seed</code></td><td>integer</td><td>Qualquer inteiro; 0 é substituído por um valor fixo.</td></tr>
 </tbody>
 </table>
 
@@ -87,7 +87,7 @@ local x = caffeine.random.range(-5, 5)
 Lua: `caffeine.random.int` · Dryad: `caffeine_random_int`
 
 ```
-int(min, max) -> number
+int(min, max) -> integer
 ```
 
 Um inteiro aleatório, com os dois extremos incluídos.
@@ -95,12 +95,12 @@ Um inteiro aleatório, com os dois extremos incluídos.
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>min</code></td><td>number</td><td>Limite inferior (inclusivo).</td></tr>
-<tr><td><code>max</code></td><td>number</td><td>Limite superior (inclusivo); limites invertidos são trocados.</td></tr>
+<tr><td><code>min</code></td><td>integer</td><td>Limite inferior (inclusivo).</td></tr>
+<tr><td><code>max</code></td><td>integer</td><td>Limite superior (inclusivo); limites invertidos são trocados.</td></tr>
 </tbody>
 </table>
 
-**Devolve:** `number`. Um inteiro em [min, max].
+**Devolve:** `integer`. Um inteiro em [min, max].
 
 **Exemplo**
 

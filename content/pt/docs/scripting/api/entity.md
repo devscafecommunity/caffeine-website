@@ -3,8 +3,8 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Core</span>
-  <span>Última atualização: <time datetime="2026-11-19">2026-11-19</time></span>
-  <span>Lua 5 · Dryad 4</span>
+  <span>Última atualização: <time datetime="2027-01-01">2027-01-01</time></span>
+  <span>Lua 5 · Dryad 5</span>
 </div>
 
 <p class="doc-lede">Nomes e procura. As entidades são ids numéricos; o nome é opcional e não tem de ser único.</p>
@@ -26,7 +26,7 @@ Lê o nome de editor de uma entidade.
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>O id da entidade.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>O id da entidade.</td></tr>
 </tbody>
 </table>
 
@@ -51,7 +51,7 @@ Dá um nome a uma entidade para a poder encontrar depois.
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>O id da entidade.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>O id da entidade.</td></tr>
 <tr><td><code>name</code></td><td>string</td><td>Novo nome, até 63 caracteres.</td></tr>
 </tbody>
 </table>
@@ -69,7 +69,7 @@ caffeine.entity.setName(eid, "Boss")
 Lua: `caffeine.entity.find` · Dryad: `caffeine_entity_find`
 
 ```
-find(name) -> number
+find(name) -> entity
 ```
 
 Encontra uma entidade pelo nome.
@@ -81,7 +81,7 @@ Encontra uma entidade pelo nome.
 </tbody>
 </table>
 
-**Devolve:** `number`. O menor id que corresponde, ou 0 se nenhum.
+**Devolve:** `entity`. O menor id que corresponde, ou 0 se nenhum.
 
 **Exemplo**
 
@@ -94,7 +94,7 @@ local boss = caffeine.entity.find("Boss")
 Lua: `caffeine.entity.findAll` · Dryad: `caffeine_entity_find_all`
 
 ```
-findAll(name) -> table
+findAll(name) -> entities
 ```
 
 Encontra todas as entidades com um nome.
@@ -106,7 +106,7 @@ Encontra todas as entidades com um nome.
 </tbody>
 </table>
 
-**Devolve:** `table`. Array de ids que correspondem, por ordem crescente (vazio se nenhum).
+**Devolve:** `entities`. Array de ids que correspondem, por ordem crescente (vazio se nenhum).
 
 **Exemplo**
 
@@ -116,18 +116,18 @@ for _, id in ipairs(caffeine.entity.findAll("Coin")) do caffeine.world.destroy(i
 
 ## isAlive
 
-Lua: `caffeine.entity.isAlive`
+Lua: `caffeine.entity.isAlive` · Dryad: `caffeine_entity_is_alive`
 
 ```
 isAlive(entity) -> boolean
 ```
 
-Indica se um id ainda refere uma entidade viva. Dryad: usar caffeine_world_is_alive.
+Indica se um id ainda refere uma entidade viva.
 
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>O id da entidade.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>O id da entidade.</td></tr>
 </tbody>
 </table>
 

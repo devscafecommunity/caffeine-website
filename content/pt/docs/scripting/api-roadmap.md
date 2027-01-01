@@ -2,7 +2,7 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Última atualização: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Última atualização: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Fonte: <a href="https://github.com/devscafecommunity/caffeine/tree/main/src/caffeine/script"><code>src/caffeine/script</code></a></span>
 </div>
 
@@ -11,10 +11,11 @@
 ## 1. Regras de desenho
 
 1. **Um nome, um significado.** Cada capacidade existe nas duas linguagens com nomes paralelos: Lua `caffeine.<área>.<verbo>`, Dryad `caffeine_<área>_<verbo>`. As tabelas de nomes (teclas, eixos e ações) estão em C++ partilhado (`ScriptInputNames.hpp`), por isso as duas aceitam as mesmas strings.
-2. **Bindings finos.** A lógica vive nos módulos do motor (`ScriptWorldApi.hpp` e afins); um binding valida os argumentos, chama-a e regista erros. Os natives nunca rebentam com um id inválido, sem mundo ou com um nome desconhecido.
-3. **Reflexão primeiro.** Os dados de componentes passam por `caffeine.component` / `caffeine_component_*`, guiados pelo registo de reflexão, por isso um componente novo fica acessível aos scripts sem bindings novos.
-4. **As mensagens continuam a ser o único caminho de mutação do editor.** Os scripts atuam no mundo de jogo, não no estado do editor.
-5. **Uma funcionalidade está pronta quando tem teste nas duas linguagens** (`tests/test_script.cpp`, `tests/test_dryad_host.cpp`) e entrada no registo `src/caffeine/script/api/*.json`, que gera a [referência](api/index.md).
+2. **Uma declaração.** Uma função é declarada uma vez, em `src/caffeine/script/api/<namespace>.json` (nomes, parâmetros com tipo, resultado, texto), e implementada uma vez, como `Api::Impl::<namespace>_<nome>`. `python3 scripts/gen-script-api.py` escreve a tabela que a liga ao Lua e ao Dryad com os mesmos argumentos, e recusa uma função que não esteja nas duas. Nenhuma função nova recebe um binding escrito à mão; os namespaces que ainda os têm passam para a tabela um a um.
+3. **Bindings finos.** A lógica vive nos módulos do motor (`ScriptWorldApi.hpp` e afins); uma implementação chama-a. Uma função nunca rebenta com um id inválido, sem mundo ou com um nome desconhecido: na tabela, um argumento errado ou em falta lê-se como o valor neutro do seu tipo (0, false, vazio).
+4. **Reflexão primeiro.** Os dados de componentes passam por `caffeine.component` / `caffeine_component_*`, guiados pelo registo de reflexão, por isso um componente novo fica acessível aos scripts sem bindings novos.
+5. **As mensagens continuam a ser o único caminho de mutação do editor.** Os scripts atuam no mundo de jogo, não no estado do editor.
+6. **Uma funcionalidade está pronta quando tem teste nas duas linguagens** (`tests/test_script_api.cpp`, `tests/test_script.cpp`, `tests/test_dryad_host.cpp`) e está declarada no registo `src/caffeine/script/api/*.json`, que gera a [referência](api/index.md).
 
 ## 2. Matriz de paridade
 
@@ -34,17 +35,18 @@
 | Aleatório determinístico | sim | sim |
 | Física 3D: raios, forças, velocidade, gravidade | sim | sim |
 | Áudio, cenas, sessão | sim | sim |
+| Estados de jogo (`caffeine.gameState`) | sim | sim |
 | Variáveis expostas (`Properties`) | sim | sim |
 | Cópia isolada por entidade (`Isolated`) | sim | não |
 | Recarregar com o jogo a correr | não | sim |
 | Eventos, UI, desenho 2D, picking, assets, módulos nativos | sim | não |
 | Animação, efeitos, navegação, post-process, procedural | sim | não |
 
-No total, 246 funções em 29 namespaces: Lua tem 217 e Dryad tem 111 (muitas existem nas duas).
+No total, 246 funções em 29 namespaces: Lua tem 217 e Dryad tem 119. 90 existem nas duas, 32 delas a partir da tabela; 127 ainda são só Lua e 29 só Dryad.
 
 ## 3. Problemas conhecidos
 
-Comportamentos atuais que contradizem o que um script espera. Verificados no código em 2026-12-29; são a primeira coisa a resolver (fase S0).
+Comportamentos atuais que contradizem o que um script espera. Verificados no código em 2026-12-29, as duas últimas linhas em 2027-01-01; são a primeira coisa a resolver (fase S0).
 
 | Problema | Onde | Efeito |
 |---|---|---|
@@ -56,6 +58,8 @@ Comportamentos atuais que contradizem o que um script espera. Verificados no có
 | Colisões 3D não chegam aos scripts | Os eventos `OnCollision3D` / `OnTrigger3D` existem, mas não há subscritor que chame scripts | Não há forma de reagir a contactos ou triggers 3D |
 | `caffeine.world.hasComponent` conhece quatro nomes | `ScriptEngine.cpp`: só `Transform`, `Sprite`, `RigidBody2D`, `Collider2D` | Para os outros, use `caffeine.component.has` |
 | Cópias isoladas não são libertadas | `ScriptSystem.cpp`: o ambiente `caminho#id` fica em memória | Com muitas entidades criadas e destruídas, a memória cresce |
+| Um hook Dryad tem de receber dois parâmetros | `DryadHost::call` passa sempre `(entity, dt)` | `function onCreate(entity)` falha com "Function expects between 1 and 1 arguments, got 2"; escreva `onCreate(entity, dt)` |
+| O Dryad não tem forma simples de medir uma lista | Um array Dryad não tem `length`; só a função interna `__runtime_array_length(lista)` o conta | Um script precisa desse nome para percorrer o que `caffeine_entity_find_all` ou `caffeine_hierarchy_children` devolvem |
 
 ## 4. O componente Script
 
@@ -100,6 +104,15 @@ Os scripts classificam-se em grupos e subgrupos, de duas formas (`ScriptCatalog.
 
 Cada passo chega com testes nas duas linguagens, entrada no registo da API e uma página nesta secção.
 
+### Fase T — Uma tabela para as duas linguagens e os nós
+
+- [x] A tabela: declarada no registo, implementada uma vez, ligada ao Lua e ao Dryad por `ScriptApiLua.cpp` e `ScriptApiDryad.cpp`; os números inteiros chegam ao Lua como inteiros.
+- [x] `entity`, `hierarchy`, `random`, `time` e `gameState` saem da tabela. O Dryad ganhou `caffeine_entity_is_alive`, `caffeine_time_seed`, `caffeine_time_set_seed` e os cinco natives `caffeine_game_state_*`.
+- [x] O editor de scripts do Doppio (cartões de hover, completar, Ctrl+clique) lê o registo: todas as funções das duas linguagens, com os tipos dos parâmetros.
+- [ ] O editor de nós oferece um nó por cada função da tabela.
+- [ ] Passar para a tabela os namespaces escritos à mão: as 58 funções ligadas duas vezes, as 127 que são só Lua e as 29 que são só Dryad.
+- [ ] Um resultado com campos com nome (o impacto de um raio, um transform), para as funções que hoje devolvem uma tabela Lua.
+
 ### Fase S0 — Corrigir o que já existe
 
 - [ ] `onFixedUpdate` em todas as entidades: consumir os passos fixos uma vez por frame, antes do ciclo, para Lua e Dryad.
@@ -108,6 +121,8 @@ Cada passo chega com testes nas duas linguagens, entrada no registo da API e uma
 - [ ] Recarregar scripts Lua durante o Play com o `ScriptWatcher`, como o Dryad já faz.
 - [ ] `caffeine.world.hasComponent` pelo registo de reflexão.
 - [ ] Relatório de erros: nome do script, linha e uma entrada na Consola por cada falha.
+- [ ] Hooks Dryad que recebem menos parâmetros do que o motor passa (`onCreate(entity)`).
+- [ ] Um comprimento para as listas em Dryad.
 
 ### Fase S1 — Fechar as lacunas de paridade
 

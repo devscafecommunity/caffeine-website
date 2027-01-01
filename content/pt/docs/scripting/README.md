@@ -4,7 +4,7 @@
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Engine</span>
   <span class="doc-badge">Doppio</span>
-  <span>Verificado em: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Verificado em: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Fonte: <a href="https://github.com/devscafecommunity/caffeine/tree/main/src/caffeine/script"><code>src/caffeine/script</code></a></span>
 </div>
 
@@ -24,11 +24,13 @@
 
 As duas linguagens chamam a mesma implementação em C++, por isso uma função faz o mesmo nas duas. Os nomes são paralelos: `caffeine.input.isKeyDown` em Lua é `caffeine_input_key_down` em Dryad.
 
+As funções estão a passar para uma só tabela, onde cada uma é declarada uma vez e chega ao Lua e ao Dryad com os mesmos argumentos: `entity`, `hierarchy`, `random`, `time` e `gameState` já lá estão. O [roadmap](api-roadmap.md) diz o que ainda está escrito uma vez por linguagem.
+
 | | Lua | Dryad |
 |---|---|---|
 | Ficheiro | `.lua` | `.dyd` (mais um `.node.json` quando é editado em nós) |
 | Hooks | `onCreate`, `onUpdate`, `onFixedUpdate`, `onCollision`, `onPostProcess` | `onCreate`, `onUpdate`, `onFixedUpdate` |
-| API | Toda a referência (246 funções) | Tempo, input, mundo, componentes, matemática, física 3D, áudio, cenas, sessão, entidades, hierarquia, aleatório |
+| API | 217 das 246 funções da referência | 119 delas: tempo, input, mundo, componentes, matemática, física 3D, áudio, cenas, sessão, entidades, hierarquia, aleatório, estados de jogo |
 | Eventos, UI, desenho 2D, picking | sim | não |
 | Recarregar com o jogo a correr | não: as alterações entram no próximo Play | sim: o ficheiro é recompilado quando muda |
 | Editor visual | não | separador **Dryad Nodes** |
@@ -73,8 +75,9 @@ Os scripts de jogo correm num ambiente restrito. Têm `math`, `string`, `table`,
 | `ScriptEngine.hpp` / `.cpp` | VM Lua (sol2), ambientes, sandbox, load e chamadas de hooks |
 | `ScriptSystem.hpp` / `.cpp` | Corre os scripts Lua, Dryad, nativos, C++ e de post-process em cada frame |
 | `DryadHost.hpp` / `.cpp` | Um interpretador Dryad por ficheiro `.dyd`, com os natives `caffeine_*` |
-| `*Bindings.cpp` | Uma família de funções por ficheiro (mundo, áudio, física 3D, animação…) |
-| `api/*.json` | Registo da API: gera a referência e um teste falha se faltar um binding |
+| `api/*.json` | Registo da API: cada função é declarada aqui uma vez. Gera a referência, a tabela abaixo e a ajuda do editor de scripts do Doppio; um teste falha se faltar um binding |
+| `ScriptApi.hpp`, `ScriptApi*.cpp` | A tabela de funções de script: uma implementação por função, ligada ao Lua e ao Dryad por um adaptador cada (`scripts/gen-script-api.py` escreve-a a partir do registo) |
+| `*Bindings.cpp` | Bindings escritos à mão dos namespaces que ainda não estão na tabela, uma família de funções por ficheiro (mundo, áudio, física 3D, animação…) |
 | `ScriptTypes.hpp` | `ScriptComponent`, `NativeScriptComponent`, `CppScriptComponent` |
 | `ScriptProperties.hpp` | Leitura do campo `Properties` |
 | `ScriptCatalog.hpp` | Grupos e etiquetas dos scripts (`@group`, `@tags`) |

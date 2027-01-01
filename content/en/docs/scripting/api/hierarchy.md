@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Core</span>
-  <span>Last updated: <time datetime="2026-11-19">2026-11-19</time></span>
+  <span>Last updated: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Lua 6 · Dryad 6</span>
 </div>
 
@@ -18,7 +18,7 @@ Namespace: `caffeine.hierarchy` · Dryad prefix: `caffeine_hierarchy_`
 Lua: `caffeine.hierarchy.parent` · Dryad: `caffeine_hierarchy_parent`
 
 ```
-parent(entity) -> number
+parent(entity) -> entity
 ```
 
 Returns the parent of an entity.
@@ -26,11 +26,11 @@ Returns the parent of an entity.
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>The entity id.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>The entity id.</td></tr>
 </tbody>
 </table>
 
-**Returns:** `number`. The parent id, or 0 when it has none.
+**Returns:** `entity`. The parent id, or 0 when it has none.
 
 **Example**
 
@@ -51,8 +51,8 @@ Attaches an entity under another.
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>The child.</td></tr>
-<tr><td><code>parent</code></td><td>number</td><td>The new parent; 0 detaches.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>The child.</td></tr>
+<tr><td><code>parent</code></td><td>entity</td><td>The new parent; 0 detaches.</td></tr>
 </tbody>
 </table>
 
@@ -77,7 +77,7 @@ Removes the parent link.
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>The entity id.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>The entity id.</td></tr>
 </tbody>
 </table>
 
@@ -94,7 +94,7 @@ caffeine.hierarchy.detach(wheel)
 Lua: `caffeine.hierarchy.children` · Dryad: `caffeine_hierarchy_children`
 
 ```
-children(entity) -> table
+children(entity) -> entities
 ```
 
 Lists the direct children of an entity.
@@ -102,11 +102,11 @@ Lists the direct children of an entity.
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>The entity id.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>The entity id.</td></tr>
 </tbody>
 </table>
 
-**Returns:** `table`. Array of direct child ids, ascending.
+**Returns:** `entities`. Array of direct child ids, ascending.
 
 **Example**
 
@@ -119,7 +119,7 @@ for _, c in ipairs(caffeine.hierarchy.children(car)) do end
 Lua: `caffeine.hierarchy.childCount` · Dryad: `caffeine_hierarchy_child_count`
 
 ```
-childCount(entity) -> number
+childCount(entity) -> integer
 ```
 
 Counts the direct children.
@@ -127,11 +127,11 @@ Counts the direct children.
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>The entity id.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>The entity id.</td></tr>
 </tbody>
 </table>
 
-**Returns:** `number`. Number of direct children.
+**Returns:** `integer`. Number of direct children.
 
 **Example**
 
@@ -144,7 +144,7 @@ local n = caffeine.hierarchy.childCount(car)
 Lua: `caffeine.hierarchy.root` · Dryad: `caffeine_hierarchy_root`
 
 ```
-root(entity) -> number
+root(entity) -> entity
 ```
 
 Walks up to the top of the hierarchy.
@@ -152,11 +152,11 @@ Walks up to the top of the hierarchy.
 <table>
 <thead><tr><th>Parameters</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>The entity id.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>The entity id.</td></tr>
 </tbody>
 </table>
 
-**Returns:** `number`. The topmost ancestor (the entity itself when it has no parent).
+**Returns:** `entity`. The topmost ancestor (the entity itself when it has no parent).
 
 **Example**
 

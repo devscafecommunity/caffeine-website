@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
   <span class="doc-badge">Core</span>
-  <span>Última atualização: <time datetime="2026-11-19">2026-11-19</time></span>
+  <span>Última atualização: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Lua 6 · Dryad 6</span>
 </div>
 
@@ -18,7 +18,7 @@ Namespace: `caffeine.hierarchy` · Dryad prefix: `caffeine_hierarchy_`
 Lua: `caffeine.hierarchy.parent` · Dryad: `caffeine_hierarchy_parent`
 
 ```
-parent(entity) -> number
+parent(entity) -> entity
 ```
 
 Devolve o pai de uma entidade.
@@ -26,11 +26,11 @@ Devolve o pai de uma entidade.
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>O id da entidade.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>O id da entidade.</td></tr>
 </tbody>
 </table>
 
-**Devolve:** `number`. O id do pai, ou 0 se não tiver.
+**Devolve:** `entity`. O id do pai, ou 0 se não tiver.
 
 **Exemplo**
 
@@ -51,8 +51,8 @@ Liga uma entidade por baixo de outra.
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>O filho.</td></tr>
-<tr><td><code>parent</code></td><td>number</td><td>O novo pai; 0 desliga.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>O filho.</td></tr>
+<tr><td><code>parent</code></td><td>entity</td><td>O novo pai; 0 desliga.</td></tr>
 </tbody>
 </table>
 
@@ -77,7 +77,7 @@ Remove a ligação ao pai.
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>O id da entidade.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>O id da entidade.</td></tr>
 </tbody>
 </table>
 
@@ -94,7 +94,7 @@ caffeine.hierarchy.detach(wheel)
 Lua: `caffeine.hierarchy.children` · Dryad: `caffeine_hierarchy_children`
 
 ```
-children(entity) -> table
+children(entity) -> entities
 ```
 
 Lista os filhos diretos de uma entidade.
@@ -102,11 +102,11 @@ Lista os filhos diretos de uma entidade.
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>O id da entidade.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>O id da entidade.</td></tr>
 </tbody>
 </table>
 
-**Devolve:** `table`. Array de ids dos filhos diretos, por ordem crescente.
+**Devolve:** `entities`. Array de ids dos filhos diretos, por ordem crescente.
 
 **Exemplo**
 
@@ -119,7 +119,7 @@ for _, c in ipairs(caffeine.hierarchy.children(car)) do end
 Lua: `caffeine.hierarchy.childCount` · Dryad: `caffeine_hierarchy_child_count`
 
 ```
-childCount(entity) -> number
+childCount(entity) -> integer
 ```
 
 Conta os filhos diretos.
@@ -127,11 +127,11 @@ Conta os filhos diretos.
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>O id da entidade.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>O id da entidade.</td></tr>
 </tbody>
 </table>
 
-**Devolve:** `number`. Número de filhos diretos.
+**Devolve:** `integer`. Número de filhos diretos.
 
 **Exemplo**
 
@@ -144,7 +144,7 @@ local n = caffeine.hierarchy.childCount(car)
 Lua: `caffeine.hierarchy.root` · Dryad: `caffeine_hierarchy_root`
 
 ```
-root(entity) -> number
+root(entity) -> entity
 ```
 
 Sobe até ao topo da hierarquia.
@@ -152,11 +152,11 @@ Sobe até ao topo da hierarquia.
 <table>
 <thead><tr><th>Parâmetros</th><th>Tipo</th><th>Descrição</th></tr></thead>
 <tbody>
-<tr><td><code>entity</code></td><td>number</td><td>O id da entidade.</td></tr>
+<tr><td><code>entity</code></td><td>entity</td><td>O id da entidade.</td></tr>
 </tbody>
 </table>
 
-**Devolve:** `number`. O antepassado de topo (a própria entidade se não tiver pai).
+**Devolve:** `entity`. O antepassado de topo (a própria entidade se não tiver pai).
 
 **Exemplo**
 

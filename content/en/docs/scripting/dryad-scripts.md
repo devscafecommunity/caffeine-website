@@ -4,7 +4,7 @@
   <span class="doc-badge doc-badge--stable">Guide</span>
   <span class="doc-badge">Engine</span>
   <span class="doc-badge">Doppio</span>
-  <span>Verified: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Verified: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Source: <a href="https://github.com/devscafecommunity/caffeine/blob/main/src/caffeine/script/DryadHost.hpp"><code>script/DryadHost.hpp</code></a></span>
 </div>
 
@@ -15,7 +15,7 @@
 ```dryad
 let speed = 4;
 
-function onCreate(entity) {
+function onCreate(entity, dt) {
   caffeine_log("ready: " + caffeine_entity_name(entity));
 }
 
@@ -30,6 +30,8 @@ It does the same as the Lua example in [First script](first-script.md). Differen
 
 - Engine functions are **global natives** `caffeine_<area>_<verb>`, with no table: `caffeine_input_axis`, `caffeine_audio_play`, `caffeine_scene_load`.
 - `let` declares variables; blocks use braces; statements end with `;`.
+- Every hook takes two parameters, `(entity, dt)`, `onCreate` included: written with one, the call fails ([roadmap](api-roadmap.md)).
+- A function that gives a list, such as `caffeine_entity_find_all`, gives a Dryad array: `list[0]` is the first item and `__runtime_array_length(list)` counts them.
 - Top-level globals holding a number, boolean or text (`let speed = 4;`) are exposed variables: the component's `Properties` field changes them per entity, as in Lua.
 
 ## Hooks
@@ -45,7 +47,7 @@ Each `.dyd` file has **one interpreter**, shared by every entity using it. There
 
 ## What the API covers
 
-Dryad has 111 of the API's 246 functions. The [reference](api/index.md) shows each function's Dryad native when one exists.
+Dryad has 119 of the API's 246 functions. The [reference](api/index.md) shows each function's Dryad native when one exists.
 
 | Area | Natives |
 |---|---|
@@ -56,7 +58,7 @@ Dryad has 111 of the API's 246 functions. The [reference](api/index.md) shows ea
 | Entities and hierarchy | `caffeine_entity_*`, `caffeine_hierarchy_*` |
 | Math and random | `caffeine_math_*` (20 functions), `caffeine_random_*` |
 | 3D physics | `caffeine_physics3d_*` (rays, forces, velocity, gravity) |
-| Game | `caffeine_audio_*`, `caffeine_scene_*`, `caffeine_session_*`, `caffeine_log` |
+| Game | `caffeine_audio_*`, `caffeine_scene_*`, `caffeine_session_*`, `caffeine_game_state_*`, `caffeine_log` |
 
 Left out for now: events, UI, 2D drawing, picking, animation, effects, navigation, post-process and procedural. The [roadmap](api-roadmap.md) says in which order they will come.
 
