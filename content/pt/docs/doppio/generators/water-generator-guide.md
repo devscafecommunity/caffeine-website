@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Estável</span>
   <span class="doc-badge">Doppio</span>
-  <span>Última atualização: <time datetime="2026-11-20">2026-11-20</time></span>
+  <span>Última atualização: <time datetime="2027-01-01">2027-01-01</time></span>
 </div>
 
 <p class="doc-lede">Monte lagos, rios, mares e tempestades a partir de um grafo de nós e coloque-os como uma superfície de água animada do motor.</p>
@@ -20,8 +20,9 @@ as consultas de gameplay (`water_height`, para objetos flutuantes).
 
 
 <figure class="doc-figure">
-  <img src="../../images/doppio/water/water-presets.png" alt="Os oito presets, desenhados pelo motor" loading="lazy">
-  <figcaption>Os oito presets, desenhados pelo motor</figcaption>
+  <img src="../../images/doppio/water/water-presets.png" alt="Os oito presets sobre um fundo de areia em declive, desenhados pelo motor" loading="lazy">
+  <figcaption>Os oito presets sobre um fundo de areia em declive, desenhados pelo motor. As águas que ficam sobre chão que
+  se pode ver mostram-no na parte rasa; os dois mares mantêm o aspeto que tinham.</figcaption>
 </figure>
 
 <figure class="doc-figure">
@@ -46,7 +47,7 @@ Duas portas tipadas (duas cores); uma ligação só liga portas do mesmo tipo e 
 | Waves | **Gerstner Wave** (uma onda explícita), **Wind Sea** (um espetro a partir da velocidade do vento, direção, dispersão e choppiness), **Swell** (trens longos e regulares vindos de longe), **Ripples** (ondas curtas de muitas direções) |
 | Modifiers | **Merge Waves** (até quatro fontes; mantém as 16 mais fortes), **Scale Waves** (amplitude, comprimento de onda, choppiness, rotação) |
 | Look | **Water Material** |
-| Output | **Output**: tamanho X/Z, nível da água, profundidade, resolução da malha, escala de tempo, seed |
+| Output | **Output**: tamanho X/Z, nível da água, profundidade, resolução da malha, escala de tempo, seed, clareza, espuma da margem |
 
 A interação é a mesma dos outros geradores: paleta à esquerda, canvas ao centro, parâmetros e
 a **Surface preview** animada à direita. O undo/redo cobre todas as edições, *Export* escreve
@@ -63,6 +64,32 @@ clearcoat fino, transmissão e o índice de refração da água, alpha blend), e
 material fica visível no painel Assets e editável no separador **Material** como qualquer outro. O motor desenha a
 água com o material da entidade sempre que existe um (sem material recorre a um aspeto de água incorporado).
 Colocar outra vez regenera o `.mat` a partir do nó; mantenha as suas edições atribuindo depois o seu próprio material.
+
+## 1c. Água sobre o chão: clareza e espuma da margem
+
+Dois números do nó **Output** dizem o que a água faz onde fica sobre o chão. São ambos metros e, a 0, estão ambos
+desligados.
+
+| Número | O que faz |
+|---|---|
+| **Clarity (m)** | Até onde se vê dentro da água. O chão vê-se através da água rasa, desviado pela refração, e perde-se na funda, onde a cor do Water Material toma conta. À distância da clareza resta um décimo do chão. As cores que a água não tem vão primeiro: água azul-esverdeada põe o fundo azul-esverdeado antes de o esconder. |
+| **Shore foam (m)** | A profundidade de água que leva espuma onde encontra o chão. A faixa avança e recua ao longo da margem e desfaz-se em renda para o lado da água aberta. A água parada não tem: um lago fica a 0. |
+
+<figure class="doc-figure">
+  <img src="../../images/doppio/water/lake-shallows.png" alt="O exemplo Lake visto de cima da água rasa: seixos vistos através da água, perdidos em azul-esverdeado mais adiante" loading="lazy">
+  <figcaption>O exemplo Lake visto de cima da água rasa, com uma clareza de 5 m: os seixos do fundo veem-se bem sob um metro de
+  água e desaparecem sob cinco.</figcaption>
+</figure>
+
+1. Selecione o nó **Output** e defina **Clarity (m)**: cerca de 0,5 para um pântano, 5 para um lago, 25 para uma piscina.
+2. Dê a um mar, a um rio ou a uma lagoa um **Shore foam (m)** de 0,1 a 0,3.
+3. **Place in scene.** A água que já está na cena tem os mesmos dois números no Inspector, como **Clarity** e **Shore Foam**
+   do seu componente de água.
+
+Com clareza, a água espelha como a água espelha: um quinquagésimo do que está por cima quando vista de cima, quase tudo em
+ângulo rasante. A 0 mantém o aspeto que sempre teve, que espelha muito mais de cima e dá a profundidade só pelo ângulo de
+visão. A água funda com clareza é por isso mais escura do que a mesma água sem ela, e precisa de um céu para espelhar: numa
+cena sem Sky fica quase preta.
 
 ## 2. Porque é modular e barato
 
@@ -91,6 +118,10 @@ Cada um é um grafo que pode abrir e editar. Propriedades testadas: todos os pre
 mais alta do que o mar, que é mais alto do que o lago, um mar mais tempestuoso tem um limiar de espuma mais baixo, as seeds alteram
 as ondas, e nenhum preset contém uma onda que a sua malha não consiga mostrar.
 
+As águas que ficam sobre chão que se pode ver têm clareza: **Swamp** 0,4 m, **Pond** 0,8 m, **River** 2,5 m, **Calm Lake**
+6 m, **Tropical Lagoon** 14 m e **Swimming Pool** 25 m; River e Tropical Lagoon têm também espuma da margem. **Open Sea** e
+**Storm** deixam as duas a 0.
+
 ## 4. Lado do motor (C ABI v7)
 
 * `NaturalFluidComponent` ganhou `customWaveCount` e `customWaves[16][6]`, **acrescentados** no fim: cenas
@@ -113,6 +144,15 @@ as ondas, e nenhum preset contém uma onda que a sua malha não consiga mostrar.
   **cor de profundidade** (águas rasas turquesa ao olhar para baixo, azul profundo em ângulos rasantes), **whitecaps** a partir do
   Jacobiano das ondas (cristas que se comprimem), quebrados por ruído, e brilhos do sol vindos das ondulações na
   superfície polida. O corpo continua a ser o caminho PBR transparente com o F0 baixo reajustado e o clearcoat fino.
+* **A água como volume (C ABI v40).** `NaturalFluidComponent` ganhou `clarity` e `shoreFoam`, acrescentados no fim como as
+  ondas, por isso as cenas mais antigas carregam com os dois a 0. `CaffeineWaterDepth` transporta-os por
+  `caffeine_session_set_water_depth` e `caffeine_session_water_depth`; é uma estrutura à parte, para `CaffeineWater` manter
+  o tamanho. O crate Rust tem-nos como `Water::clarity` e `Water::shore_foam`, definidos e lidos com a água.
+* **Como a profundidade é desenhada.** Antes da passagem das coisas transparentes, o renderer guarda uma cópia da cor e da
+  profundidade da cena opaca; a água com um dos números acima de 0 é desenhada nessa passagem. Para cada píxel o shader
+  mede a água entre a superfície e o chão ao longo do raio de visão, desvia a leitura pela refração e mistura o chão com a
+  cor iluminada da água por `exp(-absorção x caminho)`, uma absorção por canal de cor, tirada da cor da água. A
+  profundidade só é copiada enquanto houver água dessas à vista.
 
 ### Artefactos que foram corrigidos (e porque não podem voltar)
 
@@ -174,9 +214,9 @@ O que isto muda no roadmap, por ordem:
 * **Caos antes do polimento.** Adicionar ondas *com variação espacial* e *sem repetição*: um **nó de oceano FFT/espetro**
   com várias centenas de componentes, **amplitude e direção moduladas por ruído** (para que dois troços nunca sejam
   iguais), **grupos de ondas** e **espuma de rebentação**. Um Wind Sea feito à mão com 8-12 ondas terá sempre um aspeto arrumado.
-* **A água como volume.** Absorção e cor baseadas na profundidade, refração do que está sob a superfície,
-  **caustics** projetadas em chãos e paredes, e **god rays**. Um corpo de água passa então a precisar de uma **forma de contentor**
-  (piscina, bacia, linha de costa), e não apenas de um retângulo plano.
+* **A água como volume.** A absorção e a cor baseadas na profundidade e a refração do que está sob a superfície estão feitas
+  (secção 1c); as **caustics** projetadas em chãos e paredes e os **god rays** não. O contentor é o terreno: uma bacia
+  segura um lago, como no exemplo Lake.
 * **Uma camada de simulação ao lado das ondas.** Um **nó de solver de height field** (gotas, impactos, chuva, reflexão
   nas fronteiras) adicionado por cima das ondas analíticas; os objetos acrescentam **flutuabilidade** e empurram a superfície de volta
   (**interação nos dois sentidos**), com `water_height` já disponível para a primeira metade.
@@ -189,27 +229,36 @@ O que isto muda no roadmap, por ordem:
 
 Esta é a base da reformulação, não a totalidade. Estado honesto:
 
-* **O shading da água é um modo do shader iluminado, não um shader de água completo.** Feito: detalhe de ondulação, cor
-  tipo profundidade a partir do ângulo de visão, whitecaps, ondas na GPU. Ainda em falta: **absorção real baseada na profundidade** (precisa
-  da profundidade do chão), **refração** com um chão, **espuma na linha de costa**, **caustics**, **god rays**, e a
-  **cor do nó Look ainda não varia com a profundidade**, e **não há reflexo de objetos** (veja a tabela
-  acima: o traço em espaço de ecrã está desligado para a água, uma passagem de reflexo planar é a solução). A grelha do editor vê-se
-  através de água límpida (faz parte da cena refratada).
+* **O shading da água é um modo do shader iluminado, não um shader de água completo.** Feito: detalhe de ondulação,
+  whitecaps, ondas na GPU e, com clareza, o chão visto através da água, a refração e a espuma da margem (secção 1c). Ainda
+  em falta: **caustics**, **god rays** e o **reflexo de objetos**: a água só espelha o céu, por isso uma montanha ou uma
+  árvore na outra margem não aparecem nela (o traço em espaço de ecrã está desligado para a água, uma passagem de reflexo
+  planar é a solução). A grelha do editor vê-se através de água límpida (faz parte da cena refratada).
+* **A clareza trabalha com o que está no ecrã.** O chão é lido da imagem da cena opaca: o que está fora do ecrã, ou atrás de
+  algo que fica à frente da água, não se vê através dela, e o desvio da refração é encurtado junto às bordas da imagem.
+  Outras coisas transparentes sob a superfície (vidro, uma segunda água) não se veem através dela. Vale uma só lei de cor
+  para o corpo todo: sem lodo junto à margem, sem algas.
+* **A espuma da margem é um padrão, não uma simulação.** Não conhece as ondas que chegam à margem, e uma faixa com mais de
+  cerca de meio metro de largura parece tinta.
 * **Grelha com deslocamento de vértices**, até 256 x 256 células (alguns milhares de quads não custam nada agora; a grelha já não é
   reconstruída). Uma **malha clipmap/LOD** em torno da câmara é o que permite a um oceano chegar ao horizonte com o detalhe
   perto de si; as ondas já são dados simples para isso.
 * **Pré-visualização sem órbita**: o separador pré-visualiza a superfície de cima; o aspeto 3D está no viewport depois de Place.
 * Sem nó de **oceano FFT**, sem **flow maps** (os rios são ondas esticadas, não advetadas), sem **ondulações
   interativas** de objetos ainda (o solver de águas rasas existe no motor e é a forma de as obter), sem componente de
-  **flutuabilidade**, e os corpos de água são retângulos planos (sem linhas de costa nem ilhas).
-* Uma só cor de água por corpo; um Look não pode variar com a profundidade até o shader chegar.
-* O Nature Generator pode dispersar plantas e rochas nas margens quando os corpos tiverem linhas de costa.
+  **flutuabilidade**, e os corpos de água são retângulos planos: uma margem ou uma ilha é onde o chão sai de
+  dentro de um.
+* As plantas e as rochas da margem pintam-se com o [Terrain Vegetation](../terrain-editing/terrain-vegetation-guide.md). A
+  máscara `wetness` do terreno, que vale 1 abaixo do nível do mar do Terrain Generator e cai para 0 um pouco acima, mantém uma
+  espécie na margem seca ou na linha de água: o exemplo Lake faz isto.
 
 ## 7. Regenerar as imagens
 
 ```bash
 ./scripts/capture-water-docs.sh                                   # the tab (headless, no engine)
 DOPPIO_WATER_DUMP=/tmp/water cargo test -p doppio-ui --lib water_presets_render   # engine renders of every preset
+./scripts/render-world-docs.sh                                    # the preset sheet and the animated storm
+DOPPIO_EXAMPLES_ONLY=lake ./scripts/build-examples.sh /tmp/examples   # the Lake through its cameras
 ```
 
 ## O material é um asset desde o início

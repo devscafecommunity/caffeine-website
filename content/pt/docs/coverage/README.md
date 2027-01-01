@@ -15,7 +15,7 @@
 </div>
 
 <div class="cov-map">
-<section class="cov-branch" style="--grow:86462">
+<section class="cov-branch" style="--grow:86547">
   <header class="cov-branch__head" style="--c:hsl(89 70% 42%)"><a href="#caffeine">Motor Caffeine</a><span>74</span></header>
   <div class="cov-branch__areas">
     <div class="cov-area" style="--grow:3773">
@@ -33,12 +33,12 @@
         <a class="cov-tile" href="#caffeine-foundation-math" style="--c:hsl(118 70% 42%);--grow:827" title="Biblioteca matemática — 99&#10;Estado: feito&#10;Testes: 49&#10;Cobertura de linhas: 95%&#10;Docs: 2"><span class="cov-tile__name">Biblioteca matemática</span><span class="cov-tile__score">99</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:10611">
-      <div class="cov-area__head" style="--c:hsl(92 70% 42%)"><a href="#caffeine-ecs-scenes">ECS e cenas</a><span>77</span></div>
+    <div class="cov-area" style="--grow:10613">
+      <div class="cov-area__head" style="--c:hsl(91 70% 42%)"><a href="#caffeine-ecs-scenes">ECS e cenas</a><span>76</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#caffeine-ecs-scenes-ecs-core" style="--c:hsl(78 70% 42%);--grow:1078" title="Núcleo ECS — 65&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: 81%&#10;Docs: 3&#10;Problemas em aberto: 1"><span class="cov-tile__name">Núcleo ECS</span><span class="cov-tile__score">65</span></a>
         <a class="cov-tile" href="#caffeine-ecs-scenes-components" style="--c:hsl(81 70% 42%);--grow:1010" title="Componentes incluídos — 68&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: 71%&#10;Docs: 2"><span class="cov-tile__name">Componentes incluídos</span><span class="cov-tile__score">68</span></a>
-        <a class="cov-tile" href="#caffeine-ecs-scenes-reflection" style="--c:hsl(110 70% 42%);--grow:1499" title="Reflexão de componentes — 92&#10;Estado: feito&#10;Testes: 4&#10;Cobertura de linhas: 86%&#10;Docs: 1"><span class="cov-tile__name">Reflexão de componentes</span><span class="cov-tile__score">92</span></a>
+        <a class="cov-tile" href="#caffeine-ecs-scenes-reflection" style="--c:hsl(106 70% 42%);--grow:1501" title="Reflexão de componentes — 88&#10;Estado: feito&#10;Testes: 4&#10;Cobertura de linhas: 86%&#10;Docs: 1"><span class="cov-tile__name">Reflexão de componentes</span><span class="cov-tile__score">88</span></a>
         <a class="cov-tile" href="#caffeine-ecs-scenes-scene-hierarchy" style="--c:hsl(118 70% 42%);--grow:150" title="Hierarquia da cena — 98&#10;Estado: feito&#10;Testes: 21&#10;Cobertura de linhas: 93%&#10;Docs: 1"><span class="cov-tile__name">Hierarquia da cena</span><span class="cov-tile__score">98</span></a>
         <a class="cov-tile" href="#caffeine-ecs-scenes-scene-serialization" style="--c:hsl(104 70% 42%);--grow:3141" title="Ficheiros de cena — 87&#10;Estado: feito&#10;Testes: 30&#10;Cobertura de linhas: 46%&#10;Docs: 1"><span class="cov-tile__name">Ficheiros de cena</span><span class="cov-tile__score">87</span></a>
         <a class="cov-tile" href="#caffeine-ecs-scenes-scene-manager" style="--c:hsl(84 70% 42%);--grow:150" title="Gestor de cenas — 70&#10;Estado: parcial&#10;Testes: 21&#10;Cobertura de linhas: 75%&#10;Docs: 1&#10;Problemas em aberto: 2"><span class="cov-tile__name">Gestor de cenas</span><span class="cov-tile__score">70</span></a>
@@ -65,10 +65,10 @@
         <a class="cov-tile" href="#caffeine-assets-prefabs" style="--c:hsl(37 70% 42%);--grow:629" title="Prefabs — 31&#10;Estado: parcial&#10;Testes: 0&#10;Cobertura de linhas: 0%&#10;Docs: 1&#10;Problemas em aberto: 1"><span class="cov-tile__name">Prefabs</span><span class="cov-tile__score">31</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:11502">
+    <div class="cov-area" style="--grow:11537">
       <div class="cov-area__head" style="--c:hsl(65 70% 42%)"><a href="#caffeine-rendering">Renderização</a><span>54</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#caffeine-rendering-scene-renderer" style="--c:hsl(37 70% 42%);--grow:5750" title="Renderizador de cena — 31&#10;Estado: parcial&#10;Testes: 0&#10;Cobertura de linhas: 0%&#10;Docs: 2&#10;Problemas em aberto: 1"><span class="cov-tile__name">Renderizador de cena</span><span class="cov-tile__score">31</span></a>
+        <a class="cov-tile" href="#caffeine-rendering-scene-renderer" style="--c:hsl(37 70% 42%);--grow:5785" title="Renderizador de cena — 31&#10;Estado: parcial&#10;Testes: 0&#10;Cobertura de linhas: 0%&#10;Docs: 2&#10;Problemas em aberto: 1"><span class="cov-tile__name">Renderizador de cena</span><span class="cov-tile__score">31</span></a>
         <a class="cov-tile" href="#caffeine-rendering-forward-features" style="--c:hsl(116 70% 42%);--grow:151" title="Funcionalidades forward — 97&#10;Estado: feito&#10;Testes: 3&#10;Cobertura de linhas: 88%&#10;Docs: 2"><span class="cov-tile__name">Funcionalidades forward</span><span class="cov-tile__score">97</span></a>
         <a class="cov-tile" href="#caffeine-rendering-materials-textures" style="--c:hsl(92 70% 42%);--grow:1159" title="Materiais e texturas — 77&#10;Estado: feito&#10;Testes: 61&#10;Cobertura de linhas: 7%&#10;Docs: 3"><span class="cov-tile__name">Materiais e texturas</span><span class="cov-tile__score">77</span></a>
         <a class="cov-tile" href="#caffeine-rendering-meshes-culling" style="--c:hsl(90 70% 42%);--grow:673" title="Malhas e culling — 75&#10;Estado: parcial&#10;Testes: 36&#10;Cobertura de linhas: 75%&#10;Docs: 2&#10;Problemas em aberto: 1"><span class="cov-tile__name">Malhas e culling</span><span class="cov-tile__score">75</span></a>
@@ -134,10 +134,10 @@
         <a class="cov-tile cov-tile--planned" href="#caffeine-vegetation-impostors" style="--c:hsl(24 70% 42%);--grow:150" title="Impostores — 20&#10;Estado: planeado&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Impostores</span><span class="cov-tile__score">20</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:1921">
-      <div class="cov-area__head" style="--c:hsl(97 70% 42%)"><a href="#caffeine-water-fluids">Água e fluidos</a><span>81</span></div>
+    <div class="cov-area" style="--grow:1927">
+      <div class="cov-area__head" style="--c:hsl(98 70% 42%)"><a href="#caffeine-water-fluids">Água e fluidos</a><span>81</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#caffeine-water-fluids-natural-fluids" style="--c:hsl(115 70% 42%);--grow:408" title="Natural Fluids — 95&#10;Estado: feito&#10;Testes: 10&#10;Cobertura de linhas: 82%&#10;Docs: 2"><span class="cov-tile__name">Natural Fluids</span><span class="cov-tile__score">95</span></a>
+        <a class="cov-tile" href="#caffeine-water-fluids-natural-fluids" style="--c:hsl(115 70% 42%);--grow:414" title="Natural Fluids — 95&#10;Estado: feito&#10;Testes: 10&#10;Cobertura de linhas: 82%&#10;Docs: 2"><span class="cov-tile__name">Natural Fluids</span><span class="cov-tile__score">95</span></a>
         <a class="cov-tile" href="#caffeine-water-fluids-waves" style="--c:hsl(111 70% 42%);--grow:600" title="Ondas e águas pouco profundas — 92&#10;Estado: feito&#10;Testes: 3&#10;Cobertura de linhas: 69%&#10;Docs: 1"><span class="cov-tile__name">Ondas e águas pouco profundas</span><span class="cov-tile__score">92</span></a>
         <a class="cov-tile" href="#caffeine-water-fluids-euler-fluids" style="--c:hsl(81 70% 42%);--grow:913" title="Solucionadores de fluidos — 68&#10;Estado: parcial&#10;Testes: 6&#10;Cobertura de linhas: 46%&#10;Docs: 1&#10;Problemas em aberto: 1"><span class="cov-tile__name">Solucionadores de fluidos</span><span class="cov-tile__score">68</span></a>
       </div>
@@ -245,10 +245,10 @@
         <a class="cov-tile" href="#caffeine-runtime-audio-demo" style="--c:hsl(80 70% 42%);--grow:351" title="Demo de áudio — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Demo de áudio</span><span class="cov-tile__score">67</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:7235">
+    <div class="cov-area" style="--grow:7277">
       <div class="cov-area__head" style="--c:hsl(109 70% 42%)"><a href="#caffeine-capi-plugins">API C e plugins</a><span>90</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#caffeine-capi-plugins-engine-c-api" style="--c:hsl(111 70% 42%);--grow:6666" title="API C do motor — 93&#10;Estado: feito&#10;Testes: 45&#10;Cobertura de linhas: 71%&#10;Docs: 2"><span class="cov-tile__name">API C do motor</span><span class="cov-tile__score">93</span></a>
+        <a class="cov-tile" href="#caffeine-capi-plugins-engine-c-api" style="--c:hsl(111 70% 42%);--grow:6708" title="API C do motor — 93&#10;Estado: feito&#10;Testes: 45&#10;Cobertura de linhas: 71%&#10;Docs: 2"><span class="cov-tile__name">API C do motor</span><span class="cov-tile__score">93</span></a>
         <a class="cov-tile" href="#caffeine-capi-plugins-world-composer-api" style="--c:hsl(103 70% 42%);--grow:299" title="API do World Composer — 86&#10;Estado: feito&#10;Testes: 1&#10;Cobertura de linhas: 95%&#10;Docs: 1"><span class="cov-tile__name">API do World Composer</span><span class="cov-tile__score">86</span></a>
         <a class="cov-tile" href="#caffeine-capi-plugins-plugin-sdk" style="--c:hsl(52 70% 42%);--grow:232" title="SDK de plugins do editor — 43&#10;Estado: parcial&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 4&#10;Problemas em aberto: 1"><span class="cov-tile__name">SDK de plugins do editor</span><span class="cov-tile__score">43</span></a>
         <a class="cov-tile" href="#caffeine-capi-plugins-native-modules" style="--c:hsl(80 70% 42%);--grow:150" title="ABI de módulos nativos — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">ABI de módulos nativos</span><span class="cov-tile__score">67</span></a>
@@ -267,13 +267,13 @@
     </div>
   </div>
 </section>
-<section class="cov-branch" style="--grow:146958">
+<section class="cov-branch" style="--grow:147513">
   <header class="cov-branch__head" style="--c:hsl(104 70% 42%)"><a href="#doppio">Editor Doppio</a><span>87</span></header>
   <div class="cov-branch__areas">
-    <div class="cov-area" style="--grow:15767">
+    <div class="cov-area" style="--grow:15773">
       <div class="cov-area__head" style="--c:hsl(85 70% 42%)"><a href="#doppio-shell">Estrutura do editor</a><span>71</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#doppio-shell-app" style="--c:hsl(81 70% 42%);--grow:11023" title="Aplicação do editor — 68&#10;Estado: feito&#10;Testes: 1&#10;Cobertura de linhas: sem dados&#10;Docs: 2"><span class="cov-tile__name">Aplicação do editor</span><span class="cov-tile__score">68</span></a>
+        <a class="cov-tile" href="#doppio-shell-app" style="--c:hsl(81 70% 42%);--grow:11029" title="Aplicação do editor — 68&#10;Estado: feito&#10;Testes: 1&#10;Cobertura de linhas: sem dados&#10;Docs: 2"><span class="cov-tile__name">Aplicação do editor</span><span class="cov-tile__score">68</span></a>
         <a class="cov-tile" href="#doppio-shell-undo-history" style="--c:hsl(120 70% 42%);--grow:337" title="Histórico de anulação — 100&#10;Estado: feito&#10;Testes: 9&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Histórico de anulação</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-shell-docking" style="--c:hsl(90 70% 42%);--grow:1162" title="Ancoragem e separadores — 75&#10;Estado: feito&#10;Testes: 1&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Ancoragem e separadores</span><span class="cov-tile__score">75</span></a>
         <a class="cov-tile" href="#doppio-shell-theme" style="--c:hsl(80 70% 42%);--grow:917" title="Tema e ícones — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Tema e ícones</span><span class="cov-tile__score">67</span></a>
@@ -316,11 +316,11 @@
         <a class="cov-tile" href="#doppio-terrain-editing-scatter" style="--c:hsl(120 70% 42%);--grow:802" title="Dispersão — 100&#10;Estado: feito&#10;Testes: 4&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Dispersão</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:29648">
+    <div class="cov-area" style="--grow:29721">
       <div class="cov-area__head" style="--c:hsl(109 70% 42%)"><a href="#doppio-generators">Geradores</a><span>91</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-generators-terrain-generator" style="--c:hsl(98 70% 42%);--grow:3483" title="Gerador de terreno — 81&#10;Estado: parcial&#10;Testes: 13&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gerador de terreno</span><span class="cov-tile__score">81</span></a>
-        <a class="cov-tile" href="#doppio-generators-water-generator" style="--c:hsl(120 70% 42%);--grow:2648" title="Gerador de água — 100&#10;Estado: feito&#10;Testes: 12&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gerador de água</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-generators-water-generator" style="--c:hsl(120 70% 42%);--grow:2721" title="Gerador de água — 100&#10;Estado: feito&#10;Testes: 13&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gerador de água</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-generators-nature-generator" style="--c:hsl(120 70% 42%);--grow:15866" title="Gerador de natureza — 100&#10;Estado: feito&#10;Testes: 58&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gerador de natureza</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-generators-texture-generator" style="--c:hsl(98 70% 42%);--grow:2063" title="Gerador de texturas — 81&#10;Estado: parcial&#10;Testes: 7&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gerador de texturas</span><span class="cov-tile__score">81</span></a>
         <a class="cov-tile" href="#doppio-generators-recipes" style="--c:hsl(98 70% 42%);--grow:1154" title="Receitas de geradores — 81&#10;Estado: parcial&#10;Testes: 16&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Receitas de geradores</span><span class="cov-tile__score">81</span></a>
@@ -349,7 +349,7 @@
         <a class="cov-tile" href="#doppio-scripting-tools-dryad-nodes" style="--c:hsl(120 70% 42%);--grow:4610" title="Nós Dryad — 100&#10;Estado: feito&#10;Testes: 24&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Nós Dryad</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:8070">
+    <div class="cov-area" style="--grow:8122">
       <div class="cov-area__head" style="--c:hsl(117 70% 42%)"><a href="#doppio-assets-project">Assets e projetos</a><span>97</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-assets-project-project-manager" style="--c:hsl(120 70% 42%);--grow:1302" title="Gestor de projetos — 100&#10;Estado: feito&#10;Testes: 6&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Gestor de projetos</span><span class="cov-tile__score">100</span></a>
@@ -357,25 +357,25 @@
         <a class="cov-tile" href="#doppio-assets-project-asset-picker" style="--c:hsl(80 70% 42%);--grow:652" title="Campos de assets — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Campos de assets</span><span class="cov-tile__score">67</span></a>
         <a class="cov-tile" href="#doppio-assets-project-asset-wizard" style="--c:hsl(120 70% 42%);--grow:829" title="Assistente de assets — 100&#10;Estado: feito&#10;Testes: 7&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Assistente de assets</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-assets-project-file-browser" style="--c:hsl(120 70% 42%);--grow:854" title="Navegador de ficheiros — 100&#10;Estado: feito&#10;Testes: 11&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Navegador de ficheiros</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-assets-project-example-projects" style="--c:hsl(120 70% 42%);--grow:2755" title="Projetos de exemplo — 100&#10;Estado: feito&#10;Testes: 18&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Projetos de exemplo</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-assets-project-example-projects" style="--c:hsl(120 70% 42%);--grow:2807" title="Projetos de exemplo — 100&#10;Estado: feito&#10;Testes: 18&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Projetos de exemplo</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:33014">
+    <div class="cov-area" style="--grow:33200">
       <div class="cov-area__head" style="--c:hsl(109 70% 42%)"><a href="#doppio-automation">Automação</a><span>91</span></div>
       <div class="cov-area__items">
         <a class="cov-tile" href="#doppio-automation-headless-driver" style="--c:hsl(117 70% 42%);--grow:4114" title="Driver headless — 98&#10;Estado: feito&#10;Testes: 13&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Driver headless</span><span class="cov-tile__score">98</span></a>
         <a class="cov-tile" href="#doppio-automation-agent-bridge" style="--c:hsl(80 70% 42%);--grow:4319" title="Ponte para agentes — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Ponte para agentes</span><span class="cov-tile__score">67</span></a>
         <a class="cov-tile" href="#doppio-automation-ui-ids" style="--c:hsl(85 70% 42%);--grow:5013" title="Ids de widgets — 71&#10;Estado: feito&#10;Testes: 2&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Ids de widgets</span><span class="cov-tile__score">71</span></a>
-        <a class="cov-tile" href="#doppio-automation-ui-tests" style="--c:hsl(120 70% 42%);--grow:19568" title="Testes da interface — 100&#10;Estado: feito&#10;Testes: 374&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Testes da interface</span><span class="cov-tile__score">100</span></a>
+        <a class="cov-tile" href="#doppio-automation-ui-tests" style="--c:hsl(120 70% 42%);--grow:19754" title="Testes da interface — 100&#10;Estado: feito&#10;Testes: 376&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Testes da interface</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
-    <div class="cov-area" style="--grow:8960">
+    <div class="cov-area" style="--grow:9198">
       <div class="cov-area__head" style="--c:hsl(103 70% 42%)"><a href="#doppio-engine-bindings">Bindings do motor</a><span>86</span></div>
       <div class="cov-area__items">
-        <a class="cov-tile" href="#doppio-engine-bindings-capi-core" style="--c:hsl(99 70% 42%);--grow:6827" title="Bindings da C ABI — 83&#10;Estado: feito&#10;Testes: 11&#10;Cobertura de linhas: sem dados&#10;Docs: 2"><span class="cov-tile__name">Bindings da C ABI</span><span class="cov-tile__score">83</span></a>
+        <a class="cov-tile" href="#doppio-engine-bindings-capi-core" style="--c:hsl(100 70% 42%);--grow:7042" title="Bindings da C ABI — 83&#10;Estado: feito&#10;Testes: 12&#10;Cobertura de linhas: sem dados&#10;Docs: 2"><span class="cov-tile__name">Bindings da C ABI</span><span class="cov-tile__score">83</span></a>
         <a class="cov-tile" href="#doppio-engine-bindings-animation-bindings" style="--c:hsl(120 70% 42%);--grow:541" title="Bindings de animação — 100&#10;Estado: feito&#10;Testes: 4&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Bindings de animação</span><span class="cov-tile__score">100</span></a>
         <a class="cov-tile" href="#doppio-engine-bindings-material-bindings" style="--c:hsl(120 70% 42%);--grow:432" title="Bindings de materiais — 100&#10;Estado: feito&#10;Testes: 8&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Bindings de materiais</span><span class="cov-tile__score">100</span></a>
-        <a class="cov-tile" href="#doppio-engine-bindings-terrain-water-bindings" style="--c:hsl(80 70% 42%);--grow:311" title="Bindings de terreno e água — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 2"><span class="cov-tile__name">Bindings de terreno e água</span><span class="cov-tile__score">67</span></a>
+        <a class="cov-tile" href="#doppio-engine-bindings-terrain-water-bindings" style="--c:hsl(80 70% 42%);--grow:334" title="Bindings de terreno e água — 67&#10;Estado: feito&#10;Testes: 0&#10;Cobertura de linhas: sem dados&#10;Docs: 2"><span class="cov-tile__name">Bindings de terreno e água</span><span class="cov-tile__score">67</span></a>
         <a class="cov-tile" href="#doppio-engine-bindings-world-bindings" style="--c:hsl(120 70% 42%);--grow:849" title="Bindings do mundo — 100&#10;Estado: feito&#10;Testes: 3&#10;Cobertura de linhas: sem dados&#10;Docs: 1"><span class="cov-tile__name">Bindings do mundo</span><span class="cov-tile__score">100</span></a>
       </div>
     </div>
@@ -448,7 +448,7 @@ A camada base que todos os módulos do motor usam: tipos, ciclo de jogo e tempor
 </tbody>
 </table>
 
-<h3 id="caffeine-ecs-scenes">ECS e cenas <span class="cov-score" style="--c:hsl(92 70% 42%)">77</span></h3>
+<h3 id="caffeine-ecs-scenes">ECS e cenas <span class="cov-score" style="--c:hsl(91 70% 42%)">76</span></h3>
 
 O armazenamento entidade-componente, os componentes incluídos, reflexão, ficheiros de cena, estado do editor, seleção, os sistemas de cena por frame e projetos.
 
@@ -458,7 +458,7 @@ O armazenamento entidade-componente, os componentes incluídos, reflexão, fiche
 <tr id="caffeine-ecs-scenes-ecs-core"><td><strong>Núcleo ECS</strong><br><span class="cov-muted">Mundo baseado em arquétipos com entidades, IDs de componente, consultas, iteração série e paralela, buffers de comandos diferidos e um registo de sistemas.</span></td><td><span class="cov-score" style="--c:hsl(78 70% 42%)">65</span></td><td>feito</td><td>0</td><td>81%</td><td><a href="../ecs/core.md">core</a>, <a href="../ecs/README.md">ecs</a>, <a href="../ecs/examples.md">examples</a></td><td>11</td></tr>
 <tr class="cov-issues"><td colspan="7"><strong>Problemas em aberto:</strong><ul><li>Nenhum teste Catch2 dedicado cobre o World, o Archetype ou o CommandBuffer do ECS.</li></ul></td></tr>
 <tr id="caffeine-ecs-scenes-components"><td><strong>Componentes incluídos</strong><br><span class="cov-muted">Estruturas de componentes que o motor traz para transformações, sprites, malhas, câmaras, luzes, céu, pós-processamento, terreno, meteorologia e outros.</span></td><td><span class="cov-score" style="--c:hsl(81 70% 42%)">68</span></td><td>feito</td><td>0</td><td>71%</td><td><a href="../ecs/core.md">core</a>, <a href="../api/scripting-components.md">scripting-components</a></td><td>17</td></tr>
-<tr id="caffeine-ecs-scenes-reflection"><td><strong>Reflexão de componentes</strong><br><span class="cov-muted">Uma tabela que descreve cada componente e os seus campos, usada pelo inspetor, pela API C e pelas linguagens de scripting.</span></td><td><span class="cov-score" style="--c:hsl(110 70% 42%)">92</span></td><td>feito</td><td>4</td><td>86%</td><td><a href="../api/scripting-components.md">scripting-components</a></td><td>7</td></tr>
+<tr id="caffeine-ecs-scenes-reflection"><td><strong>Reflexão de componentes</strong><br><span class="cov-muted">Uma tabela que descreve cada componente e os seus campos, usada pelo inspetor, pela API C e pelas linguagens de scripting.</span></td><td><span class="cov-score" style="--c:hsl(106 70% 42%)">88</span></td><td>feito</td><td>4</td><td>86%</td><td><a href="../api/scripting-components.md">scripting-components</a></td><td>7</td></tr>
 <tr id="caffeine-ecs-scenes-scene-hierarchy"><td><strong>Hierarquia da cena</strong><br><span class="cov-muted">Ligações a pais e o sistema que calcula as transformações no mundo através da hierarquia em cada frame.</span></td><td><span class="cov-score" style="--c:hsl(118 70% 42%)">98</span></td><td>feito</td><td>21</td><td>93%</td><td><a href="../ecs/scene.md">scene</a></td><td>2</td></tr>
 <tr id="caffeine-ecs-scenes-scene-serialization"><td><strong>Ficheiros de cena</strong><br><span class="cov-muted">Lê e escreve cenas em .caf binário e JSON, incluindo todos os componentes do editor.</span></td><td><span class="cov-score" style="--c:hsl(104 70% 42%)">87</span></td><td>feito</td><td>30</td><td>46%</td><td><a href="../ecs/scene.md">scene</a></td><td>4</td></tr>
 <tr id="caffeine-ecs-scenes-scene-manager"><td><strong>Gestor de cenas</strong><br><span class="cov-muted">Pilha de mundos carregados com troca de cena, push/pop e progresso de transição.</span></td><td><span class="cov-score" style="--c:hsl(84 70% 42%)">70</span></td><td>parcial</td><td>21</td><td>75%</td><td><a href="../ecs/scene.md">scene</a></td><td>1</td></tr>
@@ -609,7 +609,7 @@ Plantas e rochas sobre o terreno: dispersão determinística, vegetação pintad
 </tbody>
 </table>
 
-<h3 id="caffeine-water-fluids">Água e fluidos <span class="cov-score" style="--c:hsl(97 70% 42%)">81</span></h3>
+<h3 id="caffeine-water-fluids">Água e fluidos <span class="cov-score" style="--c:hsl(98 70% 42%)">81</span></h3>
 
 Superfícies de água com ondas e física de águas pouco profundas, e os solucionadores eulerianos por trás do fogo, do fumo e do nevoeiro.
 
@@ -904,7 +904,7 @@ Geradores baseados em nós para terreno, água, natureza e texturas, os seus fic
 <thead><tr><th>Item</th><th>Nota</th><th>Estado</th><th>Testes</th><th>Cobertura de linhas</th><th>Docs</th><th>Ficheiros</th></tr></thead>
 <tbody>
 <tr id="doppio-generators-terrain-generator"><td><strong>Gerador de terreno</strong><br><span class="cov-muted">Heightfields feitos com nós, erosão, máscaras exportadas e uma pré-visualização 3D por software.</span></td><td><span class="cov-score" style="--c:hsl(98 70% 42%)">81</span></td><td>parcial</td><td>13</td><td>sem dados</td><td><a href="../doppio/generators/terrain-generator-guide.md">terrain-generator-guide</a></td><td>8</td></tr>
-<tr id="doppio-generators-water-generator"><td><strong>Gerador de água</strong><br><span class="cov-muted">Massas de água feitas com nós e uma pré-visualização em CPU das mesmas ondas que o motor anima.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>12</td><td>sem dados</td><td><a href="../doppio/generators/water-generator-guide.md">water-generator-guide</a></td><td>5</td></tr>
+<tr id="doppio-generators-water-generator"><td><strong>Gerador de água</strong><br><span class="cov-muted">Massas de água feitas com nós e uma pré-visualização em CPU das mesmas ondas que o motor anima.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>13</td><td>sem dados</td><td><a href="../doppio/generators/water-generator-guide.md">water-generator-guide</a></td><td>5</td></tr>
 <tr id="doppio-generators-nature-generator"><td><strong>Gerador de natureza</strong><br><span class="cov-muted">Rochas, árvores e plantas feitas com nós, com cartões e superfícies gerados e o benchmark da floresta.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>58</td><td>sem dados</td><td><a href="../doppio/generators/nature-generator-guide.md">nature-generator-guide</a></td><td>20</td></tr>
 <tr id="doppio-generators-texture-generator"><td><strong>Gerador de texturas</strong><br><span class="cov-muted">Grafos que geram uma textura com alfa, como uma folha, uma chama ou um flipbook.</span></td><td><span class="cov-score" style="--c:hsl(98 70% 42%)">81</span></td><td>parcial</td><td>7</td><td>sem dados</td><td><a href="../doppio/generators/texture-generator-guide.md">texture-generator-guide</a></td><td>3</td></tr>
 <tr id="doppio-generators-recipes"><td><strong>Receitas de geradores</strong><br><span class="cov-muted">Os ficheiros de receita generator.* e as referências entre receitas de geradores diferentes.</span></td><td><span class="cov-score" style="--c:hsl(98 70% 42%)">81</span></td><td>parcial</td><td>16</td><td>sem dados</td><td><a href="../doppio/generators/generator-recipes.md">generator-recipes</a></td><td>3</td></tr>
@@ -970,7 +970,7 @@ Condução headless do editor real, a ponte MCP para agentes, os ids de widgets 
 <tr id="doppio-automation-headless-driver"><td><strong>Driver headless</strong><br><span class="cov-muted">A CLI doppio-headless: ações em script, estado em JSON, capturas anotadas e gravações sem janela.</span></td><td><span class="cov-score" style="--c:hsl(117 70% 42%)">98</span></td><td>feito</td><td>13</td><td>sem dados</td><td><a href="../doppio/headless-testing.md">headless-testing</a></td><td>10</td></tr>
 <tr id="doppio-automation-agent-bridge"><td><strong>Ponte para agentes</strong><br><span class="cov-muted">A ponte MCP que expõe a árvore de widgets e as operações da cena a um agente.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>feito</td><td>0</td><td>sem dados</td><td><a href="../doppio/README.md">doppio</a></td><td>1</td></tr>
 <tr id="doppio-automation-ui-ids"><td><strong>Ids de widgets</strong><br><span class="cov-muted">Os ids hierárquicos grupo.subgrupo.objeto que todos os widgets endereçáveis usam.</span></td><td><span class="cov-score" style="--c:hsl(85 70% 42%)">71</span></td><td>feito</td><td>2</td><td>sem dados</td><td><a href="../editor/ui-reference.md">ui-reference</a></td><td>1</td></tr>
-<tr id="doppio-automation-ui-tests"><td><strong>Testes da interface</strong><br><span class="cov-muted">Testes ao estilo Playwright que clicam e escrevem na árvore de widgets real.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>374</td><td>sem dados</td><td><a href="../editor/test-automation.md">test-automation</a></td><td>1</td></tr>
+<tr id="doppio-automation-ui-tests"><td><strong>Testes da interface</strong><br><span class="cov-muted">Testes ao estilo Playwright que clicam e escrevem na árvore de widgets real.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>376</td><td>sem dados</td><td><a href="../editor/test-automation.md">test-automation</a></td><td>1</td></tr>
 </tbody>
 </table>
 
@@ -981,7 +981,7 @@ O crate doppio-engine: bindings seguros em Rust para a C ABI do Caffeine.
 <table class="cov-table">
 <thead><tr><th>Item</th><th>Nota</th><th>Estado</th><th>Testes</th><th>Cobertura de linhas</th><th>Docs</th><th>Ficheiros</th></tr></thead>
 <tbody>
-<tr id="doppio-engine-bindings-capi-core"><td><strong>Bindings da C ABI</strong><br><span class="cov-muted">O wrapper seguro sobre a C ABI para cenas, entidades, render e assets, mais o exemplo de render.</span></td><td><span class="cov-score" style="--c:hsl(99 70% 42%)">83</span></td><td>feito</td><td>11</td><td>sem dados</td><td><a href="../api/headless-engine-api.md">headless-engine-api</a>, <a href="../doppio/rust-ui.md">rust-ui</a></td><td>2</td></tr>
+<tr id="doppio-engine-bindings-capi-core"><td><strong>Bindings da C ABI</strong><br><span class="cov-muted">O wrapper seguro sobre a C ABI para cenas, entidades, render e assets, mais o exemplo de render.</span></td><td><span class="cov-score" style="--c:hsl(100 70% 42%)">83</span></td><td>feito</td><td>12</td><td>sem dados</td><td><a href="../api/headless-engine-api.md">headless-engine-api</a>, <a href="../doppio/rust-ui.md">rust-ui</a></td><td>2</td></tr>
 <tr id="doppio-engine-bindings-animation-bindings"><td><strong>Bindings de animação</strong><br><span class="cov-muted">A máquina de estados PhaseShift e os rigs 2D como tipos Rust simples.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>4</td><td>sem dados</td><td><a href="../animation/animation-2d.md">animation-2d</a></td><td>1</td></tr>
 <tr id="doppio-engine-bindings-material-bindings"><td><strong>Bindings de materiais</strong><br><span class="cov-muted">Definições de materiais passadas ao motor e a pré-visualização de materiais na GPU.</span></td><td><span class="cov-score" style="--c:hsl(120 70% 42%)">100</span></td><td>feito</td><td>8</td><td>sem dados</td><td><a href="../editor/material-editor.md">material-editor</a></td><td>1</td></tr>
 <tr id="doppio-engine-bindings-terrain-water-bindings"><td><strong>Bindings de terreno e água</strong><br><span class="cov-muted">Terreno a partir de dados gerados e superfícies de água como tipos Rust simples.</span></td><td><span class="cov-score" style="--c:hsl(80 70% 42%)">67</span></td><td>feito</td><td>0</td><td>sem dados</td><td><a href="../doppio/generators/terrain-generator-guide.md">terrain-generator-guide</a>, <a href="../doppio/generators/water-generator-guide.md">water-generator-guide</a></td><td>2</td></tr>

@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Doppio</span>
-  <span>Last updated: <time datetime="2026-11-20">2026-11-20</time></span>
+  <span>Last updated: <time datetime="2027-01-01">2027-01-01</time></span>
 </div>
 
 <p class="doc-lede">Assemble lakes, rivers, seas and storms from a node graph and place them as an animated engine water surface.</p>
@@ -20,8 +20,9 @@ gameplay queries (`water_height`, for floating objects).
 
 
 <figure class="doc-figure">
-  <img src="../../images/doppio/water/water-presets.png" alt="The eight presets, rendered by the engine" loading="lazy">
-  <figcaption>The eight presets, rendered by the engine</figcaption>
+  <img src="../../images/doppio/water/water-presets.png" alt="The eight presets over a bed of sand that shelves away, rendered by the engine" loading="lazy">
+  <figcaption>The eight presets over a bed of sand that shelves away, rendered by the engine. The waters that lie over ground
+  one can see show it through their shallows; the two seas keep the look they had.</figcaption>
 </figure>
 
 <figure class="doc-figure">
@@ -46,7 +47,7 @@ Two typed ports (two colours); a link only connects ports of the same type and n
 | Waves | **Gerstner Wave** (one explicit wave), **Wind Sea** (a spectrum from wind speed, direction, spread and choppiness), **Swell** (long regular trains from afar), **Ripples** (short waves from many directions) |
 | Modifiers | **Merge Waves** (up to four sources; keeps the strongest 16), **Scale Waves** (amplitude, wavelength, choppiness, rotation) |
 | Look | **Water Material** |
-| Output | **Output**: size X/Z, water level, depth, mesh resolution, time scale, seed |
+| Output | **Output**: size X/Z, water level, depth, mesh resolution, time scale, seed, clarity, shore foam |
 
 Interaction is the same as the other generators: palette on the left, canvas in the middle, parameters and
 the animated **Surface preview** on the right. Undo/redo cover every edit, *Export* writes
@@ -63,6 +64,32 @@ clearcoat, transmission and the refraction index of water, alpha blend), and ass
 material is visible in the Assets panel and editable in the **Material** tab like any other. The engine renders the
 water with the entity's material whenever it has one (without a material it falls back to a built-in water look).
 Placing again regenerates the `.mat` from the node; keep your edits by assigning your own material afterwards.
+
+## 1c. Water over ground: clarity and shore foam
+
+Two numbers of the **Output** node say what the water does where it lies over ground. Both are metres, and at 0 both are
+off.
+
+| Number | What it does |
+|---|---|
+| **Clarity (m)** | How far one sees into the water. The ground shows through the shallows, bent by refraction, and is lost in the deep, where the colour of the Water Material takes over. At the clarity's distance a tenth of the ground is left. The colours the water does not have go first: blue-green water turns its bed blue-green before it hides it. |
+| **Shore foam (m)** | The depth of water that carries foam where it meets the ground. The band laps along the shore and breaks into lace toward the open water. Still water has none: a lake keeps it at 0. |
+
+<figure class="doc-figure">
+  <img src="../../images/doppio/water/lake-shallows.png" alt="The Lake example from over its shallows: pebbles seen through the water, lost in blue-green further out" loading="lazy">
+  <figcaption>The Lake example from over its shallows, with a clarity of 5 m: the pebbles of the bed are plain under a metre of
+  water and gone under five.</figcaption>
+</figure>
+
+1. Select the **Output** node and set **Clarity (m)**: about 0.5 for a swamp, 5 for a lake, 25 for a pool.
+2. Give a sea, a river or a lagoon a **Shore foam (m)** of 0.1 to 0.3.
+3. **Place in scene.** Water already in the scene has the same two numbers in the Inspector, as **Clarity** and **Shore Foam**
+   of its water component.
+
+With a clarity, the water mirrors as water does: a fiftieth of what is above it when seen from above, nearly all of it at a
+grazing angle. At 0 it keeps the look it always had, which mirrors far more from above and tells depth by the view angle
+alone. Deep water with a clarity is therefore darker than the same water without one, and it needs a sky to mirror: in a
+scene with no Sky it is nearly black.
 
 ## 2. Why this is modular and cheap
 
@@ -91,6 +118,10 @@ Each is a graph you can open and edit. Tested properties: every preset builds va
 taller than the sea which is taller than the lake, a stormier sea has a lower foam threshold, seeds change
 the waves, and no preset contains a wave its mesh cannot show.
 
+The waters that lie over ground one can see have a clarity: **Swamp** 0.4 m, **Pond** 0.8 m, **River** 2.5 m, **Calm Lake**
+6 m, **Tropical Lagoon** 14 m and **Swimming Pool** 25 m; River and Tropical Lagoon also have shore foam. **Open Sea** and
+**Storm** leave both at 0.
+
 ## 4. Engine side (C ABI v7)
 
 * `NaturalFluidComponent` gained `customWaveCount` and `customWaves[16][6]`, **appended** at the end: older
@@ -113,6 +144,15 @@ the waves, and no preset contains a wave its mesh cannot show.
   **depth colour** (turquoise shallows when looking down, deep blue at grazing angles), **whitecaps** from the
   wave Jacobian (crests that compress), broken up by noise, and sun glints from the ripples on the glossy
   surface. The body is still the PBR transparent path with the retuned low F0 and thin clearcoat.
+* **Water as a volume (C ABI v40).** `NaturalFluidComponent` gained `clarity` and `shoreFoam`, appended like the waves, so
+  older scenes load with both at 0. `CaffeineWaterDepth` carries them through `caffeine_session_set_water_depth` and
+  `caffeine_session_water_depth`; it is a struct of its own, so `CaffeineWater` keeps its size. The Rust crate has them as
+  `Water::clarity` and `Water::shore_foam`, set and read with the water.
+* **How the depth is drawn.** Before the see-through pass the renderer keeps a copy of the colour and of the depth of the
+  opaque scene; water with either number above 0 is drawn in that pass. For each pixel the shader measures the water
+  between the surface and the ground along the view ray, bends the lookup by refraction, and mixes the ground with the lit
+  colour of the water by `exp(-absorption x path)`, one absorption per colour channel, taken from the water's colour. The
+  depth is copied only while such water is in view.
 
 ### Artefacts that were fixed (and why they cannot come back)
 
@@ -174,9 +214,9 @@ What this changes in the roadmap, in order:
 * **Chaos before polish.** Add *spatially varying* and *non-repeating* waves: an **FFT/spectrum ocean node**
   with many hundreds of components, **noise-modulated amplitude and direction** (so no two patches look
   alike), **wave groups** and **breaking foam**. A hand-built Wind Sea of 8-12 waves will always look tidy.
-* **Water as a volume.** Depth-based absorption and colour, refraction of what is under the surface,
-  **caustics** projected on floors and walls, and **god rays**. A water body then needs a **container shape**
-  (pool, basin, shoreline), not only a flat rectangle.
+* **Water as a volume.** Depth-based absorption and colour and the refraction of what is under the surface are done
+  (section 1c); **caustics** projected on floors and walls and **god rays** are not. The container is the terrain: a basin
+  holds a lake, as in the Lake example.
 * **A simulation layer next to the waves.** A **height-field solver node** (drops, impacts, rain, boundary
   reflection) added on top of the analytic waves; objects add **buoyancy** and push the surface back
   (**two-way interaction**), with `water_height` already available for the first half.
@@ -189,27 +229,36 @@ What this changes in the roadmap, in order:
 
 This is the foundation of the rework, not all of it. Honest status:
 
-* **The water shading is a mode of the lit shader, not a full water shader.** Done: ripple detail, depth-ish
-  colour from the view angle, whitecaps, GPU waves. Still missing: **true depth-based absorption** (it needs
-  the floor depth), **refraction** with a floor, **shoreline foam**, **caustics**, **god rays**, and the
-  **Look node's colour does not yet vary over depth**, and **no reflection of objects** (see the table
-  above: the screen-space trace is off for water, a planar reflection pass is the fix). The editor grid shows
-  through clear water (it is part of the refracted scene).
+* **The water shading is a mode of the lit shader, not a full water shader.** Done: ripple detail, whitecaps, GPU
+  waves, and with a clarity the ground seen through the water, refraction and shore foam (section 1c). Still
+  missing: **caustics**, **god rays** and the **reflection of objects**: the water mirrors the sky only, so a
+  mountain or a tree on the far shore is not in it (the screen-space trace is off for water, a planar reflection
+  pass is the fix). The editor grid shows through clear water (it is part of the refracted scene).
+* **Clarity works on what is on screen.** The ground is read from the picture of the opaque scene: what is off the
+  screen, or behind something that stands in front of the water, is not seen through it, and the bend of refraction is
+  shortened near the edges of the picture. Other see-through things under the surface (glass, a second water) are not
+  seen through it. One colour law holds for the whole body: no silt near the shore, no algae.
+* **The shore foam is a pattern, not a simulation.** It does not know the waves that reach the shore, and a band wider
+  than about half a metre reads as paint.
 * **Vertex-displaced grid**, up to 256 x 256 cells (a few thousand quads cost nothing now; the grid is no longer
   rebuilt). A **clipmap/LOD mesh** around the camera is what lets an ocean reach the horizon with the detail
   near you; waves are already plain data for it.
 * **Orbit-free preview**: the tab previews the surface top-down; the 3D look is in the viewport after Place.
 * No **FFT ocean** node, no **flow maps** (rivers are stretched waves, not advected), no **interactive
   ripples** from objects yet (the shallow-water solver exists in the engine and is the way to get them), no
-  **buoyancy** component, and water bodies are flat rectangles (no shorelines or islands).
-* One water colour per body; a Look cannot vary over depth until the shader lands.
-* The Nature Generator can scatter plants and rocks at the edges once bodies have shorelines.
+  **buoyancy** component, and water bodies are flat rectangles: a shore or an island is where the ground rises out
+  of one.
+* Plants and rocks of the shore are painted with [Terrain Vegetation](../terrain-editing/terrain-vegetation-guide.md). The
+  terrain's `wetness` mask, which is 1 under the sea level of the Terrain Generator and falls to 0 a little over it, keeps a
+  species on the dry bank or at the waterline: the Lake example does this.
 
 ## 7. Regenerating the images
 
 ```bash
 ./scripts/capture-water-docs.sh                                   # the tab (headless, no engine)
 DOPPIO_WATER_DUMP=/tmp/water cargo test -p doppio-ui --lib water_presets_render   # engine renders of every preset
+./scripts/render-world-docs.sh                                    # the preset sheet and the animated storm
+DOPPIO_EXAMPLES_ONLY=lake ./scripts/build-examples.sh /tmp/examples   # the Lake through its cameras
 ```
 
 ## The material is an asset from the start

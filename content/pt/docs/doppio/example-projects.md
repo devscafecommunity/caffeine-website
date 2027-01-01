@@ -3,7 +3,7 @@
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Estável</span>
   <span class="doc-badge">Doppio</span>
-  <span>Última atualização: <time datetime="2026-12-27">2026-12-27</time></span>
+  <span>Última atualização: <time datetime="2027-01-01">2027-01-01</time></span>
   <span>Fonte: <a href="https://github.com/devscafecommunity/caffeine/blob/main/doppio/crates/ui/src/windows/main/examples.rs"><code>windows/main/examples.rs</code></a></span>
 </div>
 
@@ -35,7 +35,30 @@ Para ver por uma câmara, seleciona-a e escolhe <em>Scene > View from Selection<
 
 O bosque não chega ao lado leste, que ficou aberto: a <em>Camera · Edge</em> olha ao longo da linha onde o pincel parou.
 
-## 3. Light Room
+## 3. Lake
+
+Uma bacia de montanha com 800 m de lado, cheia de água parada e límpida: o fundo vê-se através da água rasa e perde-se na funda. Há
+rochas na linha de água, erva na margem húmida, pinheiros em chão seco, um sol, um céu e três câmaras. É o sítio para avaliar a água.
+
+<figure class="doc-figure">
+  <img src="../images/doppio/water/lake-shore.png" alt="O exemplo Lake visto da margem: seixos sob água límpida, uma rocha com musgo na água rasa, pinheiros e montanhas ao fundo" loading="lazy">
+  <figcaption><em>Camera · Shore</em>: o fundo através da água rasa, e a cor da água onde fica funda.</figcaption>
+</figure>
+
+| Passo | Ferramenta |
+|---|---|
+| A bacia, com cristas mais suaves e menos sulcos do que o preset | Terrain Generator, <em>Highland Lake</em> |
+| Seixos para o fundo, gravilha para a margem, prado e rocha | Material Generator e depois as camadas do Terrain Paint |
+| A água, sobre o terreno inteiro ao nível do lago, com uma **Clarity** de 5 m | [Water Generator](generators/water-generator-guide.md), <em>Calm Lake</em> |
+| Pinheiros, rochas com musgo, erva alta e seixos, cada um modelado e depois pintado num só traço à volta do lago | Nature Generator, <em>Paint on terrain</em>, e depois o pincel do [Terrain Vegetation](terrain-editing/terrain-vegetation-guide.md) |
+| Pinheiros só em chão seco, erva só na margem húmida, nenhum dos dois numa parede de rocha | Regras sobre as máscaras <code>wetness</code> e <code>slope</code> do terreno |
+| Sol, céu e câmaras | Create Entity, Inspector, <em>Align Selection with View</em> |
+| Sombras | Performance |
+
+O chão é vestido antes de a água ser colocada. A água ainda não espelha as montanhas, só o céu: veja os limites do
+[Water Generator](generators/water-generator-guide.md).
+
+## 4. Light Room
 
 Duas salas fechadas, uma branca e uma com uma parede vermelha e outra verde. Não há sol nem céu: uma area light no teto
 ilumina o que vê e o **Photon** o resto, por isso uma mudança na luz refletida vê-se primeiro aqui.
@@ -49,7 +72,7 @@ ilumina o que vê e o **Photon** o resto, por isso uma mudança na luz refletida
 | Sombras | Performance |
 | Uma câmara por sala | <em>Align Selection with View</em> |
 
-## 4. Sun Hall
+## 5. Sun Hall
 
 Uma sala fechada com janelas estreitas e aberturas no telhado, sol baixo, névoa no ar e um candeeiro no lado escuro: o sítio para avaliar raios
 de luz, névoa e sombras, e para ver se a luz do céu entra onde não deve.
@@ -63,17 +86,17 @@ de luz, névoa e sombras, e para ver se a luz do céu entra onde não deve.
 | Luz refletida e reflexos | Photon |
 | Sombras | Performance |
 
-## 5. Como se escreve um exemplo
+## 6. Como se escreve um exemplo
 
 - Um passo é uma lista das mensagens que os painéis enviam e uma verificação do resultado. Não pode chamar o motor para fazer alterações.
 - O primeiro passo que registe um erro ou falhe a verificação para a construção e diz porquê.
 - Quando um passo não se consegue escrever, falta algo à ferramenta: corrige-se a ferramenta.
 - Sobe <code>version</code> em <code>uikit/example_projects.rs</code> quando os passos mudarem.
 
-## 6. Verificação
+## 7. Verificação
 
 ```bash
 scripts/build-examples.sh [OUT_DIR]
 ```
 
-Constrói todos os exemplos, volta a abri-los do disco, verifica que os ficheiros existem e que as câmaras estão acima do chão, e guarda uma imagem de cada câmara. Precisa de GPU e de <code>libcaffeine-capi</code>. <code>DOPPIO_EXAMPLES_ONLY=light_room</code> constrói só esse.
+Constrói todos os exemplos, volta a abri-los do disco, verifica que os ficheiros existem e que as câmaras estão acima do chão, e guarda uma imagem de cada câmara, mais uma vista de cima quando o exemplo tem terreno. Precisa de GPU e de <code>libcaffeine-capi</code>. <code>DOPPIO_EXAMPLES_ONLY=light_room</code> constrói só esse.
