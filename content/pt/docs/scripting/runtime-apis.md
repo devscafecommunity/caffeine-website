@@ -2,7 +2,7 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Última atualização: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Última atualização: <time datetime="2027-01-02">2027-01-02</time></span>
 </div>
 
 <p class="doc-lede">A tabela Lua caffeine: ciclo de vida, tempo, picking, desenho 2D, UI, assets, eventos, map, native, post-process e materiais.</p>
@@ -21,11 +21,15 @@ Os bindings são registados em `ScriptEngine::init()`. O Doppio não duplica est
 | `onCreate(entityId)` | Primeiro frame depois de carregar |
 | `onUpdate(entityId, dt)` | Cada frame de play mode (com escala; ver `caffeine.time`) |
 | `onFixedUpdate(entityId, dt)` | Passo fixo de simulação (60 Hz por omissão) |
-| `onDestroy(entityId)` | Ainda não é chamado (ver os problemas conhecidos em [api-roadmap.md](api-roadmap.md)) |
-| `onCollision(entityId, otherId)` | Colisão de física 2D |
+| `onDestroy(entityId)` | O script acaba: a entidade é destruída, o script é removido ou desligado, a cena muda ou o jogo para |
+| `onCollision(entityId, otherId)` | O corpo da entidade toca noutro: em cada frame de sobreposição em 2D, uma vez em 3D |
+| `onCollisionExit(entityId, otherId)` | Dois corpos 3D deixam de se tocar |
+| `onTriggerEnter(entityId, otherId)`, `onTriggerExit(entityId, otherId)` | Um corpo entra ou sai de um volume de trigger |
+
+A [referência de hooks](api/hooks.md) tem cada hook com um exemplo em Lua e em Dryad.
 
 `loadScript(path)` resolve caminhos a partir da raiz de pesquisa do projeto (`setSearchRoot`).  
-`require("mod.name")` corre `scripts/mod/name.lua` num ambiente próprio e devolve `nil`; para partilhar funções, o módulo tem de as pôr numa tabela partilhada, como `caffeine`.
+`require("mod.name")` corre `scripts/mod/name.lua` uma vez, num ambiente próprio, e devolve o que o ficheiro devolveu (`true` quando não devolve nada).
 
 ---
 

@@ -4,7 +4,7 @@
   <span class="doc-badge doc-badge--stable">Stable</span>
   <span class="doc-badge">Engine</span>
   <span class="doc-badge">Doppio</span>
-  <span>Verificado em: <time datetime="2027-01-01">2027-01-01</time></span>
+  <span>Verificado em: <time datetime="2027-01-02">2027-01-02</time></span>
   <span>Fonte: <a href="https://github.com/devscafecommunity/caffeine/tree/main/src/caffeine/script"><code>src/caffeine/script</code></a></span>
 </div>
 
@@ -24,13 +24,13 @@
 
 As duas linguagens chamam a mesma implementação em C++, por isso uma função faz o mesmo nas duas. Os nomes são paralelos: `caffeine.input.isKeyDown` em Lua é `caffeine_input_key_down` em Dryad.
 
-As funções estão a passar para uma só tabela, onde cada uma é declarada uma vez e chega ao Lua e ao Dryad com os mesmos argumentos: `entity`, `hierarchy`, `random`, `time` e `gameState` já lá estão. O [roadmap](api-roadmap.md) diz o que ainda está escrito uma vez por linguagem.
+As funções estão a passar para uma só tabela, onde cada uma é declarada uma vez e chega ao Lua e ao Dryad com os mesmos argumentos: `entity`, `hierarchy`, `random`, `time`, `gameState`, `list` e `text` já lá estão. O [roadmap](api-roadmap.md) diz o que ainda está escrito uma vez por linguagem.
 
 | | Lua | Dryad |
 |---|---|---|
 | Ficheiro | `.lua` | `.dyd` (mais um `.node.json` quando é editado em nós) |
-| Hooks | `onCreate`, `onUpdate`, `onFixedUpdate`, `onCollision`, `onPostProcess` | `onCreate`, `onUpdate`, `onFixedUpdate` |
-| API | 217 das 246 funções da referência | 119 delas: tempo, input, mundo, componentes, matemática, física 3D, áudio, cenas, sessão, entidades, hierarquia, aleatório, estados de jogo |
+| Hooks | os oito da [referência de hooks](api/hooks.md), mais o `onPostProcess` | os mesmos oito |
+| API | 219 das 248 funções da referência | 121 delas: tempo, input, mundo, componentes, matemática, física 3D, áudio, cenas, sessão, entidades, hierarquia, aleatório, estados de jogo, listas, texto |
 | Eventos, UI, desenho 2D, picking | sim | não |
 | Recarregar com o jogo a correr | não: as alterações entram no próximo Play | sim: o ficheiro é recompilado quando muda |
 | Editor visual | não | separador **Dryad Nodes** |
@@ -40,23 +40,31 @@ Regra prática: **Lua** para gameplay completo; **Dryad** para lógica curta por
 ## Como um script corre
 
 1. A entidade tem um componente **Script** com o campo `Script` a apontar para o ficheiro, relativo ao projeto (`scripts/player.lua`).
-2. Ao carregar em **Play**, o `ScriptSystem` carrega cada ficheiro uma vez e chama os hooks de cada entidade, por ordem do campo `Order` (o menor primeiro).
+2. Ao carregar em **Play**, o `ScriptSystem` carrega cada ficheiro uma vez e chama os hooks de cada entidade, por ordem do campo `Order` (o menor primeiro). Os scripts Lua e Dryad estão numa só lista: a ordem não depende da linguagem.
 3. As funções recebem o id numérico da entidade. Tudo o resto passa pela tabela `caffeine` (Lua) ou pelos natives `caffeine_*` (Dryad).
 
-| Hook | Quando | Lua | Dryad |
-|---|---|---|---|
-| `onCreate(entity)` | No primeiro frame de Play da entidade | sim | sim |
-| `onUpdate(entity, dt)` | Em cada frame; `dt` vem com a escala de tempo aplicada | sim | sim |
-| `onFixedUpdate(entity, dt)` | Em cada passo fixo (1/60 s). Problema conhecido: hoje só a primeira entidade com script recebe os passos de cada frame ([roadmap](api-roadmap.md)) | sim | sim |
-| `onCollision(entity, other)` | Quando dois corpos 2D colidem, no Play e no runtime | sim | não |
-| `onPostProcess(entity, dt, api)` | Em entidades com `PostProcessComponent`; se o script não o definir, o motor chama `onUpdate` | sim | não |
-| `onDestroy(entity)` | Ainda não é chamado: ver o [roadmap](api-roadmap.md) | — | — |
+| Hook | Quando |
+|---|---|
+| `onCreate(entity)` | Uma vez, antes do primeiro `onUpdate` da entidade; outra vez depois de o script ser recarregado |
+| `onUpdate(entity, dt)` | Em cada frame; `dt` vem com a escala de tempo aplicada |
+| `onFixedUpdate(entity, dt)` | Uma vez por passo fixo (1/60 s), depois do `onUpdate`; todas as entidades recebem o mesmo número de passos |
+| `onDestroy(entity)` | Uma vez quando o script acaba: a entidade é destruída, o script é removido, desligado ou trocado, a cena muda ou o jogo para. A entidade ainda pode ser lida |
+| `onCollision(entity, other)` | O corpo da entidade toca noutro: uma vez em 3D, em cada frame de sobreposição em 2D |
+| `onCollisionExit(entity, other)` | Dois corpos 3D deixam de se tocar |
+| `onTriggerEnter(entity, other)`, `onTriggerExit(entity, other)` | Um corpo entra ou sai de um volume de trigger, em 2D e em 3D; as duas entidades recebem-no |
+| `onPostProcess(entity, dt, api)` | Só Lua. Em entidades com `PostProcessComponent`; se o script não o definir, o motor chama `onUpdate` |
 
-Um hook que não existe no ficheiro é ignorado. Um erro dentro de um hook vai para a Consola e o jogo continua.
+Tirando o `onPostProcess`, os hooks são os mesmos em Lua e em Dryad. Estão declarados uma vez, em [`hooks.json`](https://github.com/devscafecommunity/caffeine/blob/main/src/caffeine/script/hooks.json): o motor chama-os a partir dele, e a ajuda do editor de scripts e a [referência de hooks](api/hooks.md) são construídas a partir dele. Um script declara os hooks que precisa, com os parâmetros que usar.
+
+Um hook que não existe no ficheiro é ignorado. Um erro dentro de um hook vai para a Consola do Doppio uma vez, com o ficheiro do script (e a linha, em Lua), por muitos frames que se repita, e o jogo continua. O que um script escreve com `print`, `caffeine.debug.log` ou `caffeine_log` vai também para a Consola.
+
+### Gravar com o jogo a correr
+
+Grave um `.lua` ou um `.dyd` com o jogo a correr e ele é carregado de novo em meio segundo. Cada entidade que o corre recebe o `onDestroy` do código antigo e o `onCreate` do novo, e as globais do script recomeçam. Um ficheiro que deixou de carregar deixa o código antigo a correr, e o erro aparece na Consola. Gravar um módulo que scripts Lua pedem com `require` volta a carregar esses scripts.
 
 ### Estado partilhado
 
-Um ficheiro Lua tem **um ambiente por caminho**: todas as entidades com `scripts/enemy.lua` partilham as mesmas variáveis globais. Para guardar estado por entidade, use uma tabela indexada pelo id, ou ligue `Isolated` no componente para essa entidade ter a sua própria cópia. Em Dryad o estado é sempre partilhado por ficheiro.
+Um ficheiro de script tem **um estado por caminho**, em Lua e em Dryad: todas as entidades com `scripts/enemy.lua` partilham as mesmas variáveis globais. Para guardar estado por entidade, use uma tabela indexada pelo id (Lua), um componente ou a sessão, ou ligue `Isolated` no componente: essa entidade passa a correr a sua própria cópia do script, que é libertada quando a entidade desaparece.
 
 ### Variáveis expostas
 
@@ -66,7 +74,7 @@ As variáveis globais com número, booleano ou texto (`speed = 4`) são as vari�
 
 Os scripts de jogo correm num ambiente restrito. Têm `math`, `string`, `table`, `pcall`/`xpcall`, a tabela `caffeine` e um `require` próprio. Não têm `io`, `package`, `debug`, `load`, `loadfile` nem `dofile`; `os` só tem `os.clock`. Os ficheiros do projeto leem-se com `caffeine.assets.loadText`.
 
-`require("ai.patrol")` corre `scripts/ai/patrol.lua` num ambiente próprio e devolve `nil`. Para partilhar funções entre ficheiros, o módulo tem de as pôr numa tabela partilhada, como `caffeine`. Está no roadmap devolver o módulo, como no Lua normal.
+`require("ai.patrol")` corre `scripts/ai/patrol.lua` uma vez, num ambiente próprio, e devolve o que o ficheiro devolveu, como no Lua normal (`true` quando não devolve nada). Pedir outra vez dá o mesmo valor sem correr o ficheiro; um módulo que se pede a si próprio é um erro.
 
 ## Mapa de ficheiros
 

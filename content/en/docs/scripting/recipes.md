@@ -2,7 +2,7 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Guide</span>
-  <span>Verified: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Verified: <time datetime="2027-01-02">2027-01-02</time></span>
 </div>
 
 <p class="doc-lede">Short solutions for what almost every game needs. Each recipe only uses functions that exist today in the <a href="api/index.md">API</a>; when there is a Dryad version, it follows the Lua one.</p>
@@ -122,9 +122,9 @@ function onUpdate(entity, dt) {
 
 The change request is deferred: the scene switches after every script of the frame has run. The session keeps numbers, booleans and text while the game runs; it does not write to disk.
 
-## React to 2D collisions
+## React to collisions
 
-`onCollision` is called on both entities, each receiving the other as the second argument. Both need 2D bodies and colliders.
+`onCollision` is called on both entities, each receiving the other as the second argument. Both need bodies and colliders, 2D or 3D. In 3D it runs once, when the two start touching, and `onCollisionExit` runs when they stop; in 2D it runs every frame they overlap.
 
 ```lua
 function onCollision(entity, other)
@@ -134,7 +134,15 @@ function onCollision(entity, other)
 end
 ```
 
-There is no `onCollision` in Dryad nor for 3D physics yet: the engine already produces the 3D events, but does not deliver them to scripts.
+```dryad
+function onCollision(entity, other) {
+    if (caffeine_entity_name(other) == "Spikes") {
+        caffeine_scene_reload();
+    }
+}
+```
+
+A collider marked as trigger stops nothing and calls `onTriggerEnter` and `onTriggerExit` instead, on both entities.
 
 ## See what is ahead (3D physics)
 

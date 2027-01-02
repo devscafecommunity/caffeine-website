@@ -2,7 +2,7 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--stable">Guide</span>
-  <span>Verificado em: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Verificado em: <time datetime="2027-01-02">2027-01-02</time></span>
 </div>
 
 <p class="doc-lede">Soluções curtas para o que quase todos os jogos precisam. Cada receita usa só funções que existem hoje na <a href="api/index.md">API</a>; quando há versão Dryad, aparece a seguir à de Lua.</p>
@@ -122,9 +122,9 @@ function onUpdate(entity, dt) {
 
 O pedido de mudança é diferido: a cena troca depois de todos os scripts do frame correrem. A sessão guarda números, booleanos e texto enquanto o jogo corre; não grava em disco.
 
-## Reagir a colisões 2D
+## Reagir a colisões
 
-`onCollision` é chamado nas duas entidades, cada uma a receber a outra como segundo argumento. Precisa de corpos e colisores 2D nas duas.
+`onCollision` é chamado nas duas entidades, cada uma a receber a outra como segundo argumento. Precisa de corpos e colisores nas duas, 2D ou 3D. Em 3D corre uma vez, quando as duas começam a tocar-se, e o `onCollisionExit` corre quando deixam de o fazer; em 2D corre em cada frame em que se sobrepõem.
 
 ```lua
 function onCollision(entity, other)
@@ -134,7 +134,15 @@ function onCollision(entity, other)
 end
 ```
 
-Ainda não há `onCollision` em Dryad nem para a física 3D: o motor já gera os eventos 3D, mas não os entrega aos scripts.
+```dryad
+function onCollision(entity, other) {
+    if (caffeine_entity_name(other) == "Spikes") {
+        caffeine_scene_reload();
+    }
+}
+```
+
+Um colisor marcado como trigger não trava nada e chama antes `onTriggerEnter` e `onTriggerExit`, nas duas entidades.
 
 ## Ver o que está à frente (física 3D)
 

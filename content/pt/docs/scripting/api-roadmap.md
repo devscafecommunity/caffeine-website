@@ -2,7 +2,7 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Última atualização: <time datetime="2027-01-01">2027-01-01</time></span>
+  <span>Última atualização: <time datetime="2027-01-02">2027-01-02</time></span>
   <span>Fonte: <a href="https://github.com/devscafecommunity/caffeine/tree/main/src/caffeine/script"><code>src/caffeine/script</code></a></span>
 </div>
 
@@ -21,10 +21,9 @@
 
 | Área | Lua | Dryad |
 |---|---|---|
-| `onCreate`, `onUpdate`, `onFixedUpdate` | sim | sim |
-| `onCollision` (2D) | sim | não |
+| `onCreate`, `onUpdate`, `onFixedUpdate`, `onDestroy` | sim | sim |
+| Contactos, 2D e 3D: `onCollision`, `onCollisionExit`, `onTriggerEnter`, `onTriggerExit` | sim | sim |
 | `onPostProcess` | sim | não |
-| `onDestroy` | não é chamado | não |
 | Posição e escala | sim (`caffeine.world.getTransform` / `setTransform`) | sim (`caffeine_set_position`, `caffeine_translate`, escala) |
 | Componentes por reflexão | sim | sim |
 | Tempo | sim | sim (`caffeine_time_*`) |
@@ -37,29 +36,25 @@
 | Áudio, cenas, sessão | sim | sim |
 | Estados de jogo (`caffeine.gameState`) | sim | sim |
 | Variáveis expostas (`Properties`) | sim | sim |
-| Cópia isolada por entidade (`Isolated`) | sim | não |
-| Recarregar com o jogo a correr | não | sim |
+| Cópia isolada por entidade (`Isolated`) | sim | sim |
+| Recarregar com o jogo a correr | sim | sim |
+| Mensagens e falhas na Consola do Doppio | sim | sim |
 | Eventos, UI, desenho 2D, picking, assets, módulos nativos | sim | não |
 | Animação, efeitos, navegação, post-process, procedural | sim | não |
 
-No total, 246 funções em 29 namespaces: Lua tem 217 e Dryad tem 119. 90 existem nas duas, 32 delas a partir da tabela; 127 ainda são só Lua e 29 só Dryad.
+No total, 248 funções em 31 namespaces: Lua tem 219 e Dryad tem 121. 92 existem nas duas, 34 delas a partir da tabela; 127 ainda são só Lua e 29 só Dryad.
 
 ## 3. Problemas conhecidos
 
-Comportamentos atuais que contradizem o que um script espera. Verificados no código em 2026-12-29, as duas últimas linhas em 2027-01-01; são a primeira coisa a resolver (fase S0).
+Comportamentos atuais que contradizem o que um script espera, verificados no código em 2027-01-02. O que a fase S0 corrigiu está assinalado no roadmap, mais abaixo.
 
 | Problema | Onde | Efeito |
 |---|---|---|
-| `onFixedUpdate` só chega à primeira entidade | `ScriptSystem.cpp`: `consumeFixedSteps()` é chamado dentro do ciclo das entidades e esvazia os passos pendentes | Em cada frame, só a primeira entidade com script recebe os passos fixos; as outras (e os scripts Dryad, se houver Lua) não recebem nenhum |
-| `onDestroy` nunca é chamado | `ScriptEngine::callOnDestroy` existe, mas nada o chama | Código de limpeza num script nunca corre |
-| `require` não devolve o módulo | `RuntimeScriptBindings.cpp`: corre o ficheiro num ambiente próprio e devolve `nil`, de novo a cada chamada | Só dá para partilhar código pondo-o numa tabela partilhada, como `caffeine` |
-| Scripts Lua não recarregam durante o Play | `ScriptWatcher` não está ligado; `reloadScript` não é chamado pelo editor | As alterações só entram no próximo Play (o Dryad já recarrega) |
-| `onCollision` não chega ao Dryad | `GameSimulation.cpp` chama `callOnCollision` do motor Lua mesmo para `.dyd` | Um `.dyd` com `onCollision` é ignorado em silêncio |
-| Colisões 3D não chegam aos scripts | Os eventos `OnCollision3D` / `OnTrigger3D` existem, mas não há subscritor que chame scripts | Não há forma de reagir a contactos ou triggers 3D |
 | `caffeine.world.hasComponent` conhece quatro nomes | `ScriptEngine.cpp`: só `Transform`, `Sprite`, `RigidBody2D`, `Collider2D` | Para os outros, use `caffeine.component.has` |
-| Cópias isoladas não são libertadas | `ScriptSystem.cpp`: o ambiente `caminho#id` fica em memória | Com muitas entidades criadas e destruídas, a memória cresce |
-| Um hook Dryad tem de receber dois parâmetros | `DryadHost::call` passa sempre `(entity, dt)` | `function onCreate(entity)` falha com "Function expects between 1 and 1 arguments, got 2"; escreva `onCreate(entity, dt)` |
-| O Dryad não tem forma simples de medir uma lista | Um array Dryad não tem `length`; só a função interna `__runtime_array_length(lista)` o conta | Um script precisa desse nome para percorrer o que `caffeine_entity_find_all` ou `caffeine_hierarchy_children` devolvem |
+| O `onCollision` corre em todos os frames em 2D e uma vez em 3D | O `PhysicsSystem2D` comunica um par em cada frame em que se sobrepõe e nunca diz quando deixa de o fazer | Um script 2D tem de distinguir o primeiro toque dos seguintes, e não recebe `onCollisionExit` |
+| Um contacto não traz detalhes | Os hooks recebem `(entity, other)`; o ponto, a normal e o impulso ficam no evento | Um script não consegue pôr uma faísca onde duas coisas batem |
+| O `onPostProcess` é só Lua e não recarrega | O `ScriptSystem.cpp` conduz-o à parte, fora do despacho dos hooks | Um `.dyd` não consegue conduzir um componente de post-process |
+| Um erro Dryad não tem linha | As mensagens da linguagem não a trazem | A Consola só indica o ficheiro e o hook |
 
 ## 4. O componente Script
 
@@ -71,9 +66,9 @@ O `ScriptComponent` não é só um caminho. Os campos aparecem no Inspector por 
 | `Enabled` | ligado | um script desligado é ignorado por completo: sem `onCreate`, sem updates |
 | `Order` | 0 | o menor corre primeiro no frame; empates mantêm a ordem das entidades |
 | `Properties` | vazio | valores por entidade para as variáveis expostas, ex.: `speed=4.5; god=true; label=hi` (Lua e Dryad) |
-| `Isolated` | desligado | só Lua: esta entidade corre a sua própria cópia do script, com globais privadas |
+| `Isolated` | desligado | esta entidade corre a sua própria cópia do script, com globais privadas (Lua e Dryad); a cópia é libertada com a entidade |
 
-As entradas de `Properties` separam-se com `;` ou mudança de linha. O valor é booleano para `true`/`false`, número quando converte por inteiro e texto caso contrário; entradas malformadas são ignoradas. São aplicadas antes de cada hook dessa entidade. Sem `Isolated`, o estado Lua é partilhado por ficheiro, por isso os valores por entidade mudam as globais partilhadas antes de cada hook, em vez de criar globais privadas. O estado Dryad é sempre partilhado por ficheiro.
+As entradas de `Properties` separam-se com `;` ou mudança de linha. O valor é booleano para `true`/`false`, número quando converte por inteiro e texto caso contrário; entradas malformadas são ignoradas. São aplicadas antes de cada hook dessa entidade. Sem `Isolated`, o estado é partilhado por ficheiro nas duas linguagens, por isso os valores por entidade mudam as globais partilhadas antes de cada hook, em vez de criar globais privadas.
 
 ### Agrupar scripts
 
@@ -108,6 +103,8 @@ Cada passo chega com testes nas duas linguagens, entrada no registo da API e uma
 
 - [x] A tabela: declarada no registo, implementada uma vez, ligada ao Lua e ao Dryad por `ScriptApiLua.cpp` e `ScriptApiDryad.cpp`; os números inteiros chegam ao Lua como inteiros.
 - [x] `entity`, `hierarchy`, `random`, `time` e `gameState` saem da tabela. O Dryad ganhou `caffeine_entity_is_alive`, `caffeine_time_seed`, `caffeine_time_set_seed` e os cinco natives `caffeine_game_state_*`.
+- [x] `list.length` e `text.of`, para o que o Dryad não tem forma própria de fazer: contar uma lista e escrever um número em texto.
+- [x] Os hooks também estão declarados uma vez, em `hooks.json`: o despacho do motor, a ajuda do editor de scripts e a [página de hooks](api/hooks.md) são construídos a partir dele.
 - [x] O editor de scripts do Doppio (cartões de hover, completar, Ctrl+clique) lê o registo: todas as funções das duas linguagens, com os tipos dos parâmetros.
 - [ ] O editor de nós oferece um nó por cada função da tabela.
 - [ ] Passar para a tabela os namespaces escritos à mão: as 58 funções ligadas duas vezes, as 127 que são só Lua e as 29 que são só Dryad.
@@ -115,18 +112,22 @@ Cada passo chega com testes nas duas linguagens, entrada no registo da API e uma
 
 ### Fase S0 — Corrigir o que já existe
 
-- [ ] `onFixedUpdate` em todas as entidades: consumir os passos fixos uma vez por frame, antes do ciclo, para Lua e Dryad.
-- [ ] Chamar `onDestroy` quando a entidade é destruída (por script, pelo editor ou por mudança de cena) e libertar a cópia isolada.
-- [ ] `require` que devolve o valor do módulo e o guarda em cache, como no Lua normal.
-- [ ] Recarregar scripts Lua durante o Play com o `ScriptWatcher`, como o Dryad já faz.
+- [x] `onFixedUpdate` em todas as entidades: os passos fixos são tirados uma vez por frame, para Lua e Dryad da mesma forma.
+- [x] `onDestroy`, chamado enquanto a entidade ainda pode ser lida: quando é destruída (por um script, pela física ou pelo host), quando o script é removido, desligado ou trocado, antes de uma mudança de cena e quando o jogo para. A cópia isolada é libertada com ela.
+- [x] O `require` devolve o valor do módulo e corre o ficheiro uma vez, como no Lua normal.
+- [x] Os scripts Lua recarregam com o jogo a correr, como o Dryad já fazia: o `ScriptSystem` olha para os ficheiros duas vezes por segundo. Recarregar é `onDestroy` com o código antigo e `onCreate` com o novo; um ficheiro que deixou de carregar mantém o código antigo.
 - [ ] `caffeine.world.hasComponent` pelo registo de reflexão.
-- [ ] Relatório de erros: nome do script, linha e uma entrada na Consola por cada falha.
-- [ ] Hooks Dryad que recebem menos parâmetros do que o motor passa (`onCreate(entity)`).
-- [ ] Um comprimento para as listas em Dryad.
+- [x] Relatório de erros: o ficheiro do script, o hook e a mensagem, uma vez por falha, no log e na Consola do Doppio (C ABI v41, `caffeine_session_game_messages`). Uma mensagem Lua traz a linha; uma Dryad não, porque a linguagem não a dá.
+- [x] Os hooks Dryad recebem tantos parâmetros quantos declaram (`onCreate(entity)`).
+- [x] Um comprimento para as listas em Dryad: `caffeine_list_length`.
+- [x] Os contactos chegam de todo aos scripts: o ciclo do jogo despacha os eventos que a física põe em fila. Nada o fazia, por isso o `onCollision` nunca correu no jogo, nem em Lua.
+- [x] Destruir uma entidade duas vezes não faz nada à segunda; antes removia outra entidade.
 
 ### Fase S1 — Fechar as lacunas de paridade
 
-- [ ] `onCollision`, `onDestroy` e `onPostProcess` no Dryad, despachados pelo `ScriptSystem`.
+- [x] `onCollision` e `onDestroy` no Dryad: um só despacho no `ScriptSystem` corre as duas linguagens.
+- [x] Uma cópia isolada por entidade (`Isolated`) no Dryad.
+- [ ] `onPostProcess` no Dryad.
 - [ ] Eventos no Dryad: `caffeine_events_emit/on/off` sobre o `EventBus`.
 - [x] Procura por nome e hierarquia (`caffeine.entity`, `caffeine.hierarchy`), nas duas linguagens.
 - [ ] `caffeine.entity.findWith(component)`.
@@ -142,7 +143,8 @@ Cada passo chega com testes nas duas linguagens, entrada no registo da API e uma
 ### Fase S3 — Superfície de gameplay 3D
 
 - [x] Física 3D: `raycast`, `addForce`, `addImpulse`, `setVelocity`, gravidade.
-- [ ] Física 3D: `onCollision3D` / `onTrigger3D` nos scripts, `overlapSphere`.
+- [x] Contactos 3D nos scripts: `onCollision`, `onCollisionExit`, `onTriggerEnter`, `onTriggerExit`.
+- [ ] Física 3D: o ponto, a normal e o impulso de um contacto; `overlapSphere`.
 - [ ] Câmara e picking em 3D: `screenToRay`, `worldToScreen`.
 - [x] Áudio: `play`, `stop`, `pause`, `setVolume`, `setLoop`, ouvinte.
 - [ ] Áudio: fontes 3D.

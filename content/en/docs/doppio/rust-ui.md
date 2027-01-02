@@ -650,6 +650,10 @@ Entries are typed as Errors, Log, Actions, Engine or UI and prefixed in the
 list. The filter chips hide/show each category independently; the scrollable
 anchors to the newest entry.
 
+While the game plays, what its scripts write shows here too, with the language that wrote it
+(`Lua: ...`, `Dryad: ...`): `print` and the log calls as Log, and each failure of a script once, as
+an Error with its file and hook. Stopping the game shows what the scripts wrote on their way out.
+
 ### Shortcuts
 
 | Shortcut | Action |

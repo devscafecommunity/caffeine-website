@@ -650,6 +650,10 @@ As entradas são tipadas como Errors, Log, Actions, Engine ou UI e têm prefixo 
 lista. Os chips de filtro mostram/escondem cada categoria de forma independente; o scrollable
 ancora-se à entrada mais recente.
 
+Enquanto o jogo corre, o que os scripts escrevem também aparece aqui, com a linguagem que o escreveu
+(`Lua: ...`, `Dryad: ...`): o `print` e as chamadas de log como Log, e cada falha de um script uma vez,
+como Error com o ficheiro e o hook. Parar o jogo mostra o que os scripts escreveram ao sair.
+
 ### Atalhos
 
 | Atalho | Ação |

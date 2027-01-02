@@ -4,7 +4,7 @@
   <span class="doc-badge doc-badge--stable">Guide</span>
   <span class="doc-badge">Engine</span>
   <span class="doc-badge">Doppio</span>
-  <span>Verified: <time datetime="2027-01-01">2027-01-01</time></span>
+  <span>Verified: <time datetime="2027-01-02">2027-01-02</time></span>
   <span>Source: <a href="https://github.com/devscafecommunity/caffeine/blob/main/src/caffeine/script/DryadHost.hpp"><code>script/DryadHost.hpp</code></a></span>
 </div>
 
@@ -15,7 +15,7 @@
 ```dryad
 let speed = 4;
 
-function onCreate(entity, dt) {
+function onCreate(entity) {
   caffeine_log("ready: " + caffeine_entity_name(entity));
 }
 
@@ -30,24 +30,26 @@ It does the same as the Lua example in [First script](first-script.md). Differen
 
 - Engine functions are **global natives** `caffeine_<area>_<verb>`, with no table: `caffeine_input_axis`, `caffeine_audio_play`, `caffeine_scene_load`.
 - `let` declares variables; blocks use braces; statements end with `;`.
-- Every hook takes two parameters, `(entity, dt)`, `onCreate` included: written with one, the call fails ([roadmap](api-roadmap.md)).
-- A function that gives a list, such as `caffeine_entity_find_all`, gives a Dryad array: `list[0]` is the first item and `__runtime_array_length(list)` counts them.
+- A hook takes as many parameters as it declares: `onCreate(entity)`, `onUpdate(entity, dt)`. One declared past what the engine passes is `null`.
+- A function that gives a list, such as `caffeine_entity_find_all`, gives a Dryad array: `list[0]` is the first item and `caffeine_list_length(list)` counts them.
+- Dryad does not join a text and a number with `+`: write `"score: " + caffeine_text_of(score)`.
 - Top-level globals holding a number, boolean or text (`let speed = 4;`) are exposed variables: the component's `Properties` field changes them per entity, as in Lua.
 
 ## Hooks
 
 | Hook | Dryad |
 |---|---|
-| `onCreate(entity)` | yes |
-| `onUpdate(entity, dt)` | yes |
-| `onFixedUpdate(entity, dt)` | yes |
-| `onCollision`, `onPostProcess`, `onDestroy` | not yet |
+| `onCreate(entity)`, `onUpdate(entity, dt)`, `onFixedUpdate(entity, dt)`, `onDestroy(entity)` | yes |
+| `onCollision`, `onCollisionExit`, `onTriggerEnter`, `onTriggerExit`, each `(entity, other)` | yes |
+| `onPostProcess` | not yet |
 
-Each `.dyd` file has **one interpreter**, shared by every entity using it. There is no `Isolated` in Dryad: for per-entity state, keep it in components (`caffeine_component_set_number`) or in the session.
+They are the hooks Lua has, called the same way: the [hooks reference](api/hooks.md) shows each with an example in both languages.
+
+Each `.dyd` file has **one interpreter**, shared by every entity using it. For per-entity state, keep it in components (`caffeine_component_set_number`) or in the session, or turn on `Isolated` in the Script component: that entity then runs an interpreter of its own, freed when the entity goes.
 
 ## What the API covers
 
-Dryad has 119 of the API's 246 functions. The [reference](api/index.md) shows each function's Dryad native when one exists.
+Dryad has 121 of the API's 248 functions. The [reference](api/index.md) shows each function's Dryad native when one exists.
 
 | Area | Natives |
 |---|---|

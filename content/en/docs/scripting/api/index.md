@@ -2,12 +2,14 @@
 
 <div class="doc-meta">
   <span class="doc-badge doc-badge--reference">Reference</span>
-  <span>Last updated: <time datetime="2026-12-29">2026-12-29</time></span>
+  <span>Last updated: <time datetime="2027-01-02">2027-01-02</time></span>
 </div>
 
 <p class="doc-lede">Every function the engine exposes to scripts, grouped like a standard library. Lua names are shown as caffeine.&lt;namespace&gt;.&lt;function&gt;; the Dryad native is shown when one exists.</p>
 
-246 functions across 29 namespaces.
+248 functions across 31 namespaces.
+
+The functions the engine calls in a script are on their own page: [Hooks](hooks.md).
 
 ## Core
 
@@ -18,8 +20,10 @@
 | [Debug](debug.md) | 3 | Logging to the engine console. |
 | [Entity](entity.md) | 5 | Names and lookup. Entities are plain numeric ids; a name is optional and need not be unique. |
 | [Hierarchy](hierarchy.md) | 6 | Parent and child links between entities. A child's transform is composed with its parent's. |
+| [Lists](list.md) | 1 | What a script needs to walk a list the engine gave it. |
 | [Math](math.md) | 33 | Vector tables ({x, y[, z]}), scalar helpers and angle conversion. Also defines the constants caffeine.math.pi and caffeine.math.epsilon (1e-5). |
 | [Random](random.md) | 5 | A deterministic generator: the same seed always gives the same sequence, on every platform. |
+| [Text](text.md) | 1 | Turning values into text, for messages and names. |
 | [Time](time.md) | 11 | The play clock: scaled and unscaled frame time, the fixed step, pause and the deterministic random seed. |
 | [World](world.md) | 27 | Create and destroy entities, move them, and read or write transforms, 2D physics, sprites and particle emitters. Dryad adds position and scale natives. |
 
